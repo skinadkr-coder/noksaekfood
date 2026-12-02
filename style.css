@@ -527,7 +527,7 @@ ul, ol { margin: 0; padding: 0; }
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center top;
   background: #d6d3d1;
 }
 .portrait figcaption {
