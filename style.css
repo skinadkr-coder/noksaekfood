@@ -1153,6 +1153,70 @@ a.email-copy {
 
 .system-grid .more { margin-top: auto; }
 
+.system-grid .grind-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 14px;
+  padding: 8px;
+  background: var(--gold-soft);
+  border-radius: 18px;
+}
+
+.system-grid .grind-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 58px;
+  height: 58px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: #d92b2b;
+  color: #ffffff;
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.system-grid .grind-mark.is-wide {
+  font-size: 0.95rem;
+  letter-spacing: -0.05em;
+}
+
+.system-grid .grind-shot {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.system-grid .grind-shot.is-kimchi { object-position: 12% 18%; }
+
+@media (max-width: 768px) {
+  .system-grid .grind-bar {
+    gap: 16px;
+    padding: 10px 12px;
+  }
+  .system-grid .grind-mark {
+    min-width: 72px;
+    height: 72px;
+    font-size: 1.85rem;
+  }
+  .system-grid .grind-mark.is-wide { font-size: 1.15rem; }
+  .system-grid .grind-shot {
+    width: 72px;
+    height: 72px;
+    flex-basis: 72px;
+  }
+}
+
 .powder-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
