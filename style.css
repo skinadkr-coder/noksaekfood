@@ -990,6 +990,100 @@ a.email-copy {
 
 .system-grid .more { margin-top: auto; }
 
+.powder-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.powder-card {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.powder-visual {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background:
+    linear-gradient(180deg, var(--paper), var(--paper-2));
+  border-bottom: 1px solid var(--line);
+}
+
+.powder-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.powder-placeholder {
+  display: none;
+  position: absolute;
+  inset: 12px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px;
+  text-align: center;
+  color: var(--muted);
+  background: var(--white);
+  border: 1.5px dashed var(--gold);
+  border-radius: 10px;
+}
+
+.powder-visual.is-missing .powder-placeholder { display: flex; }
+
+.powder-placeholder strong {
+  color: var(--charcoal);
+  font-size: 1rem;
+}
+
+.powder-placeholder code {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.82rem;
+  color: var(--red-dark);
+  background: var(--red-soft);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+.powder-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  padding: 16px 16px 18px;
+}
+
+.powder-spec { margin: 2px 0 8px; }
+
+.powder-spec div {
+  display: grid;
+  grid-template-columns: 4.2em 1fr;
+  gap: 8px;
+  align-items: start;
+  margin: 6px 0;
+}
+
+.powder-spec dt {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.powder-spec dd { margin: 0; font-weight: 700; }
+
+.powder-heats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.powder-card .btn { margin-top: auto; align-self: flex-start; }
+
 .catalog-section {
   background: var(--white);
   border-top: 1px solid var(--line);
@@ -1115,7 +1209,8 @@ a.email-copy {
 }
 
 @media (max-width: 900px) {
-  .pack-grid { grid-template-columns: 1fr; }
+  .pack-grid,
+  .powder-grid { grid-template-columns: 1fr; }
   .origin-tab { font-size: 0.92rem; padding: 8px 6px; }
   .grind-filters .filter-label {
     display: block;
