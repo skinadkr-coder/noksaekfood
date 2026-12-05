@@ -1501,6 +1501,11 @@ a.email-copy {
   border-bottom: 1px solid var(--line);
 }
 
+html.is-category .catalog-prelude { display: none; }
+.category-nav { display: none; margin: 0 0 14px; }
+html.is-category .category-nav { display: block; }
+html.is-category .catalog-section { padding-top: 28px; }
+
 .catalog-tools {
   display: grid;
   gap: 14px;

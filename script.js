@@ -126,6 +126,14 @@
     var grindLabel = { all: "", kimchi: "김치용·굵은", cook: "조리용·중간", fine: "다대기용·고운" };
     var hashOrigin = { domestic: "domestic", import: "import", china: "import" };
     var hashGrind = { kimchi: "kimchi", coarse: "kimchi", cook: "cook", mid: "cook", fine: "fine", dadaegi: "fine" };
+    var categoryMap = { kimchi: "kimchi", cooking: "cook", cook: "cook", dadaegi: "fine", fine: "fine", all: "all" };
+    var categoryTitle = { kimchi: "김치용 품목", cook: "조리용 품목", fine: "다대기용 품목", all: "전체 품목" };
+    var categoryLead = {
+      kimchi: "배추김치, 겉절이, 깍두기처럼 고추 결이 보여야 하는 굵은 입자입니다.",
+      cook: "제육볶음, 닭갈비, 나물 무침, 찌개 양념에 맞춘 중간 입자입니다.",
+      fine: "국밥 다대기, 떡볶이 소스, 양념장처럼 가루가 바로 풀려야 하는 고운 입자입니다.",
+      all: "국내산 100% 6종, 엄선 중국산 9종입니다. 원산지와 입도를 누르면 목록이 바로 걸러집니다."
+    };
 
     function setPressed(buttons, attr, value) {
       buttons.forEach(function (button) {
@@ -165,6 +173,27 @@
       }
       if (empty) empty.hidden = visible !== 0;
       if (wrap) wrap.hidden = visible === 0;
+      syncCategoryHeading();
+    }
+
+    function queryCategory() {
+      var value = "";
+      try {
+        value = new URLSearchParams(location.search).get("category") || "";
+      } catch (error) {
+        value = "";
+      }
+      return categoryMap[value] || "";
+    }
+
+    function syncCategoryHeading() {
+      if (!document.documentElement.classList.contains("is-category")) return;
+      var grind = selected(grindButtons, "data-grind-filter");
+      var title = document.getElementById("catalog-title");
+      var lead = document.getElementById("catalog-lead");
+      if (title && categoryTitle[grind]) title.textContent = categoryTitle[grind];
+      if (lead && categoryLead[grind]) lead.textContent = categoryLead[grind];
+      if (categoryTitle[grind]) document.title = categoryTitle[grind] + " | 고수표 · 녹색푸드";
     }
 
     function clearHash() {
@@ -222,12 +251,22 @@
       });
     });
 
-    var initialJump = jumpTarget();
-    applyCatalog();
-    if (initialJump) {
-      scrollToSection(initialJump);
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(function () { scrollToSection(initialJump); });
+    var openedCategory = queryCategory();
+    if (openedCategory) {
+      document.documentElement.classList.add("is-category");
+      setPressed(originButtons, "data-origin-filter", "all");
+      setPressed(grindButtons, "data-grind-filter", openedCategory);
+      applyCatalog();
+      window.scrollTo(0, 0);
+      window.addEventListener("load", function () { window.scrollTo(0, 0); });
+    } else {
+      var initialJump = jumpTarget();
+      applyCatalog();
+      if (initialJump) {
+        scrollToSection(initialJump);
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(function () { scrollToSection(initialJump); });
+        }
       }
     }
 

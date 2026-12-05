@@ -13,6 +13,20 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&amp;display=swap">
   <link rel="stylesheet" href="./style.css">
+  <script>
+    (function () {
+      var category = "";
+      try {
+        category = new URLSearchParams(window.location.search).get("category") || "";
+      } catch (error) {
+        category = "";
+      }
+      if (category === "kimchi" || category === "cooking" || category === "cook" || category === "dadaegi" || category === "fine" || category === "all") {
+        document.documentElement.classList.add("is-category");
+        if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      }
+    })();
+  </script>
 </head>
 <body data-page="products">
   <a class="skip" href="#main">본문 바로가기</a>
@@ -83,7 +97,7 @@
   </header>
 
   <main id="main">
-    <section class="page-hero">
+    <section class="page-hero catalog-prelude">
       <div class="container">
         <p class="crumb"><a href="./index.html">홈</a> <span aria-hidden="true">/</span> 취급품목</p>
         <h1>취급품목</h1>
@@ -91,7 +105,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section catalog-prelude">
       <div class="container">
         <div class="section-head">
           <p class="kicker">SYSTEM</p>
@@ -106,7 +120,7 @@
             </div>
             <h3>김치용 · 굵은 입자</h3>
             <p>배추김치, 겉절이, 깍두기처럼 고추 결이 보여야 하는 양념입니다. 색이 입자로 남습니다.</p>
-            <a class="more" href="#catalog" data-grind-jump="kimchi">김치용 품목 보기</a>
+            <a class="more" href="./products.html?category=kimchi">김치용 품목 보기</a>
           </article>
           <article class="card">
             <div class="grind-bar">
@@ -115,7 +129,7 @@
             </div>
             <h3>조리용 · 중간 입자</h3>
             <p>제육볶음, 닭갈비, 나물 무침, 찌개 양념에 맞춥니다. 수분과 섞여도 양념 색이 유지되게 뽑습니다.</p>
-            <a class="more" href="#catalog" data-grind-jump="cook">조리용 품목 보기</a>
+            <a class="more" href="./products.html?category=cooking">조리용 품목 보기</a>
           </article>
           <article class="card">
             <div class="grind-bar">
@@ -124,7 +138,7 @@
             </div>
             <h3>다대기용 · 고운 입자</h3>
             <p>국밥 다대기, 떡볶이 소스, 양념장처럼 가루가 바로 풀려야 하는 조리입니다.</p>
-            <a class="more" href="#catalog" data-grind-jump="fine">다대기용 품목 보기</a>
+            <a class="more" href="./products.html?category=dadaegi">다대기용 품목 보기</a>
           </article>
           <article class="card">
             <div class="grind-bar">
@@ -133,13 +147,13 @@
             </div>
             <h3>매운맛 블렌딩</h3>
             <p>같은 입도에서 보통맛, 청양매운맛, 특청양(고매운맛)을 나눕니다. 특청양은 중국산 라인에 있습니다.</p>
-            <a class="more" href="#catalog" data-grind-jump="all" data-origin-jump="all">전체 품목 보기</a>
+            <a class="more" href="./products.html?category=all">전체 품목 보기</a>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section" style="padding-top: 0;">
+    <section class="section catalog-prelude" style="padding-top: 0;">
       <div class="container">
         <div class="section-head">
           <p class="kicker">PARTICLE</p>
@@ -214,9 +228,10 @@
     <section class="section catalog-section" id="catalog">
       <div class="container">
         <div class="section-head">
+          <p class="category-nav"><a class="link-more" href="./products.html">입도·매운맛 안내 보기</a></p>
           <p class="kicker">LINEUP</p>
-          <h2>전 품목 규격</h2>
-          <p class="muted">국내산 100% 6종, 엄선 중국산 9종입니다. 원산지와 입도를 누르면 목록이 바로 걸러집니다.</p>
+          <h2 id="catalog-title">전 품목 규격</h2>
+          <p class="muted" id="catalog-lead">국내산 100% 6종, 엄선 중국산 9종입니다. 원산지와 입도를 누르면 목록이 바로 걸러집니다.</p>
         </div>
 
         <div class="catalog-tools">
