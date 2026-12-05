@@ -268,7 +268,7 @@
 
       ok = fieldError(company, company.value.trim() ? "" : "업체명을 입력해 주세요.") && ok;
       ok = fieldError(name, name.value.trim() ? "" : "담당자명을 입력해 주세요.") && ok;
-      ok = fieldError(phone, phoneOk ? "" : "전화번호를 확인해 주세요. 예: 010-2249-5554") && ok;
+      ok = fieldError(phone, phoneOk ? "" : "전화번호를 확인해 주세요. 예: 010-6558-8977") && ok;
       ok = fieldError(email, emailOk ? "" : "이메일 형식을 확인해 주세요.") && ok;
       ok = fieldError(type, type.value ? "" : "문의 유형을 선택해 주세요.") && ok;
       ok = fieldError(message, message.value.trim() ? "" : "문의 내용을 입력해 주세요.") && ok;
@@ -300,7 +300,7 @@
       ];
       composed = lines.join("\n");
       var subject = "[고수표] " + data.get("type") + " - " + data.get("company").trim();
-      var href = "mailto:green_market01@naver.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(composed);
+      var href = "mailto:skinadkr@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(composed);
       resultBody.textContent = composed;
       mailLink.href = href;
       result.hidden = false;
@@ -356,7 +356,7 @@
   document.querySelectorAll(".email-copy").forEach(function (link) {
     link.addEventListener("click", function (event) {
       event.preventDefault();
-      copyAddress(link.getAttribute("data-email") || "green_market01@naver.com");
+      copyAddress(link.getAttribute("data-email") || "skinadkr@gmail.com");
     });
   });
 })();
