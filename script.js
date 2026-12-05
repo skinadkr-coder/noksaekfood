@@ -83,54 +83,128 @@
     });
   }
 
-  var grid = document.getElementById("product-grid");
-  if (grid) {
-    var cards = Array.prototype.slice.call(grid.querySelectorAll(".product-card"));
-    var search = document.getElementById("product-search");
-    var empty = document.getElementById("product-empty");
-    var count = document.getElementById("product-count");
-    var buttons = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
+  var catalog = document.getElementById("catalog-body");
+  if (catalog) {
+    var rows = Array.prototype.slice.call(catalog.querySelectorAll("tr"));
+    var originButtons = Array.prototype.slice.call(document.querySelectorAll("[data-origin-filter]"));
+    var grindButtons = Array.prototype.slice.call(document.querySelectorAll("[data-grind-filter]"));
+    var empty = document.getElementById("catalog-empty");
+    var count = document.getElementById("catalog-count");
+    var wrap = document.getElementById("catalog-wrap");
+    var originLabel = { all: "", domestic: "국내산 100%", import: "엄선 수입산" };
+    var grindLabel = { all: "", kimchi: "김치용·굵은", cook: "조리용·중간", fine: "다대기용·고운" };
+    var hashOrigin = { domestic: "domestic", import: "import", china: "import" };
+    var hashGrind = { kimchi: "kimchi", coarse: "kimchi", cook: "cook", mid: "cook", fine: "fine", dadaegi: "fine" };
 
-    function normalize(value) {
-      return (value || "").toLowerCase().replace(/\s+/g, "");
+    function setPressed(buttons, attr, value) {
+      buttons.forEach(function (button) {
+        var on = button.getAttribute(attr) === value;
+        button.classList.toggle("is-active", on);
+        button.setAttribute("aria-pressed", on ? "true" : "false");
+      });
     }
 
-    function applyFilter() {
-      var active = document.querySelector(".filter-btn.is-active");
-      var category = active ? active.getAttribute("data-filter") : "all";
-      var query = normalize(search ? search.value : "");
+    function selected(buttons, attr) {
+      var value = "all";
+      buttons.forEach(function (button) {
+        if (button.classList.contains("is-active")) value = button.getAttribute(attr) || "all";
+      });
+      return value;
+    }
+
+    function applyCatalog() {
+      var origin = selected(originButtons, "data-origin-filter");
+      var grind = selected(grindButtons, "data-grind-filter");
       var visible = 0;
 
-      cards.forEach(function (card) {
-        var cats = (card.getAttribute("data-category") || "").split(/\s+/);
-        var hay = normalize(card.getAttribute("data-search"));
-        var matchCat = category === "all" || cats.indexOf(category) !== -1;
-        var matchQuery = !query || hay.indexOf(query) !== -1;
-        var show = matchCat && matchQuery;
-        card.hidden = !show;
+      rows.forEach(function (row) {
+        var matchOrigin = origin === "all" || row.getAttribute("data-origin") === origin;
+        var matchGrind = grind === "all" || row.getAttribute("data-grind") === grind;
+        var show = matchOrigin && matchGrind;
+        row.hidden = !show;
         if (show) visible += 1;
       });
 
       if (count) {
-        count.textContent = visible ? visible + "개 품목" : "검색 결과가 없습니다";
+        var parts = [];
+        if (originLabel[origin]) parts.push(originLabel[origin]);
+        if (grindLabel[grind]) parts.push(grindLabel[grind]);
+        var prefix = parts.length ? parts.join(" · ") + " " : "";
+        count.textContent = prefix + visible + "개 품목";
       }
       if (empty) empty.hidden = visible !== 0;
+      if (wrap) wrap.hidden = visible === 0;
     }
 
-    buttons.forEach(function (button) {
-      button.addEventListener("click", function () {
-        buttons.forEach(function (other) {
-          other.classList.remove("is-active");
-          other.setAttribute("aria-pressed", "false");
+    function clearHash() {
+      if (!location.hash) return;
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+
+    function bindGroup(buttons, attr) {
+      buttons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          setPressed(buttons, attr, button.getAttribute(attr));
+          applyCatalog();
+          clearHash();
         });
-        button.classList.add("is-active");
-        button.setAttribute("aria-pressed", "true");
-        applyFilter();
+      });
+    }
+
+    function scrollToSection(el) {
+      if (!el) return;
+      var header = document.querySelector(".site-header");
+      var offset = (header ? header.offsetHeight : 76) + 18;
+      var top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo(0, Math.max(0, top));
+    }
+
+    function jumpTarget() {
+      var hash = (location.hash || "").replace("#", "");
+      var known = hash === "" || hash === "catalog" || hash === "oem" || hash === "supply" || hashOrigin[hash] || hashGrind[hash];
+      if (known) {
+        setPressed(originButtons, "data-origin-filter", hashOrigin[hash] || "all");
+        setPressed(grindButtons, "data-grind-filter", hashGrind[hash] || "all");
+      }
+      if (hash === "oem" || hash === "supply") return document.getElementById("supply");
+      if (hashOrigin[hash] || hashGrind[hash] || hash === "catalog") return document.getElementById("catalog");
+      return null;
+    }
+
+    bindGroup(originButtons, "data-origin-filter");
+    bindGroup(grindButtons, "data-grind-filter");
+
+    document.querySelectorAll("[data-grind-jump]").forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        var grind = link.getAttribute("data-grind-jump");
+        var origin = link.getAttribute("data-origin-jump");
+        var catalogSection = document.getElementById("catalog");
+        if (catalogSection) event.preventDefault();
+        clearHash();
+        if (grind) {
+          setPressed(grindButtons, "data-grind-filter", grind);
+          if (!origin) setPressed(originButtons, "data-origin-filter", "all");
+        }
+        if (origin) setPressed(originButtons, "data-origin-filter", origin);
+        applyCatalog();
+        if (catalogSection) scrollToSection(catalogSection);
       });
     });
 
-    if (search) search.addEventListener("input", applyFilter);
-    applyFilter();
+    var initialJump = jumpTarget();
+    applyCatalog();
+    if (initialJump) {
+      scrollToSection(initialJump);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () { scrollToSection(initialJump); });
+      }
+    }
+
+    window.addEventListener("hashchange", function () {
+      var next = jumpTarget();
+      applyCatalog();
+      if (next) scrollToSection(next);
+    });
   }
 
   var form = document.getElementById("inquiry-form");

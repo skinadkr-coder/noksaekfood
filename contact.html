@@ -73,8 +73,8 @@
             <h3>적을 내용</h3>
             <ul class="checklist">
               <li>업체명과 담당자, 받는 지역</li>
-              <li>품목과 입자 (고운 / 굵은 / 김치용 / OEM)</li>
-              <li>포장 2.5kg 또는 5kg, 예상 수량</li>
+              <li>품목명 (예: 국내산 김청, 중국산 다청)</li>
+              <li>규격 3kg / 10kg, 또는 15kg·20kg 벌크</li>
               <li>샘플이 필요하면 주소와 희망 일정</li>
             </ul>
           </div>
@@ -117,18 +117,34 @@
             <div class="field">
               <label for="item">관심 품목</label>
               <select id="item" name="item">
-                <option>고운 고춧가루</option>
-                <option>굵은 고춧가루</option>
-                <option>김치·깍두기용 고춧가루</option>
-                <option>업소용 2.5kg / 5kg</option>
-                <option>향신료조제품 OEM</option>
                 <option>상담 후 결정</option>
+                <optgroup label="국내산 100%">
+                  <option>국내산 김보</option>
+                  <option>국내산 김청</option>
+                  <option>국내산 중보</option>
+                  <option>국내산 중청</option>
+                  <option>국내산 다보</option>
+                  <option>국내산 다청</option>
+                </optgroup>
+                <optgroup label="엄선 수입산">
+                  <option>중국산 김보</option>
+                  <option>중국산 김청</option>
+                  <option>중국산 김특청</option>
+                  <option>중국산 중보</option>
+                  <option>중국산 중청</option>
+                  <option>중국산 중특청</option>
+                  <option>중국산 다보</option>
+                  <option>중국산 다청</option>
+                  <option>중국산 다특청</option>
+                </optgroup>
+                <option>15kg·20kg 벌크</option>
+                <option>향신료조제품 OEM</option>
               </select>
               <p class="field-error"></p>
             </div>
             <div class="field wide">
               <label for="amount">희망 수량·규격</label>
-              <input id="amount" name="amount" type="text" placeholder="예: 굵은 고춧가루 5kg, 월 200포">
+              <input id="amount" name="amount" type="text" placeholder="예: 중국산 다청 10kg, 월 80포">
               <p class="field-error"></p>
             </div>
             <div class="field wide">

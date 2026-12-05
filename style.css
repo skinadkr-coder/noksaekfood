@@ -26,7 +26,7 @@
 
 [hidden] { display: none !important; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 
 body {
   margin: 0;
@@ -981,4 +981,196 @@ a.email-copy {
     transition: none !important;
     animation: none !important;
   }
+}
+
+.system-grid .card {
+  display: flex;
+  flex-direction: column;
+}
+
+.system-grid .more { margin-top: auto; }
+
+.catalog-section {
+  background: var(--white);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.catalog-tools {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.filter-label {
+  display: block;
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.origin-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.origin-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 48px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--charcoal);
+  font-weight: 800;
+  line-height: 1.3;
+  white-space: normal;
+  cursor: pointer;
+}
+
+.origin-tab:hover { background: rgba(255, 255, 255, 0.7); }
+
+.origin-tab.is-active,
+.origin-tab[aria-pressed="true"] {
+  background: var(--charcoal);
+  color: white;
+}
+
+.origin-tab.is-active:hover,
+.origin-tab[aria-pressed="true"]:hover { background: var(--charcoal-deep); }
+
+.grind-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.grind-filters .filter-label {
+  display: inline-block;
+  margin: 0 4px 0 0;
+}
+
+.filter-btn:hover { border-color: var(--charcoal); }
+
+.catalog-table tbody th {
+  background: var(--white);
+  color: var(--charcoal);
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.catalog-table tbody tr:hover th,
+.catalog-table tbody tr:hover td { background: #fff7ed; }
+
+.catalog-table tr:last-child th,
+.catalog-table tr:last-child td { border-bottom: 0; }
+
+.heat,
+.origin-pill {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.heat-mild { background: var(--gold-soft); color: var(--gold-deep); }
+.heat-cheong { background: var(--red-soft); color: var(--red-dark); }
+.heat-extra { background: var(--red); color: white; }
+.origin-kr { background: var(--red-soft); color: var(--red-dark); }
+.origin-cn { background: var(--paper-2); color: var(--charcoal); }
+
+.use-cell { width: 40%; line-height: 1.55; }
+.use-cell strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--charcoal);
+  font-weight: 750;
+}
+.use-cell span { color: var(--muted); }
+
+.pack-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.nowrap { white-space: nowrap; }
+
+.supply-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+@media (max-width: 900px) {
+  .pack-grid { grid-template-columns: 1fr; }
+  .origin-tab { font-size: 0.92rem; padding: 8px 6px; }
+  .grind-filters .filter-label {
+    display: block;
+    width: 100%;
+    margin: 0 0 2px;
+  }
+
+  .catalog-section .table-wrap { overflow: visible; }
+  .catalog-table {
+    display: block;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    overflow: visible;
+  }
+  .catalog-table thead { display: none; }
+  .catalog-table tbody {
+    display: grid;
+    gap: 12px;
+  }
+  .catalog-table tr {
+    display: block;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 14px 16px 12px;
+  }
+  .catalog-table tr[data-origin="domestic"] { box-shadow: var(--shadow), inset 3px 0 0 var(--red); }
+  .catalog-table tr[data-origin="import"] { box-shadow: var(--shadow), inset 3px 0 0 var(--gold); }
+  .catalog-table tbody th,
+  .catalog-table td {
+    display: block;
+    width: auto;
+    border: 0;
+    padding: 7px 0;
+    background: transparent;
+    color: var(--charcoal);
+    white-space: normal;
+  }
+  .catalog-table tbody th {
+    padding-top: 0;
+    padding-bottom: 2px;
+    font-size: 1.2rem;
+  }
+  .catalog-table tbody tr:hover th,
+  .catalog-table tbody tr:hover td { background: transparent; }
+  .catalog-table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    color: var(--muted);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+  }
+  .catalog-table td.use-cell { padding-top: 10px; }
 }

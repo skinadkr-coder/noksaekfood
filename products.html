@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>취급품목 | 고수표 · 녹색푸드</title>
-  <meta name="description" content="고수표 고운 고춧가루, 굵은 고춧가루, 김치·깍두기용, 업소용 2.5kg·5kg 포장과 향신료조제품 OEM 규격.">
+  <meta name="description" content="고수표 고춧가루 15종. 국내산 100% 6종, 엄선 중국산 9종. 김치용·조리용·다대기용 입도와 보통·청양·특청양 매운맛. 기본 규격 3kg·10kg, 15kg·20kg 벌크와 OEM.">
   <meta name="theme-color" content="#B91C1C">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
@@ -52,166 +52,290 @@
     <section class="page-hero">
       <div class="container">
         <p class="crumb"><a href="./index.html">홈</a> <span aria-hidden="true">/</span> 취급품목</p>
-        <h1>취급품목과 규격</h1>
-        <p class="lede">기본 포장은 2.5kg와 5kg입니다. 입도 숫자(메시)는 거래처 시료로 확정하며, 이 페이지는 고운·굵은·김치용의 구분만 안내합니다.</p>
+        <h1>취급품목</h1>
+        <p class="lede">용도에 맞춰 입도와 매운맛을 나눈 고춧가루 15종입니다. 국내산 100% 6종, 엄선 중국산 9종이며 기본 포장은 3kg와 10kg입니다.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <div class="toolbar">
-          <div class="filters" role="group" aria-label="품목 구분">
-            <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">전체</button>
-            <button class="filter-btn" type="button" data-filter="powder" aria-pressed="false">고춧가루</button>
-            <button class="filter-btn" type="button" data-filter="kimchi" aria-pressed="false">김치·양념</button>
-            <button class="filter-btn" type="button" data-filter="pack" aria-pressed="false">업소용 포장</button>
-            <button class="filter-btn" type="button" data-filter="oem" aria-pressed="false">원료·OEM</button>
-          </div>
-          <label class="search">
-            <span class="sr-only">품목 검색</span>
-            <input id="product-search" type="search" placeholder="품목, 용도, 포장 검색" autocomplete="off">
-          </label>
+        <div class="section-head">
+          <p class="kicker">SYSTEM</p>
+          <h2>용도별 맞춤 입도·매운맛 블렌딩 시스템</h2>
+          <p class="muted">품목명은 입도 글자와 매운맛 글자를 붙인 이름입니다. 김·중·다는 입자, 보·청·특청은 매운맛입니다. 예를 들어 중청은 조리용 중간 입자의 청양매운맛입니다.</p>
         </div>
-        <p class="result-count" id="product-count" aria-live="polite">6개 품목</p>
-
-        <div class="product-grid" id="product-grid">
-          <article class="product-card" id="fine" data-category="powder" data-search="고운 고춧가루 미분 고운가루 국 찌개 소스 양념 2.5kg 5kg">
-            <img src="./pepper_fine.png" alt="고운 고춧가루" width="500" height="500">
-            <div class="body">
-              <p class="tag">고춧가루</p>
-              <h3>고운 고춧가루</h3>
-              <p>입자를 곱게 뽑은 분말입니다. 국, 찌개, 소스처럼 가루가 고르게 풀려야 하는 업소 조리에 맞습니다.</p>
-              <p class="spec">포장 2.5kg / 5kg · HACCP 고춧가루</p>
-            </div>
+        <div class="card-grid system-grid">
+          <article class="card">
+            <p class="tag">김</p>
+            <h3>김치용 · 굵은 입자</h3>
+            <p>배추김치, 겉절이, 깍두기처럼 고추 결이 보여야 하는 양념입니다. 색이 입자로 남습니다.</p>
+            <a class="more" href="#catalog" data-grind-jump="kimchi">김치용 품목 보기</a>
           </article>
-
-          <article class="product-card" id="coarse" data-category="powder" data-search="굵은 고춧가루 건고추 분쇄 무침 볶음 거친 2.5kg 5kg">
-            <img src="./pepper_coarse.png" alt="건고추와 굵은 고춧가루" width="500" height="500">
-            <div class="body">
-              <p class="tag">고춧가루</p>
-              <h3>굵은 고춧가루</h3>
-              <p>건고추를 거칠게 분쇄해 조각이 남아 있습니다. 무침, 볶음, 식감이 필요한 양념에 사용합니다.</p>
-              <p class="spec">포장 2.5kg / 5kg · HACCP 고춧가루</p>
-            </div>
+          <article class="card">
+            <p class="tag">중</p>
+            <h3>조리용 · 중간 입자</h3>
+            <p>제육볶음, 닭갈비, 나물 무침, 찌개 양념에 맞춥니다. 수분과 섞여도 양념 색이 유지되게 뽑습니다.</p>
+            <a class="more" href="#catalog" data-grind-jump="cook">조리용 품목 보기</a>
           </article>
-
-          <article class="product-card" id="kimchi" data-category="kimchi powder" data-search="김치 깍두기 고춧가루 양념 절임 연출 2.5kg 5kg">
-            <img src="./pepper_kimchi.png" alt="김치와 깍두기 양념에 쓰는 고춧가루 연출" width="500" height="500" style="object-position: 78% 30%;">
-            <div class="body">
-              <p class="tag">김치·양념</p>
-              <h3>김치·깍두기용 고춧가루</h3>
-              <p>김치와 깍두기 양념용입니다. 사진은 용도 연출이며, 색과 입자는 거래처 레시피에 맞춰 상담합니다.</p>
-              <p class="spec">포장 2.5kg / 5kg · HACCP 고춧가루</p>
-            </div>
+          <article class="card">
+            <p class="tag">다</p>
+            <h3>다대기용 · 고운 입자</h3>
+            <p>국밥 다대기, 떡볶이 소스, 양념장처럼 가루가 바로 풀려야 하는 조리입니다.</p>
+            <a class="more" href="#catalog" data-grind-jump="fine">다대기용 품목 보기</a>
           </article>
-
-          <article class="product-card" id="pack" data-category="pack powder" data-search="업소용 포장 2.5kg 5kg 실물 고수표 납품 대용량">
-            <img src="./product.jpg" alt="고수표 업소용 고춧가루 2.5kg 포장 실물" width="1800" height="1350">
-            <div class="body">
-              <p class="tag">업소용 포장</p>
-              <h3>업소용 2.5kg · 5kg</h3>
-              <p>고수표 상표의 업소용 포장입니다. 사진 실물은 2.5kg이며, 5kg도 같은 납품 단위로 준비합니다.</p>
-              <p class="spec">실물 확인 2.5kg · 5kg 병행</p>
-            </div>
-          </article>
-
-          <article class="product-card" id="raw" data-category="oem" data-search="원료 홍고추 건고추 식자재 고춧가루 원물">
-            <img src="./pepper_raw.png" alt="원료 홍고추와 고춧가루" width="500" height="500">
-            <div class="body">
-              <p class="tag">원료·식자재</p>
-              <h3>원료 고추 · 고춧가루</h3>
-              <p>원료 홍고추와 분쇄 고춧가루를 함께 보여주는 안내 이미지입니다. 납품 형태와 단위는 문의 때 확정합니다.</p>
-              <p class="spec">단위 협의 · 식자재 종목</p>
-            </div>
-          </article>
-
-          <article class="product-card" id="oem" data-category="oem" data-search="OEM 위탁 향신료조제품 배합 상표 맞춤 생산">
-            <div class="oem-visual"><strong>OEM<br>향신료조제품</strong></div>
-            <div class="body">
-              <p class="tag">위탁생산</p>
-              <h3>향신료조제품 OEM</h3>
-              <p>거래처 배합, 입자, 상표, 포장 단위로 위탁생산합니다. 인증 범위는 향신료조제품 HACCP 제 2026-3-0530 호입니다.</p>
-              <p class="spec">규격 협의 · 소규모 HACCP</p>
-            </div>
+          <article class="card">
+            <p class="tag">보 · 청 · 특청</p>
+            <h3>매운맛 블렌딩</h3>
+            <p>같은 입도에서 보통맛, 청양매운맛, 특청양(고매운맛)을 나눕니다. 특청양은 중국산 라인에 있습니다.</p>
+            <a class="more" href="#catalog" data-grind-jump="all" data-origin-jump="all">전체 품목 보기</a>
           </article>
         </div>
-        <p class="empty" id="product-empty" hidden>해당하는 품목이 없습니다. 다른 단어로 검색하거나 전체로 돌아와 주세요.</p>
       </div>
     </section>
 
-    <section class="section" style="padding-top: 0;">
+    <section class="section catalog-section" id="catalog">
       <div class="container">
         <div class="section-head">
-          <p class="kicker">SPEC</p>
-          <h2>규격 일람</h2>
-          <p class="muted">포장 무게 외의 수치(수분, 메시, 색도)는 성적서와 시료로 확인합니다. 표에 없는 숫자는 적지 않았습니다.</p>
+          <p class="kicker">LINEUP</p>
+          <h2>전 품목 규격</h2>
+          <p class="muted">국내산 100% 6종, 엄선 중국산 9종입니다. 원산지와 입도를 누르면 목록이 바로 걸러집니다.</p>
         </div>
-        <div class="table-wrap">
-          <table class="spec-table">
-            <caption class="sr-only">고수표 취급 품목 규격</caption>
+
+        <div class="catalog-tools">
+          <div>
+            <span class="filter-label" id="origin-label">원산지</span>
+            <div class="origin-tabs" role="group" aria-labelledby="origin-label">
+              <button class="origin-tab is-active" type="button" data-origin-filter="all" aria-pressed="true">전체</button>
+              <button class="origin-tab" type="button" data-origin-filter="domestic" aria-pressed="false">국내산 100%</button>
+              <button class="origin-tab" type="button" data-origin-filter="import" aria-pressed="false">엄선 수입산</button>
+            </div>
+          </div>
+          <div class="grind-filters" role="group" aria-label="입도·용도">
+            <span class="filter-label">입도·용도</span>
+            <button class="filter-btn is-active" type="button" data-grind-filter="all" aria-pressed="true">전체</button>
+            <button class="filter-btn" type="button" data-grind-filter="kimchi" aria-pressed="false">김치용·굵은</button>
+            <button class="filter-btn" type="button" data-grind-filter="cook" aria-pressed="false">조리용·중간</button>
+            <button class="filter-btn" type="button" data-grind-filter="fine" aria-pressed="false">다대기용·고운</button>
+          </div>
+        </div>
+        <p class="result-count" id="catalog-count" aria-live="polite">15개 품목</p>
+
+        <div class="table-wrap" id="catalog-wrap">
+          <table class="spec-table catalog-table" id="catalog-table">
+            <caption class="sr-only">고수표 고춧가루 15종 규격. 원산지, 입도, 매운맛, 포장, 용도.</caption>
             <thead>
               <tr>
                 <th scope="col">품목</th>
-                <th scope="col">구분</th>
-                <th scope="col">형태</th>
-                <th scope="col">포장</th>
-                <th scope="col">주요 용도</th>
-                <th scope="col">인증</th>
+                <th scope="col">원산지</th>
+                <th scope="col">입도·용도</th>
+                <th scope="col">매운맛</th>
+                <th scope="col">규격</th>
+                <th scope="col">용도·특징</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <th scope="row">고운 고춧가루</th>
-                <td>고춧가루</td>
-                <td>고운 분말</td>
-                <td>2.5kg / 5kg</td>
-                <td>국, 찌개, 소스</td>
-                <td>HACCP 고춧가루</td>
+            <tbody id="catalog-body">
+              <tr id="kr-kimbo" data-origin="domestic" data-grind="kimchi">
+                <th scope="row">국내산 김보</th>
+                <td data-label="원산지"><span class="origin-pill origin-kr">국내산 100%</span></td>
+                <td data-label="입도·용도">김치용(굵은 입자)</td>
+                <td data-label="매운맛"><span class="heat heat-mild">보통맛</span></td>
+                <td data-label="규격">3kg / 10kg</td>
+                <td class="use-cell" data-label="용도·특징">
+                  <strong>배추김치, 겉절이, 깍두기, 무생채</strong>
+                  <span>붉은 색택이 선명하고 고추 본연의 단맛이 살아있는 김치 전용 스펙</span>
+                </td>
               </tr>
-              <tr>
-                <th scope="row">굵은 고춧가루</th>
-                <td>고춧가루</td>
-                <td>굵은 분쇄</td>
-                <td>2.5kg / 5kg</td>
-                <td>무침, 볶음, 양념</td>
-                <td>HACCP 고춧가루</td>
+              <tr id="kr-kimcheong" data-origin="domestic" data-grind="kimchi">
+                <th scope="row">국내산 김청</th>
+                <td data-label="원산지"><span class="origin-pill origin-kr">국내산 100%</span></td>
+                <td data-label="입도·용도">김치용(굵은 입자)</td>
+                <td data-label="매운맛"><span class="heat heat-cheong">청양매운맛</span></td>
+                <td data-label="규격">3kg / 10kg</td>
+                <td class="use-cell" data-label="용도·특징">
+                  <strong>매운 배추김치, 아구찜·해물찜, 얼큰 전골류</strong>
+                  <span>국내산 청양고추 배합으로 깔끔하고 칼칼한 매운맛 구현</span>
+                </td>
               </tr>
-              <tr>
-                <th scope="row">김치·깍두기용</th>
-                <td>고춧가루</td>
-                <td>레시피별 협의</td>
-                <td>2.5kg / 5kg</td>
-                <td>김치, 깍두기</td>
-                <td>HACCP 고춧가루</td>
+              <tr id="kr-jungbo" data-origin="domestic" data-grind="cook">
+                <th scope="row">국내산 중보</th>
+                <td data-label="원산지"><span class="origin-pill origin-kr">국내산 100%</span></td>
+                <td data-label="입도·용도">조리용(중간 입자)</td>
+                <td data-label="매운맛"><span class="heat heat-mild">보통맛</span></td>
+                <td data-label="규격">3kg / 10kg</td>
+                <td class="use-cell" data-label="용도·특징">
+                  <strong>제육볶음, 닭갈비, 나물·생채 무침, 찌개 양념</strong>
+                  <span>수분과 잘 어우러지며 텁텁함 없이 깔끔한 양념 색감 유지</span>
+                </td>
               </tr>
-              <tr>
-                <th scope="row">업소용 포장</th>
-                <td>납품 단위</td>
-                <td>고수표 상표</td>
-                <td>2.5kg 실물 / 5kg</td>
-                <td>음식점·식자재</td>
-                <td>HACCP 고춧가루</td>
+              <tr id="kr-jungcheong" data-origin="domestic" data-grind="cook">
+                <th scope="row">국내산 중청</th>
+                <td data-label="원산지"><span class="origin-pill origin-kr">국내산 100%</span></td>
+                <td data-label="입도·용도">조리용(중간 입자)</td>
+                <td data-label="매운맛"><span class="heat heat-cheong">청양매운맛</span></td>
+                <td data-label="규격">3kg / 10kg</td>
+                <td class="use-cell" data-label="용도·특징">
+                  <strong>매운 제육볶음, 낙지·오징어볶음, 매운 갈비찜</strong>
+                  <span>볶음·찜 조리 시 붉은 코팅감과 알싸한 풍미 극대화</span>
+                </td>
               </tr>
-              <tr>
-                <th scope="row">원료 고추</th>
-                <td>식자재</td>
-                <td>원물·분쇄</td>
-                <td>협의</td>
-                <td>원료 상담</td>
-                <td>품목 확인 후 안내</td>
+              <tr id="kr-dabo" data-origin="domestic" data-grind="fine">
+                <th scope="row">국내산 다보</th>
+                <td data-label="원산지"><span class="origin-pill origin-kr">국내산 100%</span></td>
+                <td data-label="입도·용도">다대기용(고운 입자)</td>
+                <td data-label="매운맛"><span class="heat heat-mild">보통맛</span></td>
+                <td data-label="규격">3kg / 10kg</td>
+                <td class="use-cell" data-label="용도·특징">
+                  <strong>설렁탕·곰탕·국밥 다대기, 고추장 담금용</strong>
+                  <span>국물에 뭉침 없이 부드럽게 풀리는 미세 입자 스펙</span>
+                </td>
               </tr>
-              <tr>
-                <th scope="row">향신료조제품</th>
-                <td>OEM</td>
-                <td>거래처 규격</td>
-                <td>협의</td>
-                <td>배합 양념</td>
-                <td>HACCP 향신료조제품</td>
+              <tr id="kr-dacheong" data-origin="domestic" data-grind="fine">
+                <th scope="row">국내산 다청</th>
+                <td data-label="원산지"><span class="origin-pill origin-kr">국내산 100%</span></td>
+                <td data-label="입도·용도">다대기용(고운 입자)</td>
+                <td data-label="매운맛"><span class="heat heat-cheong">청양매운맛</span></td>
+                <td data-label="규격">3kg / 10kg</td>
+                <td class="use-cell" data-label="용도·특징">
+                  <strong>순대국·해장국·육개장 다대기, 비빔국수·쫄면 양념장</strong>
+                  <span>목 넘김이 부드럽고 칼칼한 뒷맛 제공</span>
+                </td>
+              </tr>
+              <tr id="cn-kimbo" data-origin="import" data-grind="kimchi">
+                <th scope="row">중국산 김보</th>
+                <td data-label="원산지"><span class="origin-pill origin-cn">중국산</span></td>
+                <td data-label="입도·용도">김치용(굵은 입자)</td>
+                <td data-label="매운맛"><span class="heat heat-mild">보통맛</span></td>
+                <td data-label="규격">3kg / 10kg</td>
+                <td class="use-cell" data-label="용도·특징">
+                  <strong>업소용 배추김치, 겉절이, 깍두기, 보쌈김치</strong>
+                  <span>합리적인 원가로 선명한 붉은 빛깔을 내는 김치 주력 품목</span>
+                </td>
+              </tr>
+              <tr id="cn-kimcheong" data-origin="import" data-grind="kimchi">
+                <th scope="row">중국산 김청</th>
+                <td data-label="원산지"><span class="origin-pill origin-cn">중국산</span></td>
+                <td data-label="입도·용도">김치용(굵은 입자)</td>
+                <td data-label="매운맛"><span class="heat heat-cheong">청양매운맛</span></td>
+                <td data-label="규격">3kg / 10kg</td>
+                <td class="use-cell" data-label="용도·특징">
+                  <strong>실비 스타일 매운 김치, 짬뽕 고추기름 추출, 아구찜·해물찜</strong>
+                  <span>고추기름 추출 시 진한 붉은색과 매운 향 발현</span>
+                </td>
+              </tr>
+              <tr id="cn-kimteuk" data-origin="import" data-grind="kimchi">
+                <th scope="row">중국산 김특청</th>
+                <td data-label="원산지"><span class="origin-pill origin-cn">중국산</span></td>
+                <td data-label="입도·용도">김치용(굵은 입자)</td>
+                <td data-label="매운맛"><span class="heat heat-extra">특청양(고매운맛)</span></td>
+                <td data-label="규격">3kg / 10kg</td>
+                <td class="use-cell" data-label="용도·특징">
+                  <strong>얼큰 짬뽕 육수·고추기름, 쭈꾸미·낙지볶음</strong>
+                  <span>일반 청양보다 한 단계 높은 강렬한 매운맛 스펙</span>
+                </td>
+              </tr>
+              <tr id="cn-jungbo" data-origin="import" data-grind="cook">
+                <th scope="row">중국산 중보</th>
+                <td data-label="원산지"><span class="origin-pill origin-cn">중국산</span></td>
+                <td data-label="입도·용도">조리용(중간 입자)</td>
+                <td data-label="매운맛"><span class="heat heat-mild">보통맛</span></td>
+                <td data-label="규격">3kg / 10kg</td>
+                <td class="use-cell" data-label="용도·특징">
+                  <strong>일반 제육볶음, 닭갈비, 오징어볶음, 반찬 조림·무침</strong>
+                  <span>회전율 높은 배달·한식당의 다목적 표준 양념용</span>
+                </td>
+              </tr>
+              <tr id="cn-jungcheong" data-origin="import" data-grind="cook">
+                <th scope="row">중국산 중청</th>
+                <td data-label="원산지"><span class="origin-pill origin-cn">중국산</span></td>
+                <td data-label="입도·용도">조리용(중간 입자)</td>
+                <td data-label="매운맛"><span class="heat heat-cheong">청양매운맛</span></td>
+                <td data-label="규격">3kg / 10kg</td>
+                <td class="use-cell" data-label="용도·특징">
+                  <strong>매운 제육볶음, 매운 찜닭, 닭발, 매운탕</strong>
+                  <span>양념 숙성 후에도 색과 매운맛이 변하지 않는 조리 전용 스펙</span>
+                </td>
+              </tr>
+              <tr id="cn-jungteuk" data-origin="import" data-grind="cook">
+                <th scope="row">중국산 중특청</th>
+                <td data-label="원산지"><span class="origin-pill origin-cn">중국산</span></td>
+                <td data-label="입도·용도">조리용(중간 입자)</td>
+                <td data-label="매운맛"><span class="heat heat-extra">특청양(고매운맛)</span></td>
+                <td data-label="규격">3kg / 10kg</td>
+                <td class="use-cell" data-label="용도·특징">
+                  <strong>야식·포차 매운 볶음류, 불닭 양념</strong>
+                  <span>액상 캡사이신 사용을 줄이고 자연스러운 매운맛을 내는 고함량 블렌딩</span>
+                </td>
+              </tr>
+              <tr id="cn-dabo" data-origin="import" data-grind="fine">
+                <th scope="row">중국산 다보</th>
+                <td data-label="원산지"><span class="origin-pill origin-cn">중국산</span></td>
+                <td data-label="입도·용도">다대기용(고운 입자)</td>
+                <td data-label="매운맛"><span class="heat heat-mild">보통맛</span></td>
+                <td data-label="규격">3kg / 10kg</td>
+                <td class="use-cell" data-label="용도·특징">
+                  <strong>순한 떡볶이 소스, 일반 국밥·육개장 다대기 베이스</strong>
+                  <span>대량 배합 시에도 덩어리지지 않는 균일한 고운 입도</span>
+                </td>
+              </tr>
+              <tr id="cn-dacheong" data-origin="import" data-grind="fine">
+                <th scope="row">중국산 다청</th>
+                <td data-label="원산지"><span class="origin-pill origin-cn">중국산</span></td>
+                <td data-label="입도·용도">다대기용(고운 입자)</td>
+                <td data-label="매운맛"><span class="heat heat-cheong">청양매운맛</span></td>
+                <td data-label="규격">3kg / 10kg</td>
+                <td class="use-cell" data-label="용도·특징">
+                  <strong>매운 떡볶이 소스, 칼칼한 순대국·해장국 다대기, 비빔면 양념장</strong>
+                  <span>분식·국밥 전문점 최다 발주 품목</span>
+                </td>
+              </tr>
+              <tr id="cn-dateuk" data-origin="import" data-grind="fine">
+                <th scope="row">중국산 다특청</th>
+                <td data-label="원산지"><span class="origin-pill origin-cn">중국산</span></td>
+                <td data-label="입도·용도">다대기용(고운 입자)</td>
+                <td data-label="매운맛"><span class="heat heat-extra">특청양(고매운맛)</span></td>
+                <td data-label="규격">3kg / 10kg</td>
+                <td class="use-cell" data-label="용도·특징">
+                  <strong>고매운맛 떡볶이·닭발·불닭 소스 제조용</strong>
+                  <span>강렬한 매운맛과 진한 붉은 점도를 동시에 요구하는 전문점용</span>
+                </td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="note">견적에는 품목, 입자(고운/굵은/김치용), 포장 무게, 월 사용량, 상표(고수표 또는 자체 브랜드)를 적어 주시면 됩니다. <a href="./contact.html">문의 페이지</a>에서 그대로 보낼 수 있습니다.</p>
+        <p class="empty" id="catalog-empty" hidden>선택한 원산지와 입도에 해당하는 품목이 없습니다. 전체를 다시 눌러 주세요.</p>
+        <p class="note">특청양(고매운맛)은 중국산 김특청·중특청·다특청입니다. 국내산은 보통맛과 청양매운맛 6종입니다. 수분, 색도, 캡사이신 수치는 시료와 성적서로 확인합니다.</p>
+      </div>
+    </section>
+
+    <section class="section" id="supply">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">B2B</p>
+          <h2>납품·샘플 신청 및 견적 문의</h2>
+          <p class="muted">기본 규격은 3kg와 10kg입니다. 사용량이 큰 거래처는 15kg·20kg 벌크, 배합과 상표가 정해진 경우에는 OEM 주문제작으로 상담합니다. 영업 대표 진성택 · <span class="nowrap">010-2249-5554</span></p>
+        </div>
+        <div class="pack-grid">
+          <article class="card">
+            <p class="tag">기본 규격</p>
+            <h3>3kg / 10kg</h3>
+            <p>15개 품목 공통 포장입니다. 3kg는 품목 비교와 소량 발주, 10kg는 업소 기본 납품 단위입니다.</p>
+          </article>
+          <article class="card">
+            <p class="tag">벌크</p>
+            <h3>15kg · 20kg</h3>
+            <p>김치 공장, 소스 제조, 식자재 라인처럼 배합량이 많은 곳에 맞춥니다. 포장 형태는 문의에서 정합니다.</p>
+          </article>
+          <article class="card">
+            <p class="tag">OEM</p>
+            <h3>주문제작</h3>
+            <p>입자, 매운맛 배합, 상표, 포장 단위를 거래처 기준으로 생산합니다. 향신료조제품 위탁도 함께 상담합니다.</p>
+          </article>
+        </div>
+        <div class="supply-actions">
+          <a class="btn btn-red" href="./contact.html">납품·샘플·견적 문의</a>
+          <a class="btn btn-ghost" href="tel:01022495554">010-2249-5554</a>
+        </div>
+        <p class="note">문의에는 품목명(예: 중국산 다청), 규격(3kg / 10kg / 15kg / 20kg), 월 사용량, 상표(고수표 또는 자체 브랜드)를 적어 주십시오. 샘플은 수령 주소와 희망 일정이 필요합니다.</p>
       </div>
     </section>
   </main>
