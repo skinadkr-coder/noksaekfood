@@ -439,10 +439,26 @@ ul, ol { margin: 0; padding: 0; }
 .section { padding: 84px 0; }
 
 .creed {
-  background: var(--white);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  position: relative;
+  isolation: isolate;
+  background: #1c1412 url("./pepper_raw.png") center 40% / cover no-repeat;
+  border-top: 0;
+  border-bottom: 0;
+  color: #fff;
 }
+
+.creed::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, rgba(17, 24, 39, 0.9) 0%, rgba(28, 20, 18, 0.82) 52%, rgba(28, 20, 18, 0.66) 100%);
+}
+
+.creed .container { position: relative; z-index: 1; }
+
+.creed .kicker { color: #fcd34d; }
 
 .creed-words {
   display: flex;
@@ -472,7 +488,7 @@ ul, ol { margin: 0; padding: 0; }
 
 .creed-role {
   margin: 22px 0 8px;
-  color: var(--gold-deep);
+  color: #fcd34d;
   font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -491,7 +507,8 @@ ul, ol { margin: 0; padding: 0; }
   padding: 22px 24px;
   border-left: 4px solid var(--gold);
   border-radius: 0 12px 12px 0;
-  background: var(--gold-soft);
+  background: #fff7e6;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
 }
 
 .creed-pledge p {
@@ -1177,6 +1194,7 @@ a.email-copy {
     color: var(--charcoal);
   }
   .app-title { left: 148px; }
+  .creed { background-position: center 35%; }
   .creed h2 { font-size: 1.7rem; line-height: 1.5; }
   .creed-words { gap: 12px; margin-bottom: 22px; }
   .creed-words li { min-height: 46px; padding: 0 18px; font-size: 1.05rem; }
