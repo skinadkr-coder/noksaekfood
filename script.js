@@ -8,6 +8,29 @@
   var drawerClose = document.querySelector(".app-drawer-close");
   var page = document.body.getAttribute("data-page") || "";
 
+  document.querySelectorAll("[data-back]").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+      var sameOrigin = false;
+      try {
+        sameOrigin = document.referrer && new URL(document.referrer).origin === location.origin;
+      } catch (error) {
+        sameOrigin = false;
+      }
+      if (sameOrigin && history.length > 1) {
+        history.back();
+        return;
+      }
+      var category = "";
+      try {
+        category = new URLSearchParams(location.search).get("category") || "";
+      } catch (error) {
+        category = "";
+      }
+      location.href = category ? "./products.html" : "./index.html";
+    });
+  });
+
   document.querySelectorAll("[data-nav]").forEach(function (link) {
     if (link.getAttribute("data-nav") === page) {
       link.classList.add("is-active");

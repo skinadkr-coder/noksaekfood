@@ -1547,6 +1547,35 @@ a.email-copy {
 html.is-category .catalog-prelude { display: none; }
 .category-nav { display: none; margin: 0 0 14px; }
 html.is-category .category-nav { display: block; }
+.back-row { margin: 0 0 16px; }
+.catalog-back-top { display: none; }
+html.is-category .catalog-back-top { display: block; }
+.catalog-back-bottom { margin: 22px 0 0; }
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1.5px solid #c82323;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1e1b18;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.back-link:hover,
+.back-link:focus {
+  background: #c82323;
+  color: #ffffff;
+}
+@media (max-width: 768px) {
+  .back-link {
+    min-height: 52px;
+    padding: 12px 20px;
+    font-size: 1.05rem;
+  }
+}
 html.is-category .catalog-section { padding-top: 28px; }
 
 .catalog-tools {
