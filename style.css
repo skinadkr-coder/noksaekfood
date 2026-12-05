@@ -147,10 +147,10 @@ ul, ol { margin: 0; padding: 0; }
 }
 
 .brand-text small {
-  color: var(--muted);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  color: var(--charcoal);
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
 
 .site-nav {
@@ -279,6 +279,19 @@ ul, ol { margin: 0; padding: 0; }
 
 .app-logo .brand-mark { width: 32px; height: 32px; }
 
+.app-brand {
+  display: none;
+  align-items: center;
+  flex: 0 0 auto;
+  margin-left: 2px;
+  color: var(--charcoal);
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
 .nav-dim {
   position: fixed;
   inset: 0;
@@ -304,8 +317,14 @@ ul, ol { margin: 0; padding: 0; }
   text-align: center;
 }
 
-.btn-red { background: var(--red); color: white; }
+.btn-red { background: var(--red); color: #ffffff; }
 .btn-red:hover { background: var(--red-dark); }
+.nav-tools .btn-red,
+.nav-tools .btn-red:hover,
+.nav-tools .btn-red:focus,
+.nav-tools .btn-red:active {
+  color: #ffffff;
+}
 .btn-gold { background: var(--gold); color: var(--charcoal-deep); }
 .btn-gold:hover { background: #f59e0b; }
 .btn-line {
@@ -1013,6 +1032,8 @@ a.email-copy {
   }
   body[data-page="home"] .app-logo { display: inline-flex; }
   body:not([data-page="home"]) .app-back { display: inline-flex; }
+  .app-brand { display: flex; font-size: 1.125rem; font-weight: 800; }
+  .app-title { left: 132px; }
   .app-actions { margin-left: auto; }
   .app-bar .nav-toggle {
     display: inline-flex;
@@ -1082,6 +1103,16 @@ a.email-copy {
   }
   .nav-tools .btn { min-height: 52px; font-size: 1.05rem; }
   .band .container { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 768px) {
+  .brand-text small,
+  .app-brand {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--charcoal);
+  }
+  .app-title { left: 148px; }
 }
 
 @media (max-width: 680px) {
