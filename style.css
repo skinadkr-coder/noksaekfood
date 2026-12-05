@@ -871,34 +871,76 @@ a.email-copy {
   list-style: none;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
+  gap: 16px;
+  align-items: stretch;
 }
 .steps li {
-  position: relative;
+  display: flex;
+  flex-direction: column;
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: 14px;
-  padding: 18px 16px 16px;
-  min-height: 150px;
+  padding: 12px 12px 18px;
+  box-shadow: var(--shadow);
+}
+.step-photo {
+  margin: 0 0 14px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #faf7f2;
+}
+.step-photo img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.step-photo img.is-tight {
+  transform: scale(1.62);
+  transform-origin: center 60%;
+}
+.step-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 40px;
+  margin-bottom: 8px;
 }
 .steps .num {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 38px;
+  height: 38px;
+  margin: 0;
+  border-radius: 999px;
+  background: #faf7f2;
+  color: #b91c1c;
   font-family: var(--serif);
-  color: var(--gold-deep);
   font-size: 0.95rem;
-  margin-bottom: 6px;
+  font-weight: 800;
+}
+.steps h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.steps li p {
+  margin: 0;
+  line-height: 1.75;
 }
 .ccp {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  background: var(--red);
-  color: white;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  background: #c82323;
+  color: #ffffff;
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.04em;
   border-radius: 999px;
-  padding: 3px 8px;
+  padding: 4px 9px;
 }
 
 .gallery {
@@ -1176,7 +1218,7 @@ a.email-copy {
   .split,
   .split.reverse,
   .contact-layout,
-  .steps { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; gap: 14px; }
   .product-grid { grid-template-columns: 1fr 1fr; }
   .gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 180px; }
   .site-header { backdrop-filter: none; }
@@ -1300,6 +1342,7 @@ a.email-copy {
 }
 
 @media (max-width: 680px) {
+  .steps { grid-template-columns: 1fr; gap: 18px; }
   .container { width: min(var(--wrap), calc(100% - 28px)); }
   .stats,
   .card-grid,
