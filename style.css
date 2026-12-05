@@ -562,7 +562,7 @@ ul, ol { margin: 0; padding: 0; }
 .page-hero {
   background:
     linear-gradient(100deg, rgba(17, 24, 39, 0.94), rgba(127, 29, 29, 0.88)),
-    url("./factory_outside.jpg") center 45% / cover no-repeat;
+    url("./factory_outside.png?v=2") center 45% / cover no-repeat;
   color: white;
   padding: 54px 0 48px;
 }
