@@ -325,8 +325,16 @@ ul, ol { margin: 0; padding: 0; }
 .nav-tools .btn-red:active {
   color: #ffffff;
 }
-.btn-gold { background: var(--gold); color: var(--charcoal-deep); }
-.btn-gold:hover { background: #f59e0b; }
+.hero .btn-gold,
+.hero .btn-gold:hover,
+.hero .btn-gold:focus,
+.hero .btn-gold:active {
+  background: #c82323;
+  color: #ffffff;
+  font-weight: 700;
+}
+.hero .btn-gold:hover,
+.hero .btn-gold:focus { background: #a91e1e; }
 .btn-line {
   background: transparent;
   color: white;
