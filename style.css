@@ -438,6 +438,70 @@ ul, ol { margin: 0; padding: 0; }
 
 .section { padding: 84px 0; }
 
+.creed {
+  background: var(--white);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.creed-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.creed-words li {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--red-soft);
+  color: var(--red);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.creed h2 {
+  max-width: 14em;
+  line-height: 1.45;
+}
+
+.creed-role {
+  margin: 22px 0 8px;
+  color: var(--gold-deep);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.creed-mission {
+  max-width: 38em;
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.85;
+}
+
+.creed-pledge {
+  max-width: 46em;
+  margin: 0;
+  padding: 22px 24px;
+  border-left: 4px solid var(--gold);
+  border-radius: 0 12px 12px 0;
+  background: var(--gold-soft);
+}
+
+.creed-pledge p {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  line-height: 1.75;
+  color: var(--charcoal);
+}
+
 .section-head { max-width: 680px; margin-bottom: 32px; }
 
 .kicker {
@@ -1113,6 +1177,12 @@ a.email-copy {
     color: var(--charcoal);
   }
   .app-title { left: 148px; }
+  .creed h2 { font-size: 1.7rem; line-height: 1.5; }
+  .creed-words { gap: 12px; margin-bottom: 22px; }
+  .creed-words li { min-height: 46px; padding: 0 18px; font-size: 1.05rem; }
+  .creed-mission { font-size: 1.08rem; line-height: 1.9; }
+  .creed-pledge { padding: 22px 18px; }
+  .creed-pledge p { font-size: 1.12rem; line-height: 1.85; }
 }
 
 @media (max-width: 680px) {
