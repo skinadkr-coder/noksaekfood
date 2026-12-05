@@ -642,6 +642,8 @@ ul, ol { margin: 0; padding: 0; }
 
 .checklist { list-style: none; margin-top: 18px; }
 
+.hygiene-action { margin: 16px 0 0; }
+
 .checklist li {
   position: relative;
   padding-left: 22px;
@@ -1371,7 +1373,38 @@ a.email-copy {
     font-weight: 800;
     color: var(--charcoal);
   }
-  .app-title { left: 148px; }
+  .app-title { display: none; }
+  .hygiene .split {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+  .hygiene .split > div { padding: 0 16px; }
+  .hygiene .checklist {
+    display: grid;
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .hygiene .checklist li {
+    margin: 0;
+    line-height: 1.6;
+  }
+  .hygiene .frame {
+    margin: 0;
+  }
+  .hygiene .frame img {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+  .hygiene .frame figcaption {
+    line-height: 1.55;
+  }
+  .hygiene-action { margin-top: 22px; }
+  .hygiene .btn {
+    width: 100%;
+    min-height: 52px;
+    padding: 0 20px;
+  }
   .creed { padding: 64px 0; }
   .creed-grid { grid-template-columns: 1fr; gap: 32px; }
   .creed h2 { max-width: none; font-size: 1.7rem; line-height: 1.5; }
