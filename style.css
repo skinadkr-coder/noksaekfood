@@ -439,32 +439,26 @@ ul, ol { margin: 0; padding: 0; }
 .section { padding: 84px 0; }
 
 .creed {
-  position: relative;
-  isolation: isolate;
-  background: #19120f url("./pepper_raw.png") center 40% / cover no-repeat;
-  border-top: 0;
-  border-bottom: 0;
-  color: #ffffff;
+  background: #faf7f2;
+  color: #1e1b18;
+  border-top: 1px solid #efe6d8;
+  border-bottom: 1px solid #efe6d8;
 }
 
-.creed::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: linear-gradient(rgba(25, 18, 15, 0.72), rgba(25, 18, 15, 0.72));
+.creed-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 52px;
+  align-items: start;
 }
 
-.creed .container { position: relative; z-index: 1; }
-
-.creed .kicker { color: #f6e7c1; }
+.creed .kicker { color: #b91c1c; }
 
 .creed-words {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin: 0 0 18px;
+  margin: 0 0 20px;
   padding: 0;
   list-style: none;
 }
@@ -472,53 +466,136 @@ ul, ol { margin: 0; padding: 0; }
 .creed-words li {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
-  padding: 0 16px;
+  min-height: 42px;
+  padding: 0 18px;
   border-radius: 999px;
-  background: var(--red-soft);
-  color: var(--red);
+  background: #b91c1c;
+  color: #ffffff;
   font-weight: 800;
   letter-spacing: -0.03em;
+  box-shadow: 0 8px 18px rgba(185, 28, 28, 0.18);
 }
 
 .creed h2 {
-  max-width: 14em;
+  max-width: 12em;
+  margin-bottom: 8px;
+  color: #1e1b18;
   line-height: 1.45;
-  color: #ffffff;
 }
+
+.creed h2 span { color: #b91c1c; }
 
 .creed-role {
   margin: 22px 0 8px;
-  color: #f6e7c1;
+  color: #b91c1c;
   font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.08em;
 }
 
 .creed-mission {
-  max-width: 38em;
-  margin: 0;
-  color: #f6e7c1;
+  max-width: 36em;
+  margin: 0 0 8px;
+  color: #1e1b18;
   font-size: 1.12rem;
   line-height: 1.85;
 }
 
 .creed-pledge {
-  max-width: 46em;
-  margin: 0;
-  padding: 22px 24px;
-  border-left: 4px solid var(--gold);
-  border-radius: 0 12px 12px 0;
-  background: #fff7e6;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+  margin: 18px 0 0;
+  padding: 22px 24px 24px;
+  border: 1px solid #ead9b4;
+  border-left: 4px solid #d4a017;
+  border-radius: 16px;
+  background: #fffdf8;
+  box-shadow: 0 12px 28px rgba(30, 27, 24, 0.06);
 }
 
-.creed-pledge p {
+.creed-pledge .creed-role { margin-top: 0; }
+
+.creed-pledge p:last-child {
   margin: 0;
   font-family: var(--serif);
-  font-size: 1.15rem;
-  line-height: 1.75;
-  color: var(--charcoal);
+  font-size: 1.12rem;
+  line-height: 1.8;
+  color: #1e1b18;
+}
+
+.creed-side { display: grid; gap: 14px; }
+
+.creed-card {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #eadfcb;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 14px 32px rgba(30, 27, 24, 0.08);
+}
+
+.creed-card-media {
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.creed-card-media img {
+  width: 100%;
+  height: 168px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.creed-card-main .creed-card-media img {
+  height: 268px;
+  object-position: center 42%;
+}
+
+.creed-card.is-fine .creed-card-media img {
+  transform: scale(1.28);
+  transform-origin: center 62%;
+}
+
+.creed-card figcaption {
+  padding: 11px 16px 13px;
+  color: #1e1b18;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.creed-shots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.creed-points {
+  display: grid;
+  gap: 8px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.creed-points li {
+  display: grid;
+  grid-template-columns: 4.2em 1fr;
+  gap: 10px;
+  align-items: baseline;
+  padding: 12px 16px;
+  border: 1px solid #eadfcb;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.creed-points strong {
+  color: #b91c1c;
+  font-size: 0.92rem;
+}
+
+.creed-points span {
+  color: #1e1b18;
+  font-size: 0.98rem;
+  line-height: 1.55;
 }
 
 .section-head { max-width: 680px; margin-bottom: 32px; }
@@ -1196,13 +1273,17 @@ a.email-copy {
     color: var(--charcoal);
   }
   .app-title { left: 148px; }
-  .creed { background-position: center 35%; }
-  .creed h2 { font-size: 1.7rem; line-height: 1.5; }
+  .creed { padding: 64px 0; }
+  .creed-grid { grid-template-columns: 1fr; gap: 32px; }
+  .creed h2 { max-width: none; font-size: 1.7rem; line-height: 1.5; }
   .creed-words { gap: 12px; margin-bottom: 22px; }
   .creed-words li { min-height: 46px; padding: 0 18px; font-size: 1.05rem; }
   .creed-mission { font-size: 1.08rem; line-height: 1.9; }
-  .creed-pledge { padding: 22px 18px; }
-  .creed-pledge p { font-size: 1.12rem; line-height: 1.85; }
+  .creed-pledge { padding: 22px 18px 24px; }
+  .creed-pledge p:last-child { font-size: 1.12rem; line-height: 1.85; }
+  .creed-card-main .creed-card-media img { height: 220px; }
+  .creed-card-media img { height: 156px; }
+  .creed-points li { padding: 14px 16px; }
 }
 
 @media (max-width: 680px) {
