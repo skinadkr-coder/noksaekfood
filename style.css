@@ -1083,6 +1083,18 @@ a.email-copy {
 }
 .band h2 { color: white; margin: 0 0 6px; }
 .band p { margin: 0; color: rgba(255, 255, 255, 0.8); }
+.band .btn,
+.band .btn:hover,
+.band .btn:focus,
+.band .btn:active {
+  background: #c82323;
+  color: #ffffff;
+  font-weight: 700;
+}
+.band .btn:hover,
+.band .btn:focus {
+  background: #a91e1e;
+}
 
 .site-footer {
   background: var(--charcoal-deep);
