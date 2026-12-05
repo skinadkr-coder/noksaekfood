@@ -4,6 +4,8 @@
   var header = document.querySelector(".site-header");
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.querySelector("#site-nav");
+  var dim = document.querySelector(".nav-dim");
+  var drawerClose = document.querySelector(".app-drawer-close");
   var page = document.body.getAttribute("data-page") || "";
 
   document.querySelectorAll("[data-nav]").forEach(function (link) {
@@ -19,6 +21,7 @@
     toggle.setAttribute("aria-expanded", "false");
     var label = toggle.querySelector(".sr-only");
     if (label) label.textContent = "메뉴 열기";
+    if (dim) dim.hidden = true;
     document.body.classList.remove("is-locked");
   }
 
@@ -27,7 +30,9 @@
     toggle.setAttribute("aria-expanded", "true");
     var label = toggle.querySelector(".sr-only");
     if (label) label.textContent = "메뉴 닫기";
+    if (dim) dim.hidden = false;
     document.body.classList.add("is-locked");
+    if (drawerClose) drawerClose.focus();
   }
 
   if (toggle && nav && header) {
@@ -36,6 +41,20 @@
       else openMenu();
     });
 
+    if (drawerClose) {
+      drawerClose.addEventListener("click", function () {
+        closeMenu();
+        toggle.focus();
+      });
+    }
+
+    if (dim) {
+      dim.addEventListener("click", function () {
+        closeMenu();
+        toggle.focus();
+      });
+    }
+
     nav.addEventListener("click", function (event) {
       if (event.target.closest("a")) {
         setTimeout(closeMenu, 0);
@@ -43,7 +62,10 @@
     });
 
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") closeMenu();
+      if (event.key === "Escape" && header.classList.contains("is-open")) {
+        closeMenu();
+        toggle.focus();
+      }
     });
 
     document.addEventListener("click", function (event) {
@@ -54,6 +76,15 @@
       if (window.innerWidth > 980) closeMenu();
     });
   }
+
+  document.querySelectorAll("[data-app-back]").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      if (window.history.length > 1) {
+        event.preventDefault();
+        window.history.back();
+      }
+    });
+  });
 
   var dialog = document.getElementById("lightbox");
   if (dialog) {

@@ -27,11 +27,13 @@
         </svg>
         <span class="brand-text"><strong>고수표</strong><small>녹색푸드</small></span>
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-        <span class="nav-toggle-lines"></span>
-        <span class="sr-only">메뉴 열기</span>
-      </button>
       <nav class="site-nav" id="site-nav" aria-label="주요">
+        <div class="app-drawer-head">
+          <strong>메뉴</strong>
+          <button class="app-drawer-close" type="button" aria-label="메뉴 닫기">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
         <ul>
           <li><a href="./index.html" data-nav="home">홈</a></li>
           <li><a href="./about.html" data-nav="about">회사소개</a></li>
@@ -46,6 +48,37 @@
         </div>
       </nav>
     </div>
+    <div class="app-bar">
+      <a class="app-logo" href="./index.html" aria-label="고수표 홈">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="24" fill="#B91C1C"/>
+          <circle cx="24" cy="24" r="21.2" fill="none" stroke="#D97706" stroke-width="1.4"/>
+          <path fill="#fff" d="M22.1 14.2c.9 0 1.6.6 1.8 1.5l.8 6.2h7.4c1.9 0 3.2 1.8 2.8 3.6l-1.8 8.4c-.4 1.6-1.8 2.7-3.4 2.7H23c-1.1 0-2-.9-2-2V21c0-.6.3-1.1.7-1.5l2.4-5.3z"/>
+          <path fill="#FDE68A" d="M15.6 21.2h4.6v14.2h-4.6c-1 0-1.8-.8-1.8-1.8V23c0-1 .8-1.8 1.8-1.8z"/>
+        </svg>
+      </a>
+      <a class="app-back" href="./index.html" data-app-back>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14.5 5.5L8 12l6.5 6.5"/></svg>
+        <span class="sr-only">뒤로가기</span>
+      </a>
+      <p class="app-title">인증현황</p>
+      <div class="app-actions">
+        <a class="app-icon" href="./contact.html" aria-label="문의하기">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 9a6 6 0 1 1 12 0c0 5.5 2 7 2 7H4s2-1.5 2-7z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M10 18a2 2 0 0 0 4 0"/></svg>
+        </a>
+        <a class="app-icon" href="./products.html" aria-label="품목 검색">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="6.25" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M16 16l4 4"/></svg>
+        </a>
+        <a class="app-icon" href="./contact.html" aria-label="납품 문의">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" d="M6.5 7h13l-1.4 8.5H8z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6.5 7L5.2 4H2.5"/><circle cx="9" cy="19.5" r="1.15" fill="currentColor"/><circle cx="17" cy="19.5" r="1.15" fill="currentColor"/></svg>
+        </a>
+        <button class="nav-toggle app-icon" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="nav-toggle-lines"></span>
+          <span class="sr-only">메뉴 열기</span>
+        </button>
+      </div>
+    </div>
+    <button class="nav-dim" type="button" hidden aria-label="메뉴 닫기"></button>
   </header>
 
   <main id="main">

@@ -231,6 +231,64 @@ ul, ol { margin: 0; padding: 0; }
 .site-header.is-open .nav-toggle-lines::before { top: 0; transform: rotate(45deg); }
 .site-header.is-open .nav-toggle-lines::after { top: 0; transform: rotate(-45deg); }
 
+.app-bar,
+.app-drawer-head { display: none; }
+
+.app-title {
+  margin: 0;
+  min-width: 0;
+  color: var(--charcoal);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.app-actions { display: flex; align-items: center; }
+
+.app-icon,
+.app-back,
+.app-logo,
+.app-drawer-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--charcoal);
+  padding: 0;
+  cursor: pointer;
+}
+
+.app-icon:hover,
+.app-back:hover,
+.app-logo:hover,
+.app-drawer-close:hover { background: var(--paper); }
+
+.app-logo,
+.app-back { display: none; }
+
+.app-logo .brand-mark { width: 32px; height: 32px; }
+
+.nav-dim {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  border: 0;
+  padding: 0;
+  background: rgba(17, 24, 39, 0.55);
+  cursor: pointer;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -929,26 +987,100 @@ a.email-copy {
   .steps { grid-template-columns: 1fr; }
   .product-grid { grid-template-columns: 1fr 1fr; }
   .gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 180px; }
-  .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
-  .site-nav {
-    display: none;
+  .site-header { backdrop-filter: none; }
+  .site-header::before { display: none; }
+  .header-inner {
+    display: block;
+    min-height: 0;
+    height: 0;
+    overflow: visible;
+  }
+  .header-inner > .brand { display: none; }
+  .app-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 58px;
+    padding: 0 4px 0 6px;
+    gap: 2px;
+  }
+  .app-title {
     position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
+    left: 54px;
+    right: 180px;
+    max-width: none;
+    transform: none;
+  }
+  body[data-page="home"] .app-logo { display: inline-flex; }
+  body:not([data-page="home"]) .app-back { display: inline-flex; }
+  .app-actions { margin-left: auto; }
+  .app-bar .nav-toggle {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
     margin: 0;
-    padding: 8px 16px 18px;
-    background: white;
-    border-bottom: 1px solid var(--line);
-    box-shadow: var(--shadow);
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+  }
+  .app-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 58px;
+    margin: 0 0 8px;
+  }
+  .app-drawer-head strong {
+    font-family: var(--serif);
+    font-size: 1.45rem;
+  }
+  .site-nav {
+    display: flex;
+    position: fixed;
+    z-index: 50;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    width: min(320px, 86vw);
+    margin: 0;
+    padding: 8px 20px 32px;
+    background: var(--white);
+    box-shadow: -16px 0 40px rgba(17, 24, 39, 0.16);
     flex-direction: column;
     align-items: stretch;
+    overflow: auto;
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.24s ease;
   }
-  .site-header.is-open .site-nav { display: flex; }
-  .site-nav ul { flex-direction: column; align-items: stretch; }
-  .site-nav ul a { min-height: 46px; }
-  .nav-tools { flex-direction: column; align-items: stretch; }
-  .header-phone { padding: 8px 11px; }
+  .site-header.is-open .site-nav {
+    transform: translateX(0);
+    visibility: visible;
+  }
+  .site-nav ul { flex-direction: column; align-items: stretch; gap: 0; }
+  .site-nav ul a {
+    width: 100%;
+    min-height: 56px;
+    padding: 0 8px;
+    border-radius: 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.125rem;
+  }
+  .nav-tools {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .header-phone {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 4px;
+    font-size: 1.15rem;
+  }
+  .nav-tools .btn { min-height: 52px; font-size: 1.05rem; }
   .band .container { flex-direction: column; align-items: flex-start; }
 }
 
