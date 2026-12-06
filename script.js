@@ -1,3 +1,17 @@
+/* 공지 팝업 — 아래 객체만 고치면 됩니다.
+   enabled를 false로 두면 팝업을 띄우지 않습니다.
+   id, title, body 중 하나라도 바꾸면, 이전에 숨긴 방문자에게도 다시 보입니다.
+*/
+var SITE_NOTICE = {
+  enabled: true,
+  id: "2026-12-06-supply",
+  title: "납품·단가 안내",
+  body: [
+    "업소용 단가와 규격, 샘플, OEM은 문의로 안내합니다.",
+    "전화 010-6558-8977 · 실시간 단가는 단가표에서 확인하실 수 있습니다."
+  ]
+};
+
 (function () {
   "use strict";
 
@@ -445,4 +459,181 @@
       copyAddress(link.getAttribute("data-email") || "skinadkr@gmail.com");
     });
   });
+})();
+
+(function () {
+  "use strict";
+
+  var notice = window.SITE_NOTICE;
+  if (!notice || notice.enabled === false) return;
+
+  var title = String(notice.title || "").trim();
+  var paragraphs = noticeParagraphs(notice.body);
+  if (!title || !paragraphs.length) return;
+
+  var hideKey = "noksaekfood.notice.hide";
+  var sessionKey = "noksaekfood.notice.closed";
+  var mark = noticeStamp(notice.id, title, paragraphs);
+  if (hiddenForToday(hideKey, mark) || closedThisVisit(sessionKey, mark)) return;
+
+  var root = document.createElement("div");
+  root.className = "notice-modal";
+  root.hidden = true;
+
+  var backdrop = document.createElement("div");
+  backdrop.className = "notice-backdrop";
+
+  var dialog = document.createElement("div");
+  dialog.className = "notice-dialog";
+  dialog.setAttribute("role", "dialog");
+  dialog.setAttribute("aria-modal", "true");
+  dialog.setAttribute("aria-labelledby", "notice-title");
+
+  var head = document.createElement("div");
+  head.className = "notice-head";
+
+  var headingWrap = document.createElement("div");
+  var kicker = document.createElement("p");
+  kicker.className = "notice-kicker";
+  kicker.textContent = "공지";
+  var heading = document.createElement("h2");
+  heading.id = "notice-title";
+  heading.textContent = title;
+  headingWrap.appendChild(kicker);
+  headingWrap.appendChild(heading);
+
+  var closeX = document.createElement("button");
+  closeX.type = "button";
+  closeX.className = "notice-x";
+  closeX.setAttribute("aria-label", "닫기");
+  closeX.textContent = "×";
+
+  head.appendChild(headingWrap);
+  head.appendChild(closeX);
+
+  var body = document.createElement("div");
+  body.className = "notice-body";
+  paragraphs.forEach(function (text) {
+    var p = document.createElement("p");
+    p.textContent = text;
+    body.appendChild(p);
+  });
+
+  var foot = document.createElement("div");
+  foot.className = "notice-foot";
+
+  var label = document.createElement("label");
+  label.className = "notice-today";
+  var checkbox = document.createElement("input");
+  checkbox.type = "checkbox";
+  checkbox.className = "notice-check";
+  var labelText = document.createElement("span");
+  labelText.textContent = "오늘 하루 보지 않기";
+  label.appendChild(checkbox);
+  label.appendChild(labelText);
+
+  var confirmBtn = document.createElement("button");
+  confirmBtn.type = "button";
+  confirmBtn.className = "notice-confirm";
+  confirmBtn.textContent = "확인";
+
+  foot.appendChild(label);
+  foot.appendChild(confirmBtn);
+  dialog.appendChild(head);
+  dialog.appendChild(body);
+  dialog.appendChild(foot);
+  root.appendChild(backdrop);
+  root.appendChild(dialog);
+  document.body.appendChild(root);
+
+  var lastFocus = null;
+
+  function openNotice() {
+    lastFocus = document.activeElement;
+    root.hidden = false;
+    document.body.classList.add("is-locked");
+    closeX.focus();
+  }
+
+  function closeNotice() {
+    if (checkbox.checked) {
+      try {
+        localStorage.setItem(hideKey, JSON.stringify({
+          stamp: mark,
+          day: todayKey(),
+          id: String(notice.id || "")
+        }));
+      } catch (error) { /* 저장을 못 해도 이번 화면은 닫습니다 */ }
+    }
+    try { sessionStorage.setItem(sessionKey, mark); } catch (error) { /* 같은 방문 동안만 기억 */ }
+    root.hidden = true;
+    if (!document.querySelector(".site-header.is-open")) {
+      document.body.classList.remove("is-locked");
+    }
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+  }
+
+  closeX.addEventListener("click", closeNotice);
+  confirmBtn.addEventListener("click", closeNotice);
+  backdrop.addEventListener("click", closeNotice);
+
+  dialog.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeNotice();
+      return;
+    }
+    if (event.key !== "Tab") return;
+    var items = [closeX, checkbox, confirmBtn];
+    var first = items[0];
+    var last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  openNotice();
+
+  function noticeParagraphs(value) {
+    if (Array.isArray(value)) {
+      return value.map(function (item) { return String(item || "").trim(); }).filter(Boolean);
+    }
+    return String(value || "").split(/\n{2,}/).map(function (item) {
+      return item.trim();
+    }).filter(Boolean);
+  }
+
+  function noticeStamp(id, headingText, lines) {
+    return String(id || "") + "\n" + headingText + "\n" + lines.join("\n");
+  }
+
+  function todayKey() {
+    var date = new Date();
+    var month = String(date.getMonth() + 1);
+    var day = String(date.getDate());
+    if (month.length < 2) month = "0" + month;
+    if (day.length < 2) day = "0" + day;
+    return date.getFullYear() + "-" + month + "-" + day;
+  }
+
+  function hiddenForToday(key, stamp) {
+    try {
+      var saved = JSON.parse(localStorage.getItem(key) || "null");
+      return !!(saved && saved.stamp === stamp && saved.day === todayKey());
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function closedThisVisit(key, stamp) {
+    try {
+      return sessionStorage.getItem(key) === stamp;
+    } catch (error) {
+      return false;
+    }
+  }
 })();
