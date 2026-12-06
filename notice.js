@@ -1,0 +1,282 @@
+/* 공지사항 탭의 ‘웹에 게시(CSV)’ 주소를 아래에 붙입니다.
+   1행: 표시여부, 공지ID, 제목, 내용
+   2행: 팝업에 넣을 값
+   표시여부는 ON, TRUE, Y 일 때만 열립니다.
+*/
+const NOTICE_CSV_URL = "여기에_공지_CSV_링크_붙여넣기";
+
+(function () {
+  "use strict";
+
+  var HIDE_KEY = "noksaekfood.notice.hide";
+  var SESSION_KEY = "noksaekfood.notice.closed";
+  var FALLBACK = {
+    id: "default-notice",
+    title: "납품·단가 안내",
+    body: "업소용 단가와 규격, 샘플, OEM은 문의로 안내합니다.\n전화 010-6558-8977 · 실시간 단가는 단가표에서 확인하실 수 있습니다."
+  };
+
+  var root = document.getElementById("site-notice");
+  var current = FALLBACK;
+  var wired = false;
+
+  if (!sheetReady(NOTICE_CSV_URL)) {
+    showNotice(FALLBACK);
+    return;
+  }
+
+  shutNotice(root);
+
+  fetch(NOTICE_CSV_URL, { cache: "no-store" })
+    .then(function (response) {
+      if (!response.ok) throw new Error("status");
+      return response.text();
+    })
+    .then(function (text) {
+      var sample = String(text || "").replace(/^\uFEFF/, "").trim();
+      if (!sample || sample.charAt(0) === "<") throw new Error("html");
+      var notice = parseNotice(sample);
+      if (!notice) throw new Error("parse");
+      if (!isOn(notice.visible)) {
+        shutNotice(root);
+        return;
+      }
+      if (!notice.title) {
+        shutNotice(root);
+        return;
+      }
+      if (hiddenForToday(notice.id) || closedThisVisit(notice.id)) {
+        shutNotice(root);
+        return;
+      }
+      showNotice(notice);
+    })
+    .catch(function () {
+      if (hiddenForToday(FALLBACK.id) || closedThisVisit(FALLBACK.id)) {
+        shutNotice(root);
+        return;
+      }
+      showNotice(FALLBACK);
+    });
+
+  function sheetReady(url) {
+    var value = String(url || "").trim();
+    return /^https?:\/\//i.test(value) && value.indexOf("여기에_") === -1;
+  }
+
+  function isOn(value) {
+    var token = String(value || "").replace(/\s/g, "").toUpperCase();
+    return token === "ON" || token === "TRUE" || token === "Y";
+  }
+
+  function parseCsv(text) {
+    var data = String(text || "").replace(/^\uFEFF/, "");
+    var tableRows = [];
+    var row = [];
+    var cell = "";
+    var quoted = false;
+
+    for (var i = 0; i < data.length; i++) {
+      var ch = data.charAt(i);
+      if (quoted) {
+        if (ch === '"') {
+          if (data.charAt(i + 1) === '"') {
+            cell += '"';
+            i += 1;
+          } else {
+            quoted = false;
+          }
+        } else {
+          cell += ch;
+        }
+      } else if (ch === '"') {
+        quoted = true;
+      } else if (ch === ",") {
+        row.push(cell);
+        cell = "";
+      } else if (ch === "\n") {
+        row.push(cell);
+        tableRows.push(row);
+        row = [];
+        cell = "";
+      } else if (ch !== "\r") {
+        cell += ch;
+      }
+    }
+    if (cell.length || row.length) {
+      row.push(cell);
+      tableRows.push(row);
+    }
+    return tableRows;
+  }
+
+  function columnIndex(headers, name) {
+    var target = String(name || "").replace(/\s/g, "").toLowerCase();
+    for (var i = 0; i < headers.length; i++) {
+      if (String(headers[i]).replace(/\s/g, "").toLowerCase() === target) return i;
+    }
+    return -1;
+  }
+
+  function cell(row, index) {
+    if (index < 0 || !row || index >= row.length) return "";
+    return String(row[index] || "").trim();
+  }
+
+  function parseNotice(text) {
+    var rows = parseCsv(text).filter(function (row) {
+      return row.some(function (value) { return String(value).trim() !== ""; });
+    });
+    if (rows.length < 2) return null;
+    var headers = rows[0];
+    var data = rows[1];
+    var visibleIndex = columnIndex(headers, "표시여부");
+    var idIndex = columnIndex(headers, "공지ID");
+    var titleIndex = columnIndex(headers, "제목");
+    var bodyIndex = columnIndex(headers, "내용");
+    if (visibleIndex < 0 || idIndex < 0 || titleIndex < 0 || bodyIndex < 0) return null;
+    return {
+      visible: cell(data, visibleIndex),
+      id: cell(data, idIndex),
+      title: cell(data, titleIndex),
+      body: cell(data, bodyIndex)
+    };
+  }
+
+  function ensureRoot() {
+    if (root && root.isConnected) return root;
+    root = document.getElementById("site-notice");
+    if (root) return root;
+    root = document.createElement("div");
+    root.id = "site-notice";
+    root.className = "notice-modal";
+    root.innerHTML = '<div class="notice-backdrop" data-notice-close></div>'
+      + '<div class="notice-dialog" role="dialog" aria-modal="true" aria-labelledby="notice-title">'
+      + '<div class="notice-head"><div><p class="notice-kicker">공지</p><h2 id="notice-title"></h2></div>'
+      + '<button class="notice-x" type="button" aria-label="닫기">×</button></div>'
+      + '<div class="notice-body"></div>'
+      + '<div class="notice-foot"><label class="notice-today"><input class="notice-check" type="checkbox"><span>오늘 하루 보지 않기</span></label>'
+      + '<button class="notice-confirm" type="button">확인</button></div></div>';
+    document.body.appendChild(root);
+    return root;
+  }
+
+  function fillBody(container, text) {
+    container.textContent = "";
+    var normalized = String(text || "").replace(/\\n/g, "\n").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+    var paragraph = document.createElement("p");
+    var parts = normalized.split(/(\n|\|)/);
+    parts.forEach(function (part) {
+      if (part === "\n" || part === "|") paragraph.appendChild(document.createElement("br"));
+      else if (part) paragraph.appendChild(document.createTextNode(part));
+    });
+    container.appendChild(paragraph);
+  }
+
+  function showNotice(notice) {
+    var modal = ensureRoot();
+    current = {
+      id: String(notice.id || ""),
+      title: String(notice.title || ""),
+      body: String(notice.body || "")
+    };
+    var heading = modal.querySelector("#notice-title");
+    var body = modal.querySelector(".notice-body");
+    if (heading) heading.textContent = current.title;
+    if (body) fillBody(body, current.body);
+    wire(modal);
+    document.body.appendChild(modal);
+    modal.classList.add("is-open");
+    modal.removeAttribute("hidden");
+    modal.style.display = "flex";
+    modal.style.zIndex = "9999";
+    document.body.classList.add("is-locked");
+    var closeX = modal.querySelector(".notice-x");
+    if (closeX) closeX.focus();
+  }
+
+  function shutNotice(node) {
+    var modal = node || root;
+    if (!modal) return;
+    modal.classList.remove("is-open");
+    modal.removeAttribute("hidden");
+    modal.style.display = "none";
+    if (!document.querySelector(".site-header.is-open")) {
+      document.body.classList.remove("is-locked");
+    }
+  }
+
+  function wire(modal) {
+    if (wired) return;
+    wired = true;
+    var backdrop = modal.querySelector(".notice-backdrop");
+    var dialog = modal.querySelector(".notice-dialog");
+    var closeX = modal.querySelector(".notice-x");
+    var checkbox = modal.querySelector(".notice-check");
+    var confirmBtn = modal.querySelector(".notice-confirm");
+
+    function closeNotice() {
+      if (checkbox && checkbox.checked) {
+        try {
+          localStorage.setItem(HIDE_KEY, JSON.stringify({
+            id: current.id,
+            day: todayKey()
+          }));
+        } catch (error) { /* 저장을 못 해도 이번 화면은 닫습니다 */ }
+      }
+      try { sessionStorage.setItem(SESSION_KEY, current.id); } catch (error) { /* 같은 방문 동안만 기억 */ }
+      shutNotice(modal);
+    }
+
+    if (closeX) closeX.addEventListener("click", closeNotice);
+    if (confirmBtn) confirmBtn.addEventListener("click", closeNotice);
+    if (backdrop) backdrop.addEventListener("click", closeNotice);
+    if (dialog) {
+      dialog.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          closeNotice();
+          return;
+        }
+        if (event.key !== "Tab") return;
+        var items = [closeX, checkbox, confirmBtn].filter(Boolean);
+        if (!items.length) return;
+        var first = items[0];
+        var last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      });
+    }
+  }
+
+  function todayKey() {
+    var date = new Date();
+    var month = String(date.getMonth() + 1);
+    var day = String(date.getDate());
+    if (month.length < 2) month = "0" + month;
+    if (day.length < 2) day = "0" + day;
+    return date.getFullYear() + "-" + month + "-" + day;
+  }
+
+  function hiddenForToday(id) {
+    try {
+      var saved = JSON.parse(localStorage.getItem(HIDE_KEY) || "null");
+      return !!(saved && String(saved.id) === String(id) && saved.day === todayKey());
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function closedThisVisit(id) {
+    try {
+      return sessionStorage.getItem(SESSION_KEY) === String(id);
+    } catch (error) {
+      return false;
+    }
+  }
+})();
