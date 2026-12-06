@@ -680,6 +680,7 @@ ul, ol { margin: 0; padding: 0; }
 }
 
 .card-grid { grid-template-columns: repeat(4, 1fr); }
+.system-grid { grid-template-columns: repeat(3, 1fr); }
 .product-grid { grid-template-columns: repeat(3, 1fr); }
 .cert-grid { grid-template-columns: repeat(2, 1fr); }
 .addr-grid,
@@ -1382,6 +1383,7 @@ a.email-copy {
     color: var(--charcoal);
   }
   .app-title { display: none; }
+  .filter-btn { min-height: 44px; }
   .hygiene .split {
     grid-template-columns: 1fr;
     gap: 28px;
@@ -1703,6 +1705,68 @@ html.is-category .catalog-section { padding-top: 28px; }
   margin-bottom: 16px;
 }
 
+.price-tools {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.price-search-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.price-search {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--charcoal);
+  font: inherit;
+}
+
+.price-status {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border: 1px solid #eadfcb;
+  border-radius: 12px;
+  background: #fffdf8;
+  color: #1e1b18;
+  line-height: 1.6;
+}
+
+.price-status.is-error {
+  border-color: #f0c9c9;
+  background: #fff7f7;
+}
+
+.price-status.is-live {
+  border-color: #eadfcb;
+  background: #ffffff;
+}
+
+.price-table td.is-price,
+.price-table th.is-price {
+  color: #b91c1c;
+  font-weight: 800;
+}
+
+.price-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
 .filter-label {
   display: block;
   margin: 0 0 8px;
@@ -1790,6 +1854,7 @@ html.is-category .catalog-section { padding-top: 28px; }
 .heat-extra { background: var(--red); color: white; }
 .origin-kr { background: var(--red-soft); color: var(--red-dark); }
 .origin-cn { background: var(--paper-2); color: var(--charcoal); }
+.origin-ask { background: #fff7ed; color: #9a3412; }
 
 .use-cell { width: 40%; line-height: 1.55; }
 .use-cell strong {

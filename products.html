@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>취급품목 | 고수표 · 녹색푸드</title>
-  <meta name="description" content="고수표 고춧가루 15종. 국내산 100% 6종, 엄선 중국산 9종. 김치용·조리용·다대기용 입도와 보통·청양·특청양 매운맛. 기본 규격 3kg·10kg, 15kg·20kg 벌크와 OEM.">
+  <meta name="description" content="고수표 고춧가루. 김치용·한식용·장용·중식용과 기본맛·청양·매운맛, 베트남 장용(미분). 기본 규격 3kg·10kg, 15kg·20kg 벌크와 OEM.">
   <meta name="theme-color" content="#B91C1C">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
@@ -21,7 +21,7 @@
       } catch (error) {
         category = "";
       }
-      if (category === "kimchi" || category === "cooking" || category === "cook" || category === "dadaegi" || category === "fine" || category === "all") {
+      if (category === "kimchi" || category === "hansik" || category === "korean" || category === "cooking" || category === "cook" || category === "jang" || category === "jangyong" || category === "dadaegi" || category === "fine" || category === "chinese" || category === "china" || category === "vietnam" || category === "vn" || category === "all") {
         document.documentElement.classList.add("is-category");
         if ("scrollRestoration" in history) history.scrollRestoration = "manual";
       }
@@ -53,6 +53,7 @@
           <li><a href="./about.html" data-nav="about">회사소개</a></li>
           <li><a href="./facility.html" data-nav="facility">생산설비</a></li>
           <li><a href="./products.html" data-nav="products">취급품목</a></li>
+          <li><a href="./price.html" data-nav="price">단가표</a></li>
           <li><a href="./cert.html" data-nav="cert">인증현황</a></li>
           <li><a href="./contact.html" data-nav="contact">문의하기</a></li>
         </ul>
@@ -99,10 +100,10 @@
   <main id="main">
     <section class="page-hero catalog-prelude">
       <div class="container">
-        <p class="back-row"><a class="back-link" href="./index.html" data-back>← 이전 화면으로</a></p>
+        <p class="back-row"><a class="back-link" href="./index.html" data-back>← 뒤로가기</a></p>
         <p class="crumb"><a href="./index.html">홈</a> <span aria-hidden="true">/</span> 취급품목</p>
         <h1>취급품목</h1>
-        <p class="lede">용도에 맞춰 입도와 매운맛을 나눈 고춧가루 15종입니다. 국내산 100% 6종, 엄선 중국산 9종이며 기본 포장은 3kg와 10kg입니다.</p>
+        <p class="lede">공장과 영업 현장에서 쓰는 용도 기준으로 나눈 고춧가루입니다. 김치용, 한식용, 장용, 중식용에 기본맛·청양·매운맛을 두고, 베트남 장용(미분)을 별도 라인으로 둡니다. 기본 포장은 3kg와 10kg입니다.</p>
       </div>
     </section>
 
@@ -110,44 +111,62 @@
       <div class="container">
         <div class="section-head">
           <p class="kicker">SYSTEM</p>
-          <h2>용도별 맞춤 입도·매운맛 블렌딩 시스템</h2>
-          <p class="muted">품목명은 입도 글자와 매운맛 글자를 붙인 이름입니다. 김·중·다는 입자, 보·청·특청은 매운맛입니다. 예를 들어 중청은 조리용 중간 입자의 청양매운맛입니다.</p>
+          <h2>용도별 맞춤 매운맛 블렌딩 시스템</h2>
+          <p class="muted">품목명은 용도와 맛 단계를 붙입니다. 기본맛, 청양, 매운맛을 용도 앞에 둡니다. 예를 들어 청양 한식용은 한식 조리에 맞춘 청양 매운맛입니다. 베트남 장용은 현장에서 베트남 미분으로도 부릅니다.</p>
         </div>
         <div class="card-grid system-grid">
           <article class="card">
             <div class="grind-bar">
               <span class="grind-mark">김</span>
-              <img class="grind-shot is-kimchi" src="./pepper_kimchi.png" alt="김치용 굵은 고춧가루" width="640" height="640">
+              <img class="grind-shot is-kimchi" src="./pepper_kimchi.png" alt="김치용 고춧가루" width="640" height="640">
             </div>
-            <h3>김치용 · 굵은 입자</h3>
-            <p>배추김치, 겉절이, 깍두기처럼 고추 결이 보여야 하는 양념입니다. 색이 입자로 남습니다.</p>
+            <h3>김치용</h3>
+            <p>배추김치, 겉절이, 깍두기처럼 고추 결이 살아야 하는 양념입니다. 기본맛 · 청양 · 매운맛.</p>
             <a class="more" href="./products.html?category=kimchi">김치용 품목 보기</a>
           </article>
           <article class="card">
             <div class="grind-bar">
-              <span class="grind-mark">중</span>
-              <img class="grind-shot" src="./pepper_coarse.png" alt="조리용 중간 입자 고춧가루" width="640" height="640">
+              <span class="grind-mark">한</span>
+              <img class="grind-shot" src="./pepper_coarse.png" alt="한식용 고춧가루" width="640" height="640">
             </div>
-            <h3>조리용 · 중간 입자</h3>
-            <p>제육볶음, 닭갈비, 나물 무침, 찌개 양념에 맞춥니다. 수분과 섞여도 양념 색이 유지되게 뽑습니다.</p>
-            <a class="more" href="./products.html?category=cooking">조리용 품목 보기</a>
+            <h3>한식용</h3>
+            <p>한식당과 식자재의 무침, 볶음, 찌개에 맞춘 기본 한식 조리용입니다. 기본맛 · 청양 · 매운맛.</p>
+            <a class="more" href="./products.html?category=hansik">한식용 품목 보기</a>
           </article>
           <article class="card">
             <div class="grind-bar">
-              <span class="grind-mark">다</span>
-              <img class="grind-shot" src="./pepper_fine.png" alt="다대기용 고운 고춧가루" width="640" height="640">
+              <span class="grind-mark">장</span>
+              <img class="grind-shot" src="./pepper_fine.png" alt="장용 고춧가루" width="640" height="640">
             </div>
-            <h3>다대기용 · 고운 입자</h3>
-            <p>국밥 다대기, 떡볶이 소스, 양념장처럼 가루가 바로 풀려야 하는 조리입니다.</p>
-            <a class="more" href="./products.html?category=dadaegi">다대기용 품목 보기</a>
+            <h3>장용</h3>
+            <p>다대기, 양념장, 소스, 장류처럼 색과 농도, 풀림이 중요한 배합용입니다. 기본맛 · 청양 · 매운맛.</p>
+            <a class="more" href="./products.html?category=jang">장용 품목 보기</a>
           </article>
           <article class="card">
             <div class="grind-bar">
-              <span class="grind-mark is-wide">보·청·특청</span>
-              <img class="grind-shot" src="./pepper_raw.png" alt="매운맛 블렌딩에 쓰는 고추" width="640" height="640">
+              <span class="grind-mark is-wide">중식</span>
+              <img class="grind-shot" src="./pepper_raw.png" alt="중식용 고춧가루" width="640" height="640">
             </div>
-            <h3>매운맛 블렌딩</h3>
-            <p>같은 입도에서 보통맛, 청양매운맛, 특청양(고매운맛)을 나눕니다. 특청양은 중국산 라인에 있습니다.</p>
+            <h3>중식용</h3>
+            <p>중식 요리, 중식 소스, 볶음 요리처럼 중식 업소에 맞춘 용도입니다. 기본맛 · 청양 · 매운맛.</p>
+            <a class="more" href="./products.html?category=chinese">중식용 품목 보기</a>
+          </article>
+          <article class="card">
+            <div class="grind-bar">
+              <span class="grind-mark is-wide">베트남</span>
+              <img class="grind-shot" src="./pepper_fine.png" alt="베트남 장용 미분" width="640" height="640">
+            </div>
+            <h3>베트남 장용(미분)</h3>
+            <p>현장에서 베트남 장용 또는 베트남 미분으로 부르는 고매운맛 전용 라인입니다.</p>
+            <a class="more" href="./products.html?category=vietnam">베트남 장용 보기</a>
+          </article>
+          <article class="card">
+            <div class="grind-bar">
+              <span class="grind-mark is-wide">전체</span>
+              <img class="grind-shot" src="./pepper_raw.png" alt="용도별 고춧가루" width="640" height="640">
+            </div>
+            <h3>전체 품목</h3>
+            <p>네 가지 용도의 기본맛·청양·매운맛과 베트남 장용(미분)을 한 목록에서 봅니다.</p>
             <a class="more" href="./products.html?category=all">전체 품목 보기</a>
           </article>
         </div>
@@ -157,14 +176,14 @@
     <section class="section catalog-prelude" style="padding-top: 0;">
       <div class="container">
         <div class="section-head">
-          <p class="kicker">PARTICLE</p>
-          <h2>입도별 대표 제품</h2>
-          <p class="muted">굵기마다 대표 사진을 둡니다. 같은 입자에서 보통·청양·특청양으로 매운맛을 나누며, 특청양은 중국산 품목입니다.</p>
+          <p class="kicker">USE</p>
+          <h2>용도별 대표 품목</h2>
+          <p class="muted">용도마다 기본맛, 청양, 매운맛을 둡니다. 베트남 장용(미분)은 고매운맛 전용 라인입니다.</p>
         </div>
         <div class="powder-grid">
           <article class="card powder-card">
             <div class="powder-visual">
-              <img src="./images/kimchi-powder.jpg" alt="김치용 굵은 입자 고춧가루" width="1600" height="1200" onerror="this.onerror=null;this.parentElement.classList.add('is-missing');this.remove();">
+              <img src="./images/kimchi-powder.jpg" alt="김치용 고춧가루" width="1600" height="1200" onerror="this.onerror=null;this.parentElement.classList.add('is-missing');this.remove();">
               <div class="powder-placeholder">
                 <strong>이미지를 넣어 주세요</strong>
                 <span>권장 파일명 <code>images/kimchi-powder.jpg</code></span>
@@ -172,54 +191,89 @@
               </div>
             </div>
             <div class="powder-body">
-              <p class="tag">김</p>
-              <h3>김치용 · 굵은 입자</h3>
+              <p class="tag">김치용</p>
+              <h3>김치용</h3>
               <dl class="powder-spec">
-                <div><dt>입자</dt><dd>굵은 입자</dd></div>
-                <div><dt>매운맛</dt><dd class="powder-heats"><span class="heat heat-mild">보통</span><span class="heat heat-cheong">청양</span><span class="heat heat-extra">특청양</span></dd></div>
-                <div><dt>주 사용</dt><dd>배추김치, 겉절이, 깍두기, 무생채</dd></div>
+                <div><dt>맛 단계</dt><dd class="powder-heats"><span class="heat heat-mild">기본맛</span><span class="heat heat-cheong">청양</span><span class="heat heat-extra">매운맛</span></dd></div>
+                <div><dt>주 사용</dt><dd>배추김치, 겉절이, 깍두기</dd></div>
               </dl>
-              <a class="btn btn-dark" href="#catalog" data-grind-jump="kimchi">김치용 규격 보기</a>
+              <a class="btn btn-dark" href="./products.html?category=kimchi">김치용 품목 보기</a>
             </div>
           </article>
           <article class="card powder-card">
             <div class="powder-visual">
-              <img src="./images/cook-powder.jpg" alt="조리용 중간 입자 고춧가루" width="1600" height="1200" onerror="this.onerror=null;this.parentElement.classList.add('is-missing');this.remove();">
+              <img src="./images/hansik-powder.jpg" alt="한식용 고춧가루" width="1600" height="1200" onerror="this.onerror=null;this.parentElement.classList.add('is-missing');this.remove();">
               <div class="powder-placeholder">
                 <strong>이미지를 넣어 주세요</strong>
-                <span>권장 파일명 <code>images/cook-powder.jpg</code></span>
+                <span>권장 파일명 <code>images/hansik-powder.jpg</code></span>
                 <span>권장 해상도 1600×1200px</span>
               </div>
             </div>
             <div class="powder-body">
-              <p class="tag">중</p>
-              <h3>조리용 · 중간 입자</h3>
+              <p class="tag">한식용</p>
+              <h3>한식용</h3>
               <dl class="powder-spec">
-                <div><dt>입자</dt><dd>중간 입자</dd></div>
-                <div><dt>매운맛</dt><dd class="powder-heats"><span class="heat heat-mild">보통</span><span class="heat heat-cheong">청양</span><span class="heat heat-extra">특청양</span></dd></div>
-                <div><dt>주 사용</dt><dd>제육볶음, 닭갈비, 나물 무침, 찌개 양념</dd></div>
+                <div><dt>맛 단계</dt><dd class="powder-heats"><span class="heat heat-mild">기본맛</span><span class="heat heat-cheong">청양</span><span class="heat heat-extra">매운맛</span></dd></div>
+                <div><dt>주 사용</dt><dd>무침, 볶음, 찌개</dd></div>
               </dl>
-              <a class="btn btn-dark" href="#catalog" data-grind-jump="cook">조리용 규격 보기</a>
+              <a class="btn btn-dark" href="./products.html?category=hansik">한식용 품목 보기</a>
             </div>
           </article>
           <article class="card powder-card">
             <div class="powder-visual">
-              <img src="./images/sauce-powder.jpg" alt="다대기용 고운 입자 고춧가루" width="1600" height="1200" onerror="this.onerror=null;this.parentElement.classList.add('is-missing');this.remove();">
+              <img src="./images/jang-powder.jpg" alt="장용 고춧가루" width="1600" height="1200" onerror="this.onerror=null;this.parentElement.classList.add('is-missing');this.remove();">
               <div class="powder-placeholder">
                 <strong>이미지를 넣어 주세요</strong>
-                <span>권장 파일명 <code>images/sauce-powder.jpg</code></span>
+                <span>권장 파일명 <code>images/jang-powder.jpg</code></span>
                 <span>권장 해상도 1600×1200px</span>
               </div>
             </div>
             <div class="powder-body">
-              <p class="tag">다</p>
-              <h3>다대기용 · 고운 입자</h3>
+              <p class="tag">장용</p>
+              <h3>장용</h3>
               <dl class="powder-spec">
-                <div><dt>입자</dt><dd>고운 입자</dd></div>
-                <div><dt>매운맛</dt><dd class="powder-heats"><span class="heat heat-mild">보통</span><span class="heat heat-cheong">청양</span><span class="heat heat-extra">특청양</span></dd></div>
-                <div><dt>주 사용</dt><dd>국밥 다대기, 떡볶이 소스, 양념장</dd></div>
+                <div><dt>맛 단계</dt><dd class="powder-heats"><span class="heat heat-mild">기본맛</span><span class="heat heat-cheong">청양</span><span class="heat heat-extra">매운맛</span></dd></div>
+                <div><dt>주 사용</dt><dd>다대기, 양념장, 소스, 장류</dd></div>
               </dl>
-              <a class="btn btn-dark" href="#catalog" data-grind-jump="fine">다대기용 규격 보기</a>
+              <a class="btn btn-dark" href="./products.html?category=jang">장용 품목 보기</a>
+            </div>
+          </article>
+          <article class="card powder-card">
+            <div class="powder-visual">
+              <img src="./images/chinese-powder.jpg" alt="중식용 고춧가루" width="1600" height="1200" onerror="this.onerror=null;this.parentElement.classList.add('is-missing');this.remove();">
+              <div class="powder-placeholder">
+                <strong>이미지를 넣어 주세요</strong>
+                <span>권장 파일명 <code>images/chinese-powder.jpg</code></span>
+                <span>권장 해상도 1600×1200px</span>
+              </div>
+            </div>
+            <div class="powder-body">
+              <p class="tag">중식용</p>
+              <h3>중식용</h3>
+              <dl class="powder-spec">
+                <div><dt>맛 단계</dt><dd class="powder-heats"><span class="heat heat-mild">기본맛</span><span class="heat heat-cheong">청양</span><span class="heat heat-extra">매운맛</span></dd></div>
+                <div><dt>주 사용</dt><dd>중식 요리, 중식 소스, 볶음</dd></div>
+              </dl>
+              <a class="btn btn-dark" href="./products.html?category=chinese">중식용 품목 보기</a>
+            </div>
+          </article>
+          <article class="card powder-card">
+            <div class="powder-visual">
+              <img src="./images/vietnam-powder.jpg" alt="베트남 장용 미분" width="1600" height="1200" onerror="this.onerror=null;this.parentElement.classList.add('is-missing');this.remove();">
+              <div class="powder-placeholder">
+                <strong>이미지를 넣어 주세요</strong>
+                <span>권장 파일명 <code>images/vietnam-powder.jpg</code></span>
+                <span>권장 해상도 1600×1200px</span>
+              </div>
+            </div>
+            <div class="powder-body">
+              <p class="tag">베트남</p>
+              <h3>베트남 장용(미분)</h3>
+              <dl class="powder-spec">
+                <div><dt>맛 단계</dt><dd class="powder-heats"><span class="heat heat-extra">매운맛</span></dd></div>
+                <div><dt>주 사용</dt><dd>강렬한 매운맛이 필요한 장·소스</dd></div>
+              </dl>
+              <a class="btn btn-dark" href="./products.html?category=vietnam">베트남 장용 보기</a>
             </div>
           </article>
         </div>
@@ -229,11 +283,11 @@
     <section class="section catalog-section" id="catalog">
       <div class="container">
         <div class="section-head">
-          <p class="back-row catalog-back-top"><a class="back-link" href="./index.html" data-back>← 이전 화면으로</a></p>
-          <p class="category-nav"><a class="link-more" href="./products.html">입도·매운맛 안내 보기</a></p>
+          <p class="back-row catalog-back-top"><a class="back-link" href="./index.html" data-back>← 뒤로가기</a></p>
+          <p class="category-nav"><a class="link-more" href="./products.html">용도·매운맛 안내 보기</a></p>
           <p class="kicker">LINEUP</p>
           <h2 id="catalog-title">전 품목 규격</h2>
-          <p class="muted" id="catalog-lead">국내산 100% 6종, 엄선 중국산 9종입니다. 원산지와 입도를 누르면 목록이 바로 걸러집니다.</p>
+          <p class="muted" id="catalog-lead">김치용·한식용·장용은 국내산 100%와 엄선 중국산을 구분합니다. 중식용과 베트남 장용(미분)의 원산지는 상담 시 안내합니다.</p>
         </div>
 
         <div class="catalog-tools">
@@ -245,24 +299,26 @@
               <button class="origin-tab" type="button" data-origin-filter="import" aria-pressed="false">엄선 수입산</button>
             </div>
           </div>
-          <div class="grind-filters" role="group" aria-label="입도·용도">
-            <span class="filter-label">입도·용도</span>
+          <div class="grind-filters" role="group" aria-label="용도">
+            <span class="filter-label">용도</span>
             <button class="filter-btn is-active" type="button" data-grind-filter="all" aria-pressed="true">전체</button>
-            <button class="filter-btn" type="button" data-grind-filter="kimchi" aria-pressed="false">김치용·굵은</button>
-            <button class="filter-btn" type="button" data-grind-filter="cook" aria-pressed="false">조리용·중간</button>
-            <button class="filter-btn" type="button" data-grind-filter="fine" aria-pressed="false">다대기용·고운</button>
+            <button class="filter-btn" type="button" data-grind-filter="kimchi" aria-pressed="false">김치용</button>
+            <button class="filter-btn" type="button" data-grind-filter="hansik" aria-pressed="false">한식용</button>
+            <button class="filter-btn" type="button" data-grind-filter="jang" aria-pressed="false">장용</button>
+            <button class="filter-btn" type="button" data-grind-filter="chinese" aria-pressed="false">중식용</button>
+            <button class="filter-btn" type="button" data-grind-filter="vietnam" aria-pressed="false">베트남 장용</button>
           </div>
         </div>
-        <p class="result-count" id="catalog-count" aria-live="polite">15개 품목</p>
+        <p class="result-count" id="catalog-count" aria-live="polite">19개 품목</p>
 
         <div class="table-wrap" id="catalog-wrap">
           <table class="spec-table catalog-table" id="catalog-table">
-            <caption class="sr-only">고수표 고춧가루 15종 규격. 원산지, 입도, 매운맛, 포장, 용도.</caption>
+            <caption class="sr-only">고수표 고춧가루 용도별 규격. 원산지, 용도, 매운맛, 포장.</caption>
             <thead>
               <tr>
                 <th scope="col">품목</th>
                 <th scope="col">원산지</th>
-                <th scope="col">입도·용도</th>
+                <th scope="col">용도</th>
                 <th scope="col">매운맛</th>
                 <th scope="col">규격</th>
                 <th scope="col">용도·특징</th>
@@ -270,10 +326,10 @@
             </thead>
             <tbody id="catalog-body">
               <tr id="kr-kimbo" data-origin="domestic" data-grind="kimchi">
-                <th scope="row">국내산 김보</th>
+                <th scope="row">국내산 김치용</th>
                 <td data-label="원산지"><span class="origin-pill origin-kr">국내산 100%</span></td>
-                <td data-label="입도·용도">김치용(굵은 입자)</td>
-                <td data-label="매운맛"><span class="heat heat-mild">보통맛</span></td>
+                <td data-label="용도">김치용</td>
+                <td data-label="매운맛"><span class="heat heat-mild">기본맛</span></td>
                 <td data-label="규격">3kg / 10kg</td>
                 <td class="use-cell" data-label="용도·특징">
                   <strong>배추김치, 겉절이, 깍두기, 무생채</strong>
@@ -281,54 +337,54 @@
                 </td>
               </tr>
               <tr id="kr-kimcheong" data-origin="domestic" data-grind="kimchi">
-                <th scope="row">국내산 김청</th>
+                <th scope="row">국내산 청양 김치용</th>
                 <td data-label="원산지"><span class="origin-pill origin-kr">국내산 100%</span></td>
-                <td data-label="입도·용도">김치용(굵은 입자)</td>
-                <td data-label="매운맛"><span class="heat heat-cheong">청양매운맛</span></td>
+                <td data-label="용도">김치용</td>
+                <td data-label="매운맛"><span class="heat heat-cheong">청양</span></td>
                 <td data-label="규격">3kg / 10kg</td>
                 <td class="use-cell" data-label="용도·특징">
                   <strong>매운 배추김치, 아구찜·해물찜, 얼큰 전골류</strong>
                   <span>국내산 청양고추 배합으로 깔끔하고 칼칼한 매운맛 구현</span>
                 </td>
               </tr>
-              <tr id="kr-jungbo" data-origin="domestic" data-grind="cook">
-                <th scope="row">국내산 중보</th>
+              <tr id="kr-jungbo" data-origin="domestic" data-grind="hansik">
+                <th scope="row">국내산 한식용</th>
                 <td data-label="원산지"><span class="origin-pill origin-kr">국내산 100%</span></td>
-                <td data-label="입도·용도">조리용(중간 입자)</td>
-                <td data-label="매운맛"><span class="heat heat-mild">보통맛</span></td>
+                <td data-label="용도">한식용</td>
+                <td data-label="매운맛"><span class="heat heat-mild">기본맛</span></td>
                 <td data-label="규격">3kg / 10kg</td>
                 <td class="use-cell" data-label="용도·특징">
                   <strong>제육볶음, 닭갈비, 나물·생채 무침, 찌개 양념</strong>
                   <span>수분과 잘 어우러지며 텁텁함 없이 깔끔한 양념 색감 유지</span>
                 </td>
               </tr>
-              <tr id="kr-jungcheong" data-origin="domestic" data-grind="cook">
-                <th scope="row">국내산 중청</th>
+              <tr id="kr-jungcheong" data-origin="domestic" data-grind="hansik">
+                <th scope="row">국내산 청양 한식용</th>
                 <td data-label="원산지"><span class="origin-pill origin-kr">국내산 100%</span></td>
-                <td data-label="입도·용도">조리용(중간 입자)</td>
-                <td data-label="매운맛"><span class="heat heat-cheong">청양매운맛</span></td>
+                <td data-label="용도">한식용</td>
+                <td data-label="매운맛"><span class="heat heat-cheong">청양</span></td>
                 <td data-label="규격">3kg / 10kg</td>
                 <td class="use-cell" data-label="용도·특징">
                   <strong>매운 제육볶음, 낙지·오징어볶음, 매운 갈비찜</strong>
                   <span>볶음·찜 조리 시 붉은 코팅감과 알싸한 풍미 극대화</span>
                 </td>
               </tr>
-              <tr id="kr-dabo" data-origin="domestic" data-grind="fine">
-                <th scope="row">국내산 다보</th>
+              <tr id="kr-dabo" data-origin="domestic" data-grind="jang">
+                <th scope="row">국내산 장용</th>
                 <td data-label="원산지"><span class="origin-pill origin-kr">국내산 100%</span></td>
-                <td data-label="입도·용도">다대기용(고운 입자)</td>
-                <td data-label="매운맛"><span class="heat heat-mild">보통맛</span></td>
+                <td data-label="용도">장용</td>
+                <td data-label="매운맛"><span class="heat heat-mild">기본맛</span></td>
                 <td data-label="규격">3kg / 10kg</td>
                 <td class="use-cell" data-label="용도·특징">
                   <strong>설렁탕·곰탕·국밥 다대기, 고추장 담금용</strong>
                   <span>국물에 뭉침 없이 부드럽게 풀리는 미세 입자 스펙</span>
                 </td>
               </tr>
-              <tr id="kr-dacheong" data-origin="domestic" data-grind="fine">
-                <th scope="row">국내산 다청</th>
+              <tr id="kr-dacheong" data-origin="domestic" data-grind="jang">
+                <th scope="row">국내산 청양 장용</th>
                 <td data-label="원산지"><span class="origin-pill origin-kr">국내산 100%</span></td>
-                <td data-label="입도·용도">다대기용(고운 입자)</td>
-                <td data-label="매운맛"><span class="heat heat-cheong">청양매운맛</span></td>
+                <td data-label="용도">장용</td>
+                <td data-label="매운맛"><span class="heat heat-cheong">청양</span></td>
                 <td data-label="규격">3kg / 10kg</td>
                 <td class="use-cell" data-label="용도·특징">
                   <strong>순대국·해장국·육개장 다대기, 비빔국수·쫄면 양념장</strong>
@@ -336,10 +392,10 @@
                 </td>
               </tr>
               <tr id="cn-kimbo" data-origin="import" data-grind="kimchi">
-                <th scope="row">중국산 김보</th>
+                <th scope="row">중국산 김치용</th>
                 <td data-label="원산지"><span class="origin-pill origin-cn">중국산</span></td>
-                <td data-label="입도·용도">김치용(굵은 입자)</td>
-                <td data-label="매운맛"><span class="heat heat-mild">보통맛</span></td>
+                <td data-label="용도">김치용</td>
+                <td data-label="매운맛"><span class="heat heat-mild">기본맛</span></td>
                 <td data-label="규격">3kg / 10kg</td>
                 <td class="use-cell" data-label="용도·특징">
                   <strong>업소용 배추김치, 겉절이, 깍두기, 보쌈김치</strong>
@@ -347,10 +403,10 @@
                 </td>
               </tr>
               <tr id="cn-kimcheong" data-origin="import" data-grind="kimchi">
-                <th scope="row">중국산 김청</th>
+                <th scope="row">중국산 청양 김치용</th>
                 <td data-label="원산지"><span class="origin-pill origin-cn">중국산</span></td>
-                <td data-label="입도·용도">김치용(굵은 입자)</td>
-                <td data-label="매운맛"><span class="heat heat-cheong">청양매운맛</span></td>
+                <td data-label="용도">김치용</td>
+                <td data-label="매운맛"><span class="heat heat-cheong">청양</span></td>
                 <td data-label="규격">3kg / 10kg</td>
                 <td class="use-cell" data-label="용도·특징">
                   <strong>실비 스타일 매운 김치, 짬뽕 고추기름 추출, 아구찜·해물찜</strong>
@@ -358,88 +414,132 @@
                 </td>
               </tr>
               <tr id="cn-kimteuk" data-origin="import" data-grind="kimchi">
-                <th scope="row">중국산 김특청</th>
+                <th scope="row">중국산 매운맛 김치용</th>
                 <td data-label="원산지"><span class="origin-pill origin-cn">중국산</span></td>
-                <td data-label="입도·용도">김치용(굵은 입자)</td>
-                <td data-label="매운맛"><span class="heat heat-extra">특청양(고매운맛)</span></td>
+                <td data-label="용도">김치용</td>
+                <td data-label="매운맛"><span class="heat heat-extra">매운맛</span></td>
                 <td data-label="규격">3kg / 10kg</td>
                 <td class="use-cell" data-label="용도·특징">
                   <strong>얼큰 짬뽕 육수·고추기름, 쭈꾸미·낙지볶음</strong>
                   <span>일반 청양보다 한 단계 높은 강렬한 매운맛 스펙</span>
                 </td>
               </tr>
-              <tr id="cn-jungbo" data-origin="import" data-grind="cook">
-                <th scope="row">중국산 중보</th>
+              <tr id="cn-jungbo" data-origin="import" data-grind="hansik">
+                <th scope="row">중국산 한식용</th>
                 <td data-label="원산지"><span class="origin-pill origin-cn">중국산</span></td>
-                <td data-label="입도·용도">조리용(중간 입자)</td>
-                <td data-label="매운맛"><span class="heat heat-mild">보통맛</span></td>
+                <td data-label="용도">한식용</td>
+                <td data-label="매운맛"><span class="heat heat-mild">기본맛</span></td>
                 <td data-label="규격">3kg / 10kg</td>
                 <td class="use-cell" data-label="용도·특징">
                   <strong>일반 제육볶음, 닭갈비, 오징어볶음, 반찬 조림·무침</strong>
                   <span>회전율 높은 배달·한식당의 다목적 표준 양념용</span>
                 </td>
               </tr>
-              <tr id="cn-jungcheong" data-origin="import" data-grind="cook">
-                <th scope="row">중국산 중청</th>
+              <tr id="cn-jungcheong" data-origin="import" data-grind="hansik">
+                <th scope="row">중국산 청양 한식용</th>
                 <td data-label="원산지"><span class="origin-pill origin-cn">중국산</span></td>
-                <td data-label="입도·용도">조리용(중간 입자)</td>
-                <td data-label="매운맛"><span class="heat heat-cheong">청양매운맛</span></td>
+                <td data-label="용도">한식용</td>
+                <td data-label="매운맛"><span class="heat heat-cheong">청양</span></td>
                 <td data-label="규격">3kg / 10kg</td>
                 <td class="use-cell" data-label="용도·특징">
                   <strong>매운 제육볶음, 매운 찜닭, 닭발, 매운탕</strong>
                   <span>양념 숙성 후에도 색과 매운맛이 변하지 않는 조리 전용 스펙</span>
                 </td>
               </tr>
-              <tr id="cn-jungteuk" data-origin="import" data-grind="cook">
-                <th scope="row">중국산 중특청</th>
+              <tr id="cn-jungteuk" data-origin="import" data-grind="hansik">
+                <th scope="row">중국산 매운맛 한식용</th>
                 <td data-label="원산지"><span class="origin-pill origin-cn">중국산</span></td>
-                <td data-label="입도·용도">조리용(중간 입자)</td>
-                <td data-label="매운맛"><span class="heat heat-extra">특청양(고매운맛)</span></td>
+                <td data-label="용도">한식용</td>
+                <td data-label="매운맛"><span class="heat heat-extra">매운맛</span></td>
                 <td data-label="규격">3kg / 10kg</td>
                 <td class="use-cell" data-label="용도·특징">
                   <strong>야식·포차 매운 볶음류, 불닭 양념</strong>
                   <span>액상 캡사이신 사용을 줄이고 자연스러운 매운맛을 내는 고함량 블렌딩</span>
                 </td>
               </tr>
-              <tr id="cn-dabo" data-origin="import" data-grind="fine">
-                <th scope="row">중국산 다보</th>
+              <tr id="cn-dabo" data-origin="import" data-grind="jang">
+                <th scope="row">중국산 장용</th>
                 <td data-label="원산지"><span class="origin-pill origin-cn">중국산</span></td>
-                <td data-label="입도·용도">다대기용(고운 입자)</td>
-                <td data-label="매운맛"><span class="heat heat-mild">보통맛</span></td>
+                <td data-label="용도">장용</td>
+                <td data-label="매운맛"><span class="heat heat-mild">기본맛</span></td>
                 <td data-label="규격">3kg / 10kg</td>
                 <td class="use-cell" data-label="용도·특징">
                   <strong>순한 떡볶이 소스, 일반 국밥·육개장 다대기 베이스</strong>
                   <span>대량 배합 시에도 덩어리지지 않는 균일한 고운 입도</span>
                 </td>
               </tr>
-              <tr id="cn-dacheong" data-origin="import" data-grind="fine">
-                <th scope="row">중국산 다청</th>
+              <tr id="cn-dacheong" data-origin="import" data-grind="jang">
+                <th scope="row">중국산 청양 장용</th>
                 <td data-label="원산지"><span class="origin-pill origin-cn">중국산</span></td>
-                <td data-label="입도·용도">다대기용(고운 입자)</td>
-                <td data-label="매운맛"><span class="heat heat-cheong">청양매운맛</span></td>
+                <td data-label="용도">장용</td>
+                <td data-label="매운맛"><span class="heat heat-cheong">청양</span></td>
                 <td data-label="규격">3kg / 10kg</td>
                 <td class="use-cell" data-label="용도·특징">
                   <strong>매운 떡볶이 소스, 칼칼한 순대국·해장국 다대기, 비빔면 양념장</strong>
                   <span>분식·국밥 전문점 최다 발주 품목</span>
                 </td>
               </tr>
-              <tr id="cn-dateuk" data-origin="import" data-grind="fine">
-                <th scope="row">중국산 다특청</th>
+              <tr id="cn-dateuk" data-origin="import" data-grind="jang">
+                <th scope="row">중국산 매운맛 장용</th>
                 <td data-label="원산지"><span class="origin-pill origin-cn">중국산</span></td>
-                <td data-label="입도·용도">다대기용(고운 입자)</td>
-                <td data-label="매운맛"><span class="heat heat-extra">특청양(고매운맛)</span></td>
+                <td data-label="용도">장용</td>
+                <td data-label="매운맛"><span class="heat heat-extra">매운맛</span></td>
                 <td data-label="규격">3kg / 10kg</td>
                 <td class="use-cell" data-label="용도·특징">
                   <strong>고매운맛 떡볶이·닭발·불닭 소스 제조용</strong>
                   <span>강렬한 매운맛과 진한 붉은 점도를 동시에 요구하는 전문점용</span>
                 </td>
               </tr>
+              <tr id="cn-chinese" data-origin="ask" data-grind="chinese">
+                <th scope="row">중식용</th>
+                <td data-label="원산지"><span class="origin-pill origin-ask">상담 시 안내</span></td>
+                <td data-label="용도">중식용</td>
+                <td data-label="매운맛"><span class="heat heat-mild">기본맛</span></td>
+                <td data-label="규격">3kg / 10kg</td>
+                <td class="use-cell" data-label="용도·특징">
+                  <strong>중식 요리, 중식 소스, 볶음 요리</strong>
+                  <span>중식 업소의 기본 배합용입니다. 원산지는 상담 시 안내합니다.</span>
+                </td>
+              </tr>
+              <tr id="cn-chinese-cheong" data-origin="ask" data-grind="chinese">
+                <th scope="row">청양 중식용</th>
+                <td data-label="원산지"><span class="origin-pill origin-ask">상담 시 안내</span></td>
+                <td data-label="용도">중식용</td>
+                <td data-label="매운맛"><span class="heat heat-cheong">청양</span></td>
+                <td data-label="규격">3kg / 10kg</td>
+                <td class="use-cell" data-label="용도·특징">
+                  <strong>청양 매운맛이 필요한 중식 소스·볶음</strong>
+                  <span>중식용에 청양 단계를 더한 배합입니다. 원산지는 상담 시 안내합니다.</span>
+                </td>
+              </tr>
+              <tr id="cn-chinese-hot" data-origin="ask" data-grind="chinese">
+                <th scope="row">매운맛 중식용</th>
+                <td data-label="원산지"><span class="origin-pill origin-ask">상담 시 안내</span></td>
+                <td data-label="용도">중식용</td>
+                <td data-label="매운맛"><span class="heat heat-extra">매운맛</span></td>
+                <td data-label="규격">3kg / 10kg</td>
+                <td class="use-cell" data-label="용도·특징">
+                  <strong>강한 매운맛의 중식 볶음·소스</strong>
+                  <span>중식 업소의 매운맛 단계입니다. 원산지는 상담 시 안내합니다.</span>
+                </td>
+              </tr>
+              <tr id="vn-jang" data-origin="ask" data-grind="vietnam">
+                <th scope="row">베트남 장용(미분)</th>
+                <td data-label="원산지"><span class="origin-pill origin-ask">상담 시 안내</span></td>
+                <td data-label="용도">베트남 장용</td>
+                <td data-label="매운맛"><span class="heat heat-extra">매운맛</span></td>
+                <td data-label="규격">3kg / 10kg</td>
+                <td class="use-cell" data-label="용도·특징">
+                  <strong>강렬한 매운맛이 필요한 장·소스 전용</strong>
+                  <span>현장에서는 베트남 장용 또는 베트남 미분으로 부릅니다.</span>
+                </td>
+              </tr>
             </tbody>
           </table>
         </div>
-        <p class="empty" id="catalog-empty" hidden>선택한 원산지와 입도에 해당하는 품목이 없습니다. 전체를 다시 눌러 주세요.</p>
-        <p class="note">특청양(고매운맛)은 중국산 김특청·중특청·다특청입니다. 국내산은 보통맛과 청양매운맛 6종입니다. 수분, 색도, 캡사이신 수치는 시료와 성적서로 확인합니다.</p>
-        <p class="back-row catalog-back-bottom"><a class="back-link" href="./index.html" data-back>← 이전 화면으로</a></p>
+        <p class="empty" id="catalog-empty" hidden>선택한 원산지와 용도에 해당하는 품목이 없습니다. 전체를 다시 눌러 주세요.</p>
+        <p class="note">김치용·한식용·장용의 매운맛 단계는 중국산 라인에 있습니다. 국내산은 기본맛과 청양 6종입니다. 중식용과 베트남 장용(미분)의 원산지는 상담 시 안내합니다. 수분, 색도, 캡사이신 수치는 시료와 성적서로 확인합니다.</p>
+        <p class="back-row catalog-back-bottom"><a class="back-link" href="./index.html" data-back>← 뒤로가기</a></p>
       </div>
     </section>
 
@@ -454,7 +554,7 @@
           <article class="card">
             <p class="tag">기본 규격</p>
             <h3>3kg / 10kg</h3>
-            <p>15개 품목 공통 포장입니다. 3kg는 품목 비교와 소량 발주, 10kg는 업소 기본 납품 단위입니다.</p>
+            <p>업소 기본 포장입니다. 3kg는 품목 비교와 소량 발주, 10kg는 업소 기본 납품 단위입니다.</p>
           </article>
           <article class="card">
             <p class="tag">벌크</p>
@@ -464,14 +564,15 @@
           <article class="card">
             <p class="tag">OEM</p>
             <h3>주문제작</h3>
-            <p>입자, 매운맛 배합, 상표, 포장 단위를 거래처 기준으로 생산합니다. 향신료조제품 위탁도 함께 상담합니다.</p>
+            <p>용도, 매운맛 단계, 상표, 포장 단위를 거래처 기준으로 생산합니다. 향신료조제품 위탁도 함께 상담합니다.</p>
           </article>
         </div>
         <div class="supply-actions">
           <a class="btn btn-red" href="./contact.html">납품·샘플·견적 문의</a>
+          <a class="btn btn-ghost" href="./price.html">실시간 단가표</a>
           <a class="btn btn-ghost" href="tel:01065588977">010-6558-8977</a>
         </div>
-        <p class="note">문의에는 품목명(예: 중국산 다청), 규격(3kg / 10kg / 15kg / 20kg), 월 사용량, 상표(고수표 또는 자체 브랜드)를 적어 주십시오. 샘플은 수령 주소와 희망 일정이 필요합니다.</p>
+        <p class="note">문의에는 품목명(예: 중국산 청양 장용, 베트남 장용), 규격(3kg / 10kg / 15kg / 20kg), 월 사용량, 상표(고수표 또는 자체 브랜드)를 적어 주십시오. 샘플은 수령 주소와 희망 일정이 필요합니다.</p>
       </div>
     </section>
   </main>
@@ -506,6 +607,7 @@
           <li><a href="./about.html">회사소개</a></li>
           <li><a href="./facility.html">생산설비</a></li>
           <li><a href="./products.html">취급품목</a></li>
+          <li><a href="./price.html">단가표</a></li>
           <li><a href="./cert.html">인증현황</a></li>
           <li><a href="./contact.html">문의하기</a></li>
         </ul>

@@ -146,16 +146,40 @@
     var count = document.getElementById("catalog-count");
     var wrap = document.getElementById("catalog-wrap");
     var originLabel = { all: "", domestic: "국내산 100%", import: "엄선 수입산" };
-    var grindLabel = { all: "", kimchi: "김치용·굵은", cook: "조리용·중간", fine: "다대기용·고운" };
+    var grindLabel = { all: "", kimchi: "김치용", hansik: "한식용", jang: "장용", chinese: "중식용", vietnam: "베트남 장용" };
     var hashOrigin = { domestic: "domestic", import: "import", china: "import" };
-    var hashGrind = { kimchi: "kimchi", coarse: "kimchi", cook: "cook", mid: "cook", fine: "fine", dadaegi: "fine" };
-    var categoryMap = { kimchi: "kimchi", cooking: "cook", cook: "cook", dadaegi: "fine", fine: "fine", all: "all" };
-    var categoryTitle = { kimchi: "김치용 품목", cook: "조리용 품목", fine: "다대기용 품목", all: "전체 품목" };
+    var hashGrind = { kimchi: "kimchi", coarse: "kimchi", hansik: "hansik", cook: "hansik", mid: "hansik", jang: "jang", fine: "jang", dadaegi: "jang", chinese: "chinese", vietnam: "vietnam" };
+    var categoryMap = {
+      kimchi: "kimchi",
+      hansik: "hansik",
+      korean: "hansik",
+      cooking: "hansik",
+      cook: "hansik",
+      jang: "jang",
+      jangyong: "jang",
+      dadaegi: "jang",
+      fine: "jang",
+      chinese: "chinese",
+      china: "chinese",
+      vietnam: "vietnam",
+      vn: "vietnam",
+      all: "all"
+    };
+    var categoryTitle = {
+      kimchi: "김치용 품목",
+      hansik: "한식용 품목",
+      jang: "장용 품목",
+      chinese: "중식용 품목",
+      vietnam: "베트남 장용 품목",
+      all: "전체 품목"
+    };
     var categoryLead = {
-      kimchi: "배추김치, 겉절이, 깍두기처럼 고추 결이 보여야 하는 굵은 입자입니다.",
-      cook: "제육볶음, 닭갈비, 나물 무침, 찌개 양념에 맞춘 중간 입자입니다.",
-      fine: "국밥 다대기, 떡볶이 소스, 양념장처럼 가루가 바로 풀려야 하는 고운 입자입니다.",
-      all: "국내산 100% 6종, 엄선 중국산 9종입니다. 원산지와 입도를 누르면 목록이 바로 걸러집니다."
+      kimchi: "배추김치, 겉절이, 깍두기처럼 고추 결이 살아야 하는 양념입니다. 기본맛, 청양, 매운맛으로 나뉩니다.",
+      hansik: "한식당과 식자재의 무침, 볶음, 찌개에 맞춘 기본 한식 조리용입니다. 기본맛, 청양, 매운맛으로 나뉩니다.",
+      jang: "다대기, 양념장, 소스, 장류처럼 색과 농도, 풀림이 중요한 배합용입니다. 기본맛, 청양, 매운맛으로 나뉩니다.",
+      chinese: "중식 요리, 중식 소스, 볶음 요리에 맞춘 용도입니다. 기본맛, 청양, 매운맛으로 나뉩니다.",
+      vietnam: "현장에서 베트남 장용 또는 베트남 미분으로 부르는 고매운맛 전용 라인입니다.",
+      all: "김치용·한식용·장용·중식용과 베트남 장용(미분)입니다. 원산지와 용도를 누르면 목록이 바로 걸러집니다."
     };
 
     function setPressed(buttons, attr, value) {
