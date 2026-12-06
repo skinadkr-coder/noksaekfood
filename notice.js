@@ -3,7 +3,7 @@
    2행: 팝업에 넣을 값
    표시여부는 ON, TRUE, Y 일 때만 열립니다.
 */
-const NOTICE_CSV_URL = "여기에_공지_CSV_링크_붙여넣기";
+const NOTICE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQF7utkvZ4H0FYWZHM1q2QQaUyod9v8z3TVxkboJ5-KSSdu0OZnNgQomxyVW1iESnQ2jElR3R3jO_xE/pub?gid=1213214096&single=true&output=csv";
 
 (function () {
   "use strict";
