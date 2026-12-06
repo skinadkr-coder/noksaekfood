@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&amp;display=swap">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=notice2">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -355,6 +355,29 @@
       </figure>
     </div>
   </dialog>
-  <script src="./script.js"></script>
+  <div class="notice-modal is-open" id="site-notice">
+    <div class="notice-backdrop" data-notice-close></div>
+    <div class="notice-dialog" role="dialog" aria-modal="true" aria-labelledby="notice-title">
+      <div class="notice-head">
+        <div>
+          <p class="notice-kicker">공지</p>
+          <h2 id="notice-title">납품·단가 안내</h2>
+        </div>
+        <button class="notice-x" type="button" aria-label="닫기">×</button>
+      </div>
+      <div class="notice-body">
+        <p>업소용 단가와 규격, 샘플, OEM은 문의로 안내합니다.</p>
+        <p>전화 010-6558-8977 · 실시간 단가는 단가표에서 확인하실 수 있습니다.</p>
+      </div>
+      <div class="notice-foot">
+        <label class="notice-today">
+          <input class="notice-check" type="checkbox">
+          <span>오늘 하루 보지 않기</span>
+        </label>
+        <button class="notice-confirm" type="button">확인</button>
+      </div>
+    </div>
+  </div>
+  <script src="./script.js?v=notice2"></script>
 </body>
 </html>

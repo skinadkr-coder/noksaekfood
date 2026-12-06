@@ -4,7 +4,7 @@
 */
 var SITE_NOTICE = {
   enabled: true,
-  id: "2026-12-06-supply",
+  id: "2026-12-06-notice-2",
   title: "납품·단가 안내",
   body: [
     "업소용 단가와 규격, 샘플, OEM은 문의로 안내합니다.",
@@ -465,98 +465,77 @@ var SITE_NOTICE = {
   "use strict";
 
   var notice = window.SITE_NOTICE;
-  if (!notice || notice.enabled === false) return;
+  var root = document.getElementById("site-notice");
+
+  if (!notice || notice.enabled === false) {
+    shutNotice(root);
+    return;
+  }
 
   var title = String(notice.title || "").trim();
   var paragraphs = noticeParagraphs(notice.body);
-  if (!title || !paragraphs.length) return;
+  if (!title || !paragraphs.length) {
+    shutNotice(root);
+    return;
+  }
 
   var hideKey = "noksaekfood.notice.hide";
   var sessionKey = "noksaekfood.notice.closed";
   var mark = noticeStamp(notice.id, title, paragraphs);
-  if (hiddenForToday(hideKey, mark) || closedThisVisit(sessionKey, mark)) return;
+  if (hiddenForToday(hideKey, mark) || closedThisVisit(sessionKey, mark)) {
+    shutNotice(root);
+    return;
+  }
 
-  var root = document.createElement("div");
+  if (!root) {
+    root = document.createElement("div");
+    root.id = "site-notice";
+    root.className = "notice-modal";
+    root.innerHTML = '<div class="notice-backdrop" data-notice-close></div>'
+      + '<div class="notice-dialog" role="dialog" aria-modal="true" aria-labelledby="notice-title">'
+      + '<div class="notice-head"><div><p class="notice-kicker">공지</p><h2 id="notice-title"></h2></div>'
+      + '<button class="notice-x" type="button" aria-label="닫기">×</button></div>'
+      + '<div class="notice-body"></div>'
+      + '<div class="notice-foot"><label class="notice-today"><input class="notice-check" type="checkbox"><span>오늘 하루 보지 않기</span></label>'
+      + '<button class="notice-confirm" type="button">확인</button></div></div>';
+  }
+
   root.className = "notice-modal";
-  root.hidden = true;
+  root.removeAttribute("hidden");
 
-  var backdrop = document.createElement("div");
-  backdrop.className = "notice-backdrop";
+  var heading = root.querySelector("#notice-title");
+  if (heading) heading.textContent = title;
+  var body = root.querySelector(".notice-body");
+  if (body) {
+    body.textContent = "";
+    paragraphs.forEach(function (text) {
+      var p = document.createElement("p");
+      p.textContent = text;
+      body.appendChild(p);
+    });
+  }
 
-  var dialog = document.createElement("div");
-  dialog.className = "notice-dialog";
-  dialog.setAttribute("role", "dialog");
-  dialog.setAttribute("aria-modal", "true");
-  dialog.setAttribute("aria-labelledby", "notice-title");
-
-  var head = document.createElement("div");
-  head.className = "notice-head";
-
-  var headingWrap = document.createElement("div");
-  var kicker = document.createElement("p");
-  kicker.className = "notice-kicker";
-  kicker.textContent = "공지";
-  var heading = document.createElement("h2");
-  heading.id = "notice-title";
-  heading.textContent = title;
-  headingWrap.appendChild(kicker);
-  headingWrap.appendChild(heading);
-
-  var closeX = document.createElement("button");
-  closeX.type = "button";
-  closeX.className = "notice-x";
-  closeX.setAttribute("aria-label", "닫기");
-  closeX.textContent = "×";
-
-  head.appendChild(headingWrap);
-  head.appendChild(closeX);
-
-  var body = document.createElement("div");
-  body.className = "notice-body";
-  paragraphs.forEach(function (text) {
-    var p = document.createElement("p");
-    p.textContent = text;
-    body.appendChild(p);
-  });
-
-  var foot = document.createElement("div");
-  foot.className = "notice-foot";
-
-  var label = document.createElement("label");
-  label.className = "notice-today";
-  var checkbox = document.createElement("input");
-  checkbox.type = "checkbox";
-  checkbox.className = "notice-check";
-  var labelText = document.createElement("span");
-  labelText.textContent = "오늘 하루 보지 않기";
-  label.appendChild(checkbox);
-  label.appendChild(labelText);
-
-  var confirmBtn = document.createElement("button");
-  confirmBtn.type = "button";
-  confirmBtn.className = "notice-confirm";
-  confirmBtn.textContent = "확인";
-
-  foot.appendChild(label);
-  foot.appendChild(confirmBtn);
-  dialog.appendChild(head);
-  dialog.appendChild(body);
-  dialog.appendChild(foot);
-  root.appendChild(backdrop);
-  root.appendChild(dialog);
+  var backdrop = root.querySelector(".notice-backdrop");
+  var dialog = root.querySelector(".notice-dialog");
+  var closeX = root.querySelector(".notice-x");
+  var checkbox = root.querySelector(".notice-check");
+  var confirmBtn = root.querySelector(".notice-confirm");
   document.body.appendChild(root);
 
   var lastFocus = null;
 
   function openNotice() {
     lastFocus = document.activeElement;
-    root.hidden = false;
+    root.classList.add("is-open");
+    root.removeAttribute("hidden");
+    root.style.display = "flex";
+    root.style.zIndex = "9999";
     document.body.classList.add("is-locked");
-    closeX.focus();
+    if (closeX) closeX.focus();
   }
 
   function closeNotice() {
-    if (checkbox.checked) {
+    if (checkbox && checkbox.checked) {
       try {
         localStorage.setItem(hideKey, JSON.stringify({
           stamp: mark,
@@ -566,18 +545,25 @@ var SITE_NOTICE = {
       } catch (error) { /* 저장을 못 해도 이번 화면은 닫습니다 */ }
     }
     try { sessionStorage.setItem(sessionKey, mark); } catch (error) { /* 같은 방문 동안만 기억 */ }
-    root.hidden = true;
+    shutNotice(root);
     if (!document.querySelector(".site-header.is-open")) {
       document.body.classList.remove("is-locked");
     }
     if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
   }
 
-  closeX.addEventListener("click", closeNotice);
-  confirmBtn.addEventListener("click", closeNotice);
-  backdrop.addEventListener("click", closeNotice);
+  function shutNotice(node) {
+    if (!node) return;
+    node.classList.remove("is-open");
+    node.removeAttribute("hidden");
+    node.style.display = "none";
+  }
 
-  dialog.addEventListener("keydown", function (event) {
+  if (closeX) closeX.addEventListener("click", closeNotice);
+  if (confirmBtn) confirmBtn.addEventListener("click", closeNotice);
+  if (backdrop) backdrop.addEventListener("click", closeNotice);
+
+  if (dialog) dialog.addEventListener("keydown", function (event) {
     if (event.key === "Escape") {
       event.preventDefault();
       closeNotice();
