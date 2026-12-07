@@ -107,16 +107,25 @@ const PRICE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQF7utkvZ
     return String(val || "").trim();
   }
 
+  function formatOnePrice(part) {
+    var text = String(part || "").trim();
+    var compact = text.replace(/\s+/g, "");
+    if (!text || text === "-" || compact === "상담문의" || compact === "0") return "상담 문의";
+    var digits = text.replace(/,/g, "").replace(/원/g, "").trim();
+    if (!/^\d+$/.test(digits)) return text;
+    var num = Number(digits);
+    if (!isFinite(num) || num === 0) return "상담 문의";
+    return num.toLocaleString("ko-KR") + "원";
+  }
+
   function formatPrice(val) {
     var raw = String(val || "").trim();
-    if (!raw || raw === "-") return "-";
-    var numStr = raw.replace(/[^0-9.-]/g, "");
-    if (numStr && !isNaN(Number(numStr))) {
-      var num = Number(numStr);
-      if (num === 0) return "상담 문의";
-      return num.toLocaleString("ko-KR") + "원";
+    var compact = raw.replace(/\s+/g, "");
+    if (!raw || raw === "-" || compact === "상담문의" || compact === "0") return "상담 문의";
+    if (raw.indexOf("/") !== -1) {
+      return raw.split("/").map(formatOnePrice).join(" / ");
     }
-    return raw;
+    return formatOnePrice(raw);
   }
 
   function filteredRows() {
