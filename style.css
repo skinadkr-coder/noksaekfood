@@ -2313,3 +2313,42 @@ html.is-category .catalog-section { padding-top: 28px; }
   }
   .notice-confirm { width: 100%; min-height: 48px; }
 }
+
+@media (max-width: 768px) {
+  body[data-page="contact"] { overflow-x: hidden; }
+  body[data-page="contact"] .container {
+    width: min(var(--wrap), calc(100% - 40px));
+  }
+  body[data-page="contact"] .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+  body[data-page="contact"] .contact-layout > div,
+  body[data-page="contact"] .contact-list li,
+  body[data-page="contact"] .contact-layout p {
+    min-width: 0;
+    max-width: 100%;
+    line-height: 1.75;
+  }
+  body[data-page="contact"] .form {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  body[data-page="contact"] .form-grid {
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+  body[data-page="contact"] .field,
+  body[data-page="contact"] .field input,
+  body[data-page="contact"] .field select,
+  body[data-page="contact"] .field textarea {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+}
