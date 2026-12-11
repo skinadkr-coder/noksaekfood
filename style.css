@@ -126,14 +126,24 @@ ul, ol { margin: 0; padding: 0; }
   min-height: var(--header);
   display: flex;
   align-items: center;
+  flex-wrap: nowrap;
   gap: 20px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
   flex: 0 0 auto;
+  min-width: 0;
+}
+
+.brand .site-logo {
+  display: block;
+  height: 44px;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  object-position: left center;
 }
 
 .brand-mark { width: 44px; height: 44px; display: block; }
@@ -157,12 +167,15 @@ ul, ol { margin: 0; padding: 0; }
   margin-left: auto;
   display: flex;
   align-items: center;
+  flex-wrap: nowrap;
   gap: 8px;
+  min-width: 0;
 }
 
 .site-nav ul {
   display: flex;
   align-items: center;
+  flex-wrap: nowrap;
   gap: 2px;
   list-style: none;
 }
@@ -185,7 +198,11 @@ ul, ol { margin: 0; padding: 0; }
   background: var(--red-soft);
 }
 
-.nav-tools { display: flex; align-items: center; gap: 8px; }
+.nav-tools { display: flex; align-items: center; flex-wrap: nowrap; gap: 8px; }
+
+.site-nav a,
+.header-phone,
+.nav-tools .btn { white-space: nowrap; }
 
 .header-phone {
   font-weight: 750;
@@ -1300,10 +1317,25 @@ a.email-copy {
     max-width: none;
     transform: none;
   }
-  body[data-page="home"] .app-logo { display: inline-flex; }
+  body[data-page="home"] .app-logo { display: none; }
   body:not([data-page="home"]) .app-back { display: inline-flex; }
-  .app-brand { display: flex; font-size: 1.125rem; font-weight: 800; }
-  .app-title { left: 132px; }
+  .app-brand {
+    display: flex;
+    align-items: center;
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-left: 2px;
+  }
+  .app-brand .site-logo {
+    display: block;
+    height: auto;
+    width: auto;
+    max-height: 36px;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: left center;
+  }
+  .app-title { left: 210px; right: 188px; }
   .app-actions { margin-left: auto; }
   .app-bar .nav-toggle {
     display: inline-flex;
@@ -1460,6 +1492,24 @@ a.email-copy {
   .creed-card-main .creed-card-media img { height: 220px; }
   .creed-card-media img { height: 156px; }
   .creed-points li { padding: 14px 16px; }
+}
+
+@media (min-width: 981px) and (max-width: 1120px) {
+  .brand .site-logo { height: 40px; }
+  .header-inner { gap: 12px; }
+  .site-nav ul a { padding: 0 8px; font-size: 0.9rem; }
+  .nav-tools .btn { padding: 0 12px; }
+}
+
+@media (max-width: 400px) {
+  .app-bar { gap: 4px; padding: 0 6px; }
+  .app-bar .app-icon,
+  .app-bar .app-back,
+  .app-bar .nav-toggle {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+  }
 }
 
 @media (max-width: 680px) {
