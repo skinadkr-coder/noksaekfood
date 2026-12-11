@@ -10,10 +10,12 @@ const NOTICE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQF7utkv
 
   var HIDE_KEY = "noksaekfood.notice.hide";
   var SESSION_KEY = "noksaekfood.notice.closed";
+  var PRICE_LEAD = "당사는 정직한 가격으로 함께 상생하기 위해 실시간 합리적인 납품가를 투명하게 공개합니다.";
+  var PRICE_BASIS = "원료 시세 및 공장 기준 단가 반영";
   var FALLBACK = {
     id: "default-notice",
-    title: "납품·단가 안내",
-    body: "업소용 단가와 규격, 샘플, OEM은 문의로 안내합니다.\n전화 010-6558-8977 · 실시간 단가는 단가표에서 확인하실 수 있습니다."
+    title: "실시간 납품단가 안내",
+    body: PRICE_BASIS + "\n업소용 단가와 규격, 샘플, OEM은 문의로 안내합니다.\n전화 010-6558-8977 · 실시간 단가는 단가표에서 확인하실 수 있습니다."
   };
 
   var root = document.getElementById("site-notice");
@@ -161,10 +163,29 @@ const NOTICE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQF7utkv
     return root;
   }
 
-  function fillBody(container, text) {
+  function isPriceNotice(title) {
+    return /납품단가|단가/.test(String(title || ""));
+  }
+
+  function polishBody(text) {
+    var value = String(text || "").replace(/\\n/g, "\n").replace(/\r\n/g, "\n").replace(/\r/g, "\n").trim();
+    var compact = value.replace(/\s+/g, "");
+    if (!compact) return PRICE_BASIS;
+    if (/연습|테스트|임시|밤12시/.test(compact) && compact.length <= 40) return PRICE_BASIS;
+    return value;
+  }
+
+  function fillBody(container, title, text) {
     container.textContent = "";
-    var normalized = String(text || "").replace(/\\n/g, "\n").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+    if (isPriceNotice(title)) {
+      var lead = document.createElement("p");
+      lead.className = "notice-lead";
+      lead.textContent = PRICE_LEAD;
+      container.appendChild(lead);
+    }
+    var normalized = polishBody(text);
     var paragraph = document.createElement("p");
+    paragraph.className = "notice-copy";
     var parts = normalized.split(/(\n|\|)/);
     parts.forEach(function (part) {
       if (part === "\n" || part === "|") paragraph.appendChild(document.createElement("br"));
@@ -178,12 +199,12 @@ const NOTICE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQF7utkv
     current = {
       id: String(notice.id || ""),
       title: String(notice.title || ""),
-      body: String(notice.body || "")
+      body: polishBody(notice.body)
     };
     var heading = modal.querySelector("#notice-title");
     var body = modal.querySelector(".notice-body");
     if (heading) heading.textContent = current.title;
-    if (body) fillBody(body, current.body);
+    if (body) fillBody(body, current.title, current.body);
     wire(modal);
     document.body.appendChild(modal);
     modal.classList.add("is-open");
