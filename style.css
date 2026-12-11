@@ -14,7 +14,7 @@
   --muted: #4b5563;
   --line: #e6e0d6;
   --shadow: 0 12px 32px rgba(31, 41, 55, 0.07);
-  --header: 76px;
+  --header: 96px;
   --sans: Pretendard, "Noto Sans KR", "Malgun Gothic", sans-serif;
   --serif: "Noto Serif KR", Batang, serif;
   --wrap: 1120px;
@@ -26,7 +26,7 @@
 
 [hidden] { display: none !important; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+html { scroll-behavior: smooth; scroll-padding-top: 116px; }
 
 body {
   margin: 0;
@@ -93,7 +93,7 @@ ul, ol { margin: 0; padding: 0; }
   margin: 0 auto;
 }
 
-[id] { scroll-margin-top: 96px; }
+[id] { scroll-margin-top: 116px; }
 
 :focus-visible {
   outline: 3px solid var(--gold);
@@ -127,7 +127,7 @@ ul, ol { margin: 0; padding: 0; }
   display: flex;
   align-items: center;
   flex-wrap: nowrap;
-  gap: 20px;
+  gap: 12px;
 }
 
 .brand {
@@ -137,13 +137,14 @@ ul, ol { margin: 0; padding: 0; }
   min-width: 0;
 }
 
-.brand .site-logo {
-  display: block;
-  height: 58px;
-  width: auto;
-  max-width: none;
-  object-fit: contain;
-  object-position: left center;
+header.site-header a.brand img.site-logo {
+  display: block !important;
+  height: 70px !important;
+  width: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: left center !important;
 }
 
 .brand-mark { width: 44px; height: 44px; display: block; }
@@ -168,7 +169,7 @@ ul, ol { margin: 0; padding: 0; }
   display: flex;
   align-items: center;
   flex-wrap: nowrap;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
 }
 
@@ -176,7 +177,7 @@ ul, ol { margin: 0; padding: 0; }
   display: flex;
   align-items: center;
   flex-wrap: nowrap;
-  gap: 2px;
+  gap: 0;
   list-style: none;
 }
 
@@ -184,7 +185,7 @@ ul, ol { margin: 0; padding: 0; }
   display: inline-flex;
   align-items: center;
   min-height: 40px;
-  padding: 0 11px;
+  padding: 0 8px;
   border-radius: 6px;
   font-weight: 650;
   font-size: 0.95rem;
@@ -198,7 +199,7 @@ ul, ol { margin: 0; padding: 0; }
   background: var(--red-soft);
 }
 
-.nav-tools { display: flex; align-items: center; flex-wrap: nowrap; gap: 8px; }
+.nav-tools { display: flex; align-items: center; flex-wrap: nowrap; gap: 6px; }
 
 .site-nav a,
 .header-phone,
@@ -207,7 +208,7 @@ ul, ol { margin: 0; padding: 0; }
 .header-phone {
   font-weight: 750;
   color: var(--charcoal);
-  padding: 0 8px;
+  padding: 0 4px;
   letter-spacing: -0.02em;
 }
 
@@ -1306,7 +1307,7 @@ a.email-copy {
     position: relative;
     display: flex;
     align-items: center;
-    height: 62px;
+    height: 68px;
     padding: 0 4px 0 6px;
     gap: 2px;
   }
@@ -1326,16 +1327,16 @@ a.email-copy {
     min-width: 0;
     margin-left: 2px;
   }
-  .app-brand .site-logo {
-    display: block;
-    height: auto;
-    width: auto;
-    max-height: 44px;
-    max-width: 100%;
-    object-fit: contain;
-    object-position: left center;
+  header.site-header .app-brand img.site-logo {
+    display: block !important;
+    height: auto !important;
+    width: auto !important;
+    max-height: 50px !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+    object-position: left center !important;
   }
-  .app-title { left: 236px; right: 188px; }
+  .app-title { left: 260px; right: 188px; }
   .app-actions { margin-left: auto; }
   .app-bar .nav-toggle {
     display: inline-flex;
@@ -1494,14 +1495,13 @@ a.email-copy {
   .creed-points li { padding: 14px 16px; }
 }
 
-@media (min-width: 981px) and (max-width: 1120px) {
-  .brand .site-logo { height: 56px; }
-  .header-inner { gap: 10px; }
+@media (min-width: 981px) and (max-width: 1200px) {
+  header.site-header a.brand img.site-logo { height: 64px !important; }
+  .header-inner { gap: 8px; }
   .site-nav { gap: 4px; }
-  .site-nav ul { gap: 0; }
-  .site-nav ul a { padding: 0 7px; font-size: 0.9rem; }
-  .header-phone { padding: 0 4px; }
-  .nav-tools .btn { padding: 0 12px; }
+  .site-nav ul a { padding: 0 5px; font-size: 0.88rem; }
+  .header-phone { padding: 0 2px; }
+  .nav-tools .btn { padding: 0 10px; }
 }
 
 @media (max-width: 400px) {
