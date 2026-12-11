@@ -1596,7 +1596,7 @@ a.email-copy {
 
 .powder-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 
@@ -1605,52 +1605,29 @@ a.email-copy {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .powder-visual {
   position: relative;
+  width: 100%;
+  max-width: 100%;
   aspect-ratio: 4 / 3;
-  background:
-    linear-gradient(180deg, var(--paper), var(--paper-2));
+  overflow: hidden;
+  background: #faf7f2;
   border-bottom: 1px solid var(--line);
 }
 
 .powder-visual img {
+  position: absolute;
+  inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
+  max-width: none;
   object-fit: cover;
-}
-
-.powder-placeholder {
-  display: none;
-  position: absolute;
-  inset: 12px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 16px;
-  text-align: center;
-  color: var(--muted);
-  background: var(--white);
-  border: 1.5px dashed var(--gold);
-  border-radius: 10px;
-}
-
-.powder-visual.is-missing .powder-placeholder { display: flex; }
-
-.powder-placeholder strong {
-  color: var(--charcoal);
-  font-size: 1rem;
-}
-
-.powder-placeholder code {
-  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
-  font-size: 0.82rem;
-  color: var(--red-dark);
-  background: var(--red-soft);
-  border-radius: 4px;
-  padding: 1px 5px;
+  object-position: center;
 }
 
 .powder-body {
