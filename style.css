@@ -139,7 +139,7 @@ ul, ol { margin: 0; padding: 0; }
 
 .brand .site-logo {
   display: block;
-  height: 44px;
+  height: 58px;
   width: auto;
   max-width: none;
   object-fit: contain;
@@ -1306,7 +1306,7 @@ a.email-copy {
     position: relative;
     display: flex;
     align-items: center;
-    height: 58px;
+    height: 62px;
     padding: 0 4px 0 6px;
     gap: 2px;
   }
@@ -1330,12 +1330,12 @@ a.email-copy {
     display: block;
     height: auto;
     width: auto;
-    max-height: 36px;
+    max-height: 44px;
     max-width: 100%;
     object-fit: contain;
     object-position: left center;
   }
-  .app-title { left: 210px; right: 188px; }
+  .app-title { left: 236px; right: 188px; }
   .app-actions { margin-left: auto; }
   .app-bar .nav-toggle {
     display: inline-flex;
@@ -1495,9 +1495,12 @@ a.email-copy {
 }
 
 @media (min-width: 981px) and (max-width: 1120px) {
-  .brand .site-logo { height: 40px; }
-  .header-inner { gap: 12px; }
-  .site-nav ul a { padding: 0 8px; font-size: 0.9rem; }
+  .brand .site-logo { height: 56px; }
+  .header-inner { gap: 10px; }
+  .site-nav { gap: 4px; }
+  .site-nav ul { gap: 0; }
+  .site-nav ul a { padding: 0 7px; font-size: 0.9rem; }
+  .header-phone { padding: 0 4px; }
   .nav-tools .btn { padding: 0 12px; }
 }
 
@@ -1507,8 +1510,18 @@ a.email-copy {
   .app-bar .app-back,
   .app-bar .nav-toggle {
     width: 40px;
-    height: 40px;
+    height: 44px;
     flex: 0 0 40px;
+  }
+}
+
+@media (max-width: 380px) {
+  .app-bar { gap: 2px; padding: 0 4px; }
+  .app-bar .app-icon,
+  .app-bar .app-back,
+  .app-bar .nav-toggle {
+    width: 36px;
+    flex-basis: 36px;
   }
 }
 
