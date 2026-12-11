@@ -158,7 +158,7 @@ const NOTICE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQF7utkv
       + '<button class="notice-x" type="button" aria-label="닫기">×</button></div>'
       + '<div class="notice-body"></div>'
       + '<div class="notice-foot"><label class="notice-today"><input class="notice-check" type="checkbox"><span>오늘 하루 보지 않기</span></label>'
-      + '<button class="notice-confirm" type="button">확인</button></div></div>';
+      + '<a class="notice-confirm" href="./price.html">확인</a></div></div>';
     document.body.appendChild(root);
     return root;
   }
@@ -250,7 +250,17 @@ const NOTICE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQF7utkv
     }
 
     if (closeX) closeX.addEventListener("click", closeNotice);
-    if (confirmBtn) confirmBtn.addEventListener("click", closeNotice);
+    if (confirmBtn) confirmBtn.addEventListener("click", function () {
+      if (checkbox && checkbox.checked) {
+        try {
+          localStorage.setItem(HIDE_KEY, JSON.stringify({
+            id: current.id,
+            day: todayKey()
+          }));
+        } catch (error) { /* 저장을 못 해도 단가표로 이동합니다 */ }
+      }
+      try { sessionStorage.setItem(SESSION_KEY, current.id); } catch (error) { /* 같은 방문 동안만 기억 */ }
+    });
     if (backdrop) backdrop.addEventListener("click", closeNotice);
     if (dialog) {
       dialog.addEventListener("keydown", function (event) {

@@ -2152,6 +2152,9 @@ html.is-category .catalog-section { padding-top: 28px; }
 }
 
 .notice-confirm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 46px;
   padding: 0 22px;
   border: 0;
@@ -2159,6 +2162,9 @@ html.is-category .catalog-section { padding-top: 28px; }
   background: #c82323;
   color: #ffffff;
   font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -2170,10 +2176,12 @@ html.is-category .catalog-section { padding-top: 28px; }
 }
 
 @media (max-width: 768px) {
-  .notice-modal { padding: 12px; }
+  .notice-modal { padding: 16px; }
   .notice-dialog {
-    width: 100%;
-    max-height: calc(100dvh - 24px);
+    width: min(100%, 90vw);
+    max-width: 90vw;
+    margin: 0 auto;
+    max-height: calc(100dvh - 32px);
   }
   .notice-head { padding: 14px 10px 0 18px; }
   .notice-head h2 { font-size: 1.22rem; line-height: 1.45; }
