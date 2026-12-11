@@ -841,8 +841,11 @@ a.email-copy {
   color: var(--charcoal);
 }
 
-.sign { margin-top: 18px; font-weight: 800; }
-.sign span { display: block; color: var(--muted); font-weight: 650; font-size: 0.92rem; }
+.sign {
+  margin: 22px 0 0;
+  font-weight: 800;
+  line-height: 1.4;
+}
 
 .fact-table,
 .spec-table {
