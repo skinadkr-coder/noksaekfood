@@ -19,19 +19,19 @@ const PRICE_CSV_FALLBACKS = [
   var USES = ["전체", "김치용", "한식용", "장용", "중식용", "베트남 장용"];
   var GUIDE_HEADERS = ["품목", "용도", "맛", "원산지", "규격", "단가", "비고"];
   var GUIDE_ROWS = [
-    ["김치용", "김치용", "기본맛", "중국산", "2.5kg / 5kg / 10kg", "1kg당 10000", "일반 배추김치 겉절이용"],
-    ["청양 김치용", "김치용", "청양", "중국산", "2.5kg / 5kg / 10kg", "1kg당 10001", "칼칼한 매운맛 김치용"],
-    ["매운맛 김치용", "김치용", "매운맛", "중국산", "2.5kg / 5kg / 10kg", "1kg당 10002", "강한 매운맛 김치용"],
-    ["한식용", "한식용", "기본맛", "중국산", "2.5kg / 5kg / 10kg", "1kg당 10003", "찌개 볶음 무침 기본용"],
-    ["청양 한식용", "한식용", "청양", "중국산", "2.5kg / 5kg / 10kg", "1kg당 10004", "얼큰한 한식 조리용"],
-    ["매운맛 한식용", "한식용", "매운맛", "중국산", "2.5kg / 5kg / 10kg", "1kg당 10005", "매운 한식 요리용"],
-    ["장용", "장용", "기본맛", "중국산", "2.5kg / 5kg / 10kg", "1kg당 10006", "양념장 다대기 소스용"],
-    ["청양 장용", "장용", "청양", "중국산", "2.5kg / 5kg / 10kg", "1kg당 10007", "청양 다대기 양념장용"],
-    ["매운맛 장용", "장용", "매운맛", "중국산", "2.5kg / 5kg / 10kg", "1kg당 10008", "매운 소스 장류 배합용"],
-    ["국내산 김치용", "김치용", "기본맛", "국내산 100%", "2.5kg / 5kg / 10kg", "1kg당 10009", "배추김치, 겉절이, 깍두기, 무생채"],
-    ["국내산 청양 김치용", "김치용", "청양", "국내산 100%", "2.5kg / 5kg / 10kg", "1kg당 10010", "매운 배추김치, 아구찜 해물찜, 얼큰 전골류"],
-    ["중식용", "중식용", "매운맛", "엄선 수입산", "2.5kg / 5kg / 10kg", "1kg당 10011", "짬뽕 마라 중식 화력 조리용"],
-    ["베트남 장용", "베트남 장용", "매운맛", "엄선 수입산", "2.5kg / 5kg / 10kg", "1kg당 10012", "고추기름 특제 매운 소스용"]
+    ["김치용", "김치용", "기본맛", "중국산", "2.5kg / 5kg / 10kg", "1000/20000/30000", "일반 배추김치 겉절이용"],
+    ["청양 김치용", "김치용", "청양", "중국산", "2.5kg / 5kg / 10kg", "1000/20000/30001", "칼칼한 매운맛 김치용"],
+    ["매운맛 김치용", "김치용", "매운맛", "중국산", "2.5kg / 5kg / 10kg", "1000/20000/30002", "강한 매운맛 김치용"],
+    ["한식용", "한식용", "기본맛", "중국산", "2.5kg / 5kg / 10kg", "1000/20000/30003", "찌개 볶음 무침 기본용"],
+    ["청양 한식용", "한식용", "청양", "중국산", "2.5kg / 5kg / 10kg", "1000/20000/30004", "얼큰한 한식 조리용"],
+    ["매운맛 한식용", "한식용", "매운맛", "중국산", "2.5kg / 5kg / 10kg", "1000/20000/30005", "매운 한식 요리용"],
+    ["장용", "장용", "기본맛", "중국산", "2.5kg / 5kg / 10kg", "1000/20000/30006", "양념장 다대기 소스용"],
+    ["청양 장용", "장용", "청양", "중국산", "2.5kg / 5kg / 10kg", "1000/20000/30007", "청양 다대기 양념장용"],
+    ["매운맛 장용", "장용", "매운맛", "중국산", "2.5kg / 5kg / 10kg", "1000/20000/30008", "매운 소스 장류 배합용"],
+    ["국내산 김치용", "김치용", "기본맛", "국내산 100%", "2.5kg / 5kg / 10kg", "1000/20000/30009", "배추김치, 겉절이, 깍두기, 무생채"],
+    ["국내산 청양 김치용", "김치용", "청양", "국내산 100%", "2.5kg / 5kg / 10kg", "1000/20000/30010", "매운 배추김치, 아구찜 해물찜, 얼큰 전골류"],
+    ["중식용", "중식용", "매운맛", "엄선 수입산", "2.5kg / 5kg / 10kg", "1000/20000/30011", "짬뽕 마라 중식 화력 조리용"],
+    ["베트남 장용", "베트남 장용", "매운맛", "엄선 수입산", "2.5kg / 5kg / 10kg", "1000/20000/30012", "고추기름 특제 매운 소스용"]
   ];
 
   var board = document.getElementById("price-board");
@@ -162,7 +162,8 @@ const PRICE_CSV_FALLBACKS = [
     for (r = headAt + 1; r < tableRows.length; r++) {
       var src = tableRows[r];
       var item = col["품목"] !== undefined ? src[col["품목"]] : src[0];
-      if (!String(item || "").trim()) continue;
+      item = String(item || "").trim();
+      if (!item || item === "품목") continue;
       mapped.push(GUIDE_HEADERS.map(function (name, idx) {
         if (col[name] !== undefined) {
           return src[col[name]] !== undefined ? String(src[col[name]]).trim() : "";
@@ -331,13 +332,19 @@ const PRICE_CSV_FALLBACKS = [
       headers = GUIDE_HEADERS.slice();
       rows = GUIDE_ROWS.map(function (r) { return r.slice(); });
       if (statusEl) {
-        statusEl.textContent = "최신 단가를 준비하는 중입니다. 급하시면 010-6558-8977로 문의해 주세요.";
+        statusEl.textContent = "원료 시세 및 공장 기준 단가 반영";
       }
       renderTable();
     }
 
-    function readCsv(url) {
-      return fetch(withCacheBust(url), {
+    function parseBody(csvText) {
+      var mapped = mapSheetRows(tableFromBody(csvText));
+      if (!mapped || mapped.length < 1) throw new Error("빈 단가표");
+      return mapped;
+    }
+
+    function fetchCsv(url) {
+      return fetch(url, {
         cache: "no-store",
         credentials: "omit",
         redirect: "follow",
@@ -347,10 +354,12 @@ const PRICE_CSV_FALLBACKS = [
         var finalUrl = String(res.url || "");
         if (/accounts\.google\.com/i.test(finalUrl)) throw new Error("redirect");
         return res.text();
-      }).then(function (csvText) {
-        var mapped = mapSheetRows(tableFromBody(csvText));
-        if (!mapped || mapped.length < 1) throw new Error("빈 단가표");
-        return mapped;
+      }).then(parseBody);
+    }
+
+    function readCsv(url) {
+      return fetchCsv(withCacheBust(url)).catch(function () {
+        return fetchCsv(url);
       });
     }
 
