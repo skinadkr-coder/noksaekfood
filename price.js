@@ -193,41 +193,24 @@ const PRICE_CSV_FALLBACKS = [
         return (col && (col.label || col.id)) || "";
       });
       var gvizRows = ((payload.table && payload.table.rows) || []).map(function (row) {
-        return ((row && row.c) || []).map(function (cell) {
-          if (!cell) return "";
-          if (cell.f != null && String(cell.f) !== "") return String(cell.f);
-          if (cell.v == null) return "";
-          return String(cell.v);
-        });
+        return ((row && row.c) || []).map(gvizCellText);
       });
       return [cols].concat(gvizRows);
     }
     return parseCsv(sample);
   }
 
-  function formatOnePrice(part) {
-    var text = String(part || "").trim();
-    var compact = text.replace(/\s+/g, "");
-    if (!text || text === "-" || compact === "상담문의" || compact === "0") return "상담 문의";
-    var digits = text
-      .replace(/[₩￦원]/g, "")
-      .replace(/,/g, "")
-      .replace(/\.0+$/, "")
-      .trim();
-    if (!/^\d+$/.test(digits)) return text;
-    var num = Number(digits);
-    if (!isFinite(num) || num === 0) return "상담 문의";
-    return num.toLocaleString("ko-KR") + "원";
+  function gvizCellText(cell) {
+    if (!cell) return "";
+    if (typeof cell.v === "string") return cell.v;
+    if (cell.f != null && String(cell.f) !== "") return String(cell.f);
+    if (cell.v == null) return "";
+    return String(cell.v);
   }
 
-  function formatPrice(val) {
-    var raw = String(val || "").trim();
-    var compact = raw.replace(/\s+/g, "");
-    if (!raw || raw === "-" || compact === "상담문의" || compact === "0") return "상담 문의";
-    if (raw.indexOf("/") !== -1) {
-      return raw.split("/").map(formatOnePrice).join(" / ");
-    }
-    return formatOnePrice(raw);
+  function displaySheetText(val) {
+    var text = String(val == null ? "" : val).trim();
+    return text || "상담 문의";
   }
 
   function filteredRows() {
@@ -263,7 +246,9 @@ const PRICE_CSV_FALLBACKS = [
           var val = row[idx] !== undefined ? row[idx] : "";
           if (idx === 1) {
             val = normalizeUse(val) || val;
-          } else if (idx === 3 || idx === 5) {
+          } else if (idx === 5) {
+            val = displaySheetText(val);
+          } else if (idx === 3) {
             val = String(val == null ? "" : val).trim();
           }
           var cls = idx === 5 ? ' class="num-col"' : "";
@@ -388,12 +373,7 @@ const PRICE_CSV_FALLBACKS = [
               return (col && (col.label || col.id)) || "";
             });
             var body = (table.rows || []).map(function (row) {
-              return ((row && row.c) || []).map(function (cell) {
-                if (!cell) return "";
-                if (cell.f != null && String(cell.f) !== "") return String(cell.f);
-                if (cell.v == null) return "";
-                return String(cell.v);
-              });
+              return ((row && row.c) || []).map(gvizCellText);
             });
             var mapped = mapSheetRows([cols].concat(body));
             if (!mapped || mapped.length < 1) throw new Error("빈 단가표");
