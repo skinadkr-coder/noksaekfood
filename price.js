@@ -3,7 +3,7 @@
    예비: gviz / export / 웹 게시 CSV
    1행: 품목, 용도, 맛, 원산지, 규격, 단가, 비고
 */
-const PRICE_APP_URL = "https://script.google.com/macros/s/AKfycbwS6Btn0btJRPQVfHrRnSYgjNK8WHmXBaWBS47frXPfAxZWNYqrB6osYG7zC0XXXpsR1SQ/exec";
+const PRICE_APP_URL = "https://script.google.com/macros/s/AKfycbyn5i-i9LqwDm_w6aWWij3otl2Jg3bCRVxeeBvGqrYruiT7Tcke3agRqGb_CUnqH87N/exec";
 const PRICE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQsu3YxHGR0PhDiYXFuaGPq52YrdzzILcYl1msW8lBb0mWA0hwklzgphqzvUqokTujRtmLLdDWifpfp/pub?gid=0&single=true&output=csv";
 const PRICE_CSV_FALLBACKS = [
   "https://docs.google.com/spreadsheets/d/1he2b06z-uSRLIY3KCiyds8JlyqRBSsTEgyQaiiqJJLE/gviz/tq?tqx=out:csv&gid=0",
@@ -442,18 +442,6 @@ function bootPricePage() {
       return mapped;
     }
 
-    function readAppJson() {
-      var url = PRICE_APP_URL + "?_t=" + Date.now();
-      return fetch(url).then(function (res) {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.text();
-      }).then(function (text) {
-        var sample = String(text || "").replace(/^\uFEFF/, "").trim();
-        if (!sample || /^(<!DOCTYPE|<html)/i.test(sample)) throw new Error("html");
-        return rowsFromAppData(JSON.parse(sample), url);
-      });
-    }
-
     function readAppJsonp() {
       return new Promise(function (resolve, reject) {
         var cb = "_noksaekApp" + Date.now() + Math.floor(Math.random() * 1000);
@@ -471,7 +459,7 @@ function bootPricePage() {
         }
         var timer = window.setTimeout(function () {
           finish(new Error("timeout"));
-        }, 12000);
+        }, 8000);
         window[cb] = function (payload) {
           try {
             finish(null, rowsFromAppData(payload, url));
@@ -481,16 +469,28 @@ function bootPricePage() {
         };
         script.src = url;
         script.onerror = function () { finish(new Error("jsonp")); };
-        document.head.appendChild(script);
+        (document.body || document.head).appendChild(script);
+      });
+    }
+
+    function readAppJson() {
+      var url = PRICE_APP_URL + "?_t=" + Date.now();
+      return fetch(url).then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.text();
+      }).then(function (text) {
+        var sample = String(text || "").replace(/^\uFEFF/, "").trim();
+        if (!sample || /^(<!DOCTYPE|<html)/i.test(sample)) throw new Error("html");
+        return rowsFromAppData(JSON.parse(sample), url);
       });
     }
 
     try {
-      readAppJson().catch(function (error) {
-        console.log("[noksaekfood price] app skip", String(error && error.message ? error.message : error));
-        return readAppJsonp();
-      }).catch(function (error) {
+      readAppJsonp().catch(function (error) {
         console.log("[noksaekfood price] jsonp skip", String(error && error.message ? error.message : error));
+        return readAppJson();
+      }).catch(function (error) {
+        console.log("[noksaekfood price] app skip", String(error && error.message ? error.message : error));
         return readCsvFallbacks();
       }).then(applyLiveRows).catch(function (error) {
         console.log("[noksaekfood price] load", String(error && error.message ? error.message : error));
