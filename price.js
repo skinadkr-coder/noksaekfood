@@ -3,7 +3,7 @@
    예비: gviz / export / 웹 게시 CSV
    1행: 품목, 용도, 맛, 원산지, 규격, 단가, 비고
 */
-const PRICE_APP_URL = "https://script.google.com/macros/s/AKfycbwS6Btn0btJRPQVFhRnSYgjNK8WHmXBaWBS47frXPfAxZWNYqrB6osYG7zC0xXXpsR1SQ/exec";
+const PRICE_APP_URL = "https://script.google.com/macros/s/AKfycbwS6Btn0btJRPQVfHrRnSYgjNK8WHmXBaWBS47frXPfAxZWNYqrB6osYG7zC0XXXpsR1SQ/exec";
 const PRICE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQsu3YxHGR0PhDiYXFuaGPq52YrdzzILcYl1msW8lBb0mWA0hwklzgphqzvUqokTujRtmLLdDWifpfp/pub?gid=0&single=true&output=csv";
 const PRICE_CSV_FALLBACKS = [
   "https://docs.google.com/spreadsheets/d/1he2b06z-uSRLIY3KCiyds8JlyqRBSsTEgyQaiiqJJLE/gviz/tq?tqx=out:csv&gid=0",
@@ -11,7 +11,7 @@ const PRICE_CSV_FALLBACKS = [
   PRICE_CSV_URL
 ];
 
-(function () {
+function bootPricePage() {
   "use strict";
 
   var USES = ["전체", "김치용", "한식용", "장용", "중식용", "베트남 장용"];
@@ -443,6 +443,7 @@ const PRICE_CSV_FALLBACKS = [
         if (!sample || /^(<!DOCTYPE|<html)/i.test(sample)) throw new Error("html");
         var data = JSON.parse(sample);
         var list = data && (data.rows || data.data);
+        if (!list && Array.isArray(data)) list = data;
         var mapped = mapAppRows(list);
         if (!mapped || mapped.length < 1) throw new Error("빈 단가표");
         console.log("[noksaekfood price]", url, mapped.length);
@@ -450,10 +451,18 @@ const PRICE_CSV_FALLBACKS = [
       });
     }
 
-    readAppJson().catch(function (error) {
-      console.log("[noksaekfood price] app skip", String(error && error.message ? error.message : error));
-      return readCsvFallbacks();
-    }).then(applyRows).catch(showGuideRows);
+    try {
+      readAppJson().catch(function (error) {
+        console.log("[noksaekfood price] app skip", String(error && error.message ? error.message : error));
+        return readCsvFallbacks();
+      }).then(applyRows).catch(function (error) {
+        console.log("[noksaekfood price] load", String(error && error.message ? error.message : error));
+        showGuideRows();
+      });
+    } catch (error) {
+      console.log("[noksaekfood price] load", String(error && error.message ? error.message : error));
+      showGuideRows();
+    }
   }
 
   filters.forEach(function (btn) {
@@ -470,12 +479,27 @@ const PRICE_CSV_FALLBACKS = [
     });
   }
 
-  if (retryEl) {
-    retryEl.addEventListener("click", function () {
-      loadPrices();
+  if (retryEl && retryEl.getAttribute("data-price-retry") !== "1") {
+    retryEl.setAttribute("data-price-retry", "1");
+    retryEl.addEventListener("click", function (event) {
+      if (event && event.preventDefault) event.preventDefault();
+      try {
+        loadPrices();
+      } catch (error) {
+        console.log("[noksaekfood price] retry", String(error && error.message ? error.message : error));
+        if (statusEl) {
+          statusEl.textContent = "단가를 불러오지 못했습니다. 010-6558-8977로 문의해 주세요.";
+        }
+      }
     });
   }
 
   setActiveFilter("전체");
   loadPrices();
-})();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", bootPricePage);
+} else {
+  bootPricePage();
+}
