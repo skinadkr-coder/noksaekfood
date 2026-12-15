@@ -171,7 +171,7 @@ const PRICE_CSV_FALLBACKS = [
 
   function withCacheBust(url) {
     var join = String(url).indexOf("?") >= 0 ? "&" : "?";
-    return url + join + "_ts=" + Date.now();
+    return url + join + "_cb=" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
   }
 
   function tableFromBody(text) {
@@ -377,7 +377,7 @@ const PRICE_CSV_FALLBACKS = [
         };
         var cleaned = String(url).replace(/([?&])tqx=[^&]*/gi, "$1").replace(/[?&]$/, "");
         var join = cleaned.indexOf("?") >= 0 ? "&" : "?";
-        script.src = cleaned + join + "tqx=" + encodeURIComponent("out:json;responseHandler:" + cb) + "&_ts=" + Date.now();
+        script.src = withCacheBust(cleaned + join + "tqx=" + encodeURIComponent("out:json;responseHandler:" + cb));
         script.onerror = function () { finish(new Error("jsonp")); };
         document.head.appendChild(script);
       });
