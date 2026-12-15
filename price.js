@@ -3,6 +3,12 @@
    1행: 품목, 용도, 맛, 원산지, 규격, 단가, 비고
 */
 const PRICE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQsu3YxHGR0PhDiYXFuaGPq52YrdzzILcYl1msW8lBb0mWA0hwklzgphqzvUqokTujRtmLLdDWifpfp/pub?gid=0&single=true&output=csv";
+const PRICE_CSV_FALLBACKS = [
+  PRICE_CSV_URL,
+  "https://docs.google.com/spreadsheets/d/1he2b06z-uSRLIY3KCiyds8JlyqRBSsTEgyQaiiqJILE/pub?gid=0&single=true&output=csv",
+  "https://docs.google.com/spreadsheets/d/1he2b06z-uSRLIY3KCiyds8JlyqRBSsTEgyQaiiqJILE/gviz/tq?tqx=out:csv&gid=0",
+  "https://docs.google.com/spreadsheets/d/1he2b06z-uSRLIY3KCiyds8JlyqRBSsTEgyQaiiqJILE/export?format=csv&gid=0"
+];
 
 (function () {
   "use strict";
@@ -272,38 +278,55 @@ const PRICE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQsu3YxHG
       statusEl.textContent = "최신 단가를 불러오는 중입니다.";
     }
 
-    fetch(withCacheBust(PRICE_CSV_URL), {
-      cache: "no-store",
-      credentials: "omit",
-      headers: { "Cache-Control": "no-cache", Pragma: "no-cache" }
-    })
-      .then(function (res) {
+    function applyRows(mapped) {
+      headers = GUIDE_HEADERS.slice();
+      rows = mapped;
+      live = true;
+      if (statusEl) {
+        statusEl.textContent = "최신 단가를 보여 드리고 있습니다.";
+      }
+      renderTable();
+    }
+
+    function failLoad() {
+      live = false;
+      headers = GUIDE_HEADERS.slice();
+      rows = GUIDE_ROWS.map(function (r) { return r.slice(); });
+      if (statusEl) {
+        statusEl.textContent = "단가를 불러오지 못했습니다. 010-6558-8977로 문의해 주세요.";
+      }
+      renderTable();
+    }
+
+    function readCsv(url, bust) {
+      var target = bust ? withCacheBust(url) : url;
+      return fetch(target, {
+        cache: "no-store",
+        credentials: "omit",
+        headers: { "Cache-Control": "no-cache", Pragma: "no-cache" }
+      }).then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.text();
-      })
-      .then(function (csvText) {
+      }).then(function (csvText) {
         var sample = String(csvText || "").replace(/^\uFEFF/, "").trim();
         if (!sample || sample.charAt(0) === "<") throw new Error("html");
-        var parsed = parseCsv(sample);
-        var mapped = mapSheetRows(parsed);
+        var mapped = mapSheetRows(parseCsv(sample));
         if (!mapped.length) throw new Error("빈 단가표");
-        headers = GUIDE_HEADERS.slice();
-        rows = mapped;
-        live = true;
-        if (statusEl) {
-          statusEl.textContent = "최신 단가를 보여 드리고 있습니다.";
-        }
-        renderTable();
-      })
-      .catch(function () {
-        live = false;
-        headers = GUIDE_HEADERS.slice();
-        rows = GUIDE_ROWS.map(function (r) { return r.slice(); });
-        if (statusEl) {
-          statusEl.textContent = "단가를 불러오지 못했습니다. 010-6558-8977로 문의해 주세요.";
-        }
-        renderTable();
+        return mapped;
       });
+    }
+
+    function tryUrl(url) {
+      return readCsv(url, true).catch(function () {
+        return readCsv(url, false);
+      });
+    }
+
+    PRICE_CSV_FALLBACKS.reduce(function (prev, url) {
+      return prev.catch(function () {
+        return tryUrl(url);
+      });
+    }, Promise.reject()).then(applyRows).catch(failLoad);
   }
 
   filters.forEach(function (btn) {
