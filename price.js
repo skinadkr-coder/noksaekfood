@@ -1,3 +1,7 @@
+/* 시트 「고수표 녹색푸드 취급품목 및 단가표」 → 탭 「단가표_홈페이지연동용」
+   웹에 게시(CSV). gid=1362587379
+   1행: 품목, 용도, 맛, 원산지, 규격, 단가, 비고
+*/
 const PRICE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQF7utkvZ4H0FYWZHM1q2QQaUyod9v8z3TVxkboJ5-KSSdu0OZnNgQomxyVW1iESnQ2jElR3R3jO_xE/pub?gid=1362587379&single=true&output=csv";
 
 (function () {
@@ -107,11 +111,65 @@ const PRICE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQF7utkvZ
     return String(val || "").trim();
   }
 
+  function normalizeHeader(val) {
+    return String(val || "").replace(/\s+/g, "").replace(/\*/g, "").trim();
+  }
+
+  function findHeaderRow(tableRows) {
+    var need = { "품목": 1, "용도": 1, "단가": 1 };
+    var i;
+    for (i = 0; i < tableRows.length && i < 12; i++) {
+      var hits = 0;
+      tableRows[i].forEach(function (cell) {
+        if (need[normalizeHeader(cell)]) hits += 1;
+      });
+      if (hits >= 2) return i;
+    }
+    return 0;
+  }
+
+  function columnIndex(headerRow) {
+    var map = {};
+    headerRow.forEach(function (cell, idx) {
+      var key = normalizeHeader(cell);
+      if (key && map[key] === undefined) map[key] = idx;
+    });
+    return map;
+  }
+
+  function mapSheetRows(tableRows) {
+    var headAt = findHeaderRow(tableRows);
+    var col = columnIndex(tableRows[headAt] || []);
+    var mapped = [];
+    var r;
+    for (r = headAt + 1; r < tableRows.length; r++) {
+      var src = tableRows[r];
+      var item = col["품목"] !== undefined ? src[col["품목"]] : src[0];
+      if (!String(item || "").trim()) continue;
+      mapped.push(GUIDE_HEADERS.map(function (name, idx) {
+        if (col[name] !== undefined) {
+          return src[col[name]] !== undefined ? String(src[col[name]]).trim() : "";
+        }
+        return src[idx] !== undefined ? String(src[idx]).trim() : "";
+      }));
+    }
+    return mapped;
+  }
+
+  function withCacheBust(url) {
+    var join = String(url).indexOf("?") >= 0 ? "&" : "?";
+    return url + join + "nocache=" + Date.now();
+  }
+
   function formatOnePrice(part) {
     var text = String(part || "").trim();
     var compact = text.replace(/\s+/g, "");
     if (!text || text === "-" || compact === "상담문의" || compact === "0") return "상담 문의";
-    var digits = text.replace(/,/g, "").replace(/원/g, "").trim();
+    var digits = text
+      .replace(/[₩￦원]/g, "")
+      .replace(/,/g, "")
+      .replace(/\.0+$/, "")
+      .trim();
     if (!/^\d+$/.test(digits)) return text;
     var num = Number(digits);
     if (!isFinite(num) || num === 0) return "상담 문의";
@@ -214,24 +272,23 @@ const PRICE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQF7utkvZ
       statusEl.textContent = "최신 단가를 불러오는 중입니다.";
     }
 
-    fetch(PRICE_CSV_URL, { cache: "no-store" })
+    fetch(withCacheBust(PRICE_CSV_URL), {
+      cache: "no-store",
+      credentials: "omit",
+      headers: { "Cache-Control": "no-cache", Pragma: "no-cache" }
+    })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.text();
       })
       .then(function (csvText) {
-        var parsed = parseCsv(csvText);
-        if (!parsed || parsed.length < 2) {
-          throw new Error("빈 단가표");
-        }
-        headers = parsed[0].map(function (h, i) {
-          return h || GUIDE_HEADERS[i] || "";
-        });
-        rows = parsed.slice(1).map(function (r) {
-          return headers.map(function (_, idx) {
-            return r[idx] !== undefined ? r[idx] : "";
-          });
-        });
+        var sample = String(csvText || "").replace(/^\uFEFF/, "").trim();
+        if (!sample || sample.charAt(0) === "<") throw new Error("html");
+        var parsed = parseCsv(sample);
+        var mapped = mapSheetRows(parsed);
+        if (!mapped.length) throw new Error("빈 단가표");
+        headers = GUIDE_HEADERS.slice();
+        rows = mapped;
         live = true;
         if (statusEl) {
           statusEl.textContent = "최신 단가를 보여 드리고 있습니다.";
