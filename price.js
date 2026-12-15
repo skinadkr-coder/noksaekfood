@@ -3,13 +3,8 @@
    1행: 품목, 용도, 맛, 원산지, 규격, 단가, 비고
 */
 const PRICE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQsu3YxHGR0PhDiYXFuaGPq52YrdzzILcYl1msW8lBb0mWA0hwklzgphqzvUqokTujRtmLLdDWifpfp/pub?gid=0&single=true&output=csv";
-const PRICE_SHEET_ID = "1he2b06z-uSRLIY3KCiyds8JlyqRBSsTEgyQaiiqJJLE";
-const PRICE_SHEET_ID_ALT = "1he2b06z-uSRLIY3KCiyds8JlyqRBSsTEgyQaiiqJILE";
 const PRICE_CSV_FALLBACKS = [
-  "https://docs.google.com/spreadsheets/d/" + PRICE_SHEET_ID + "/gviz/tq?tqx=out:csv&gid=0",
-  "https://docs.google.com/spreadsheets/d/" + PRICE_SHEET_ID + "/gviz/tq?tqx=out:csv&sheet=" + encodeURIComponent("단가표_홈페이지연동용"),
-  "https://docs.google.com/spreadsheets/d/" + PRICE_SHEET_ID_ALT + "/gviz/tq?tqx=out:csv&gid=0",
-  "https://docs.google.com/spreadsheets/d/" + PRICE_SHEET_ID_ALT + "/gviz/tq?tqx=out:csv&sheet=" + encodeURIComponent("단가표_홈페이지연동용"),
+  "https://docs.google.com/spreadsheets/d/1he2b06z-uSRLIY3KCiyds8JlyqRBSsTEgyQaiiqJJLE/gviz/tq?tqx=out:csv&gid=0",
   PRICE_CSV_URL
 ];
 
@@ -181,7 +176,7 @@ const PRICE_CSV_FALLBACKS = [
 
   function tableFromBody(text) {
     var sample = String(text || "").replace(/^\uFEFF/, "").trim();
-    if (!sample || sample.charAt(0) === "<") throw new Error("html");
+    if (!sample || /^(<!DOCTYPE|<html)/i.test(sample) || sample.charAt(0) === "<") throw new Error("html");
     var marker = "google.visualization.Query.setResponse";
     var markAt = sample.indexOf(marker);
     if (markAt !== -1) {
@@ -343,9 +338,7 @@ const PRICE_CSV_FALLBACKS = [
     }
 
     function readCsv(url) {
-      return fetchCsv(withCacheBust(url)).catch(function () {
-        return fetchCsv(url);
-      });
+      return fetchCsv(withCacheBust(url));
     }
 
     function readJsonp(url) {
