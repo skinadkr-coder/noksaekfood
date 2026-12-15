@@ -7,10 +7,10 @@ const PRICE_SHEET_ID = "1he2b06z-uSRLIY3KCiyds8JlyqRBSsTEgyQaiiqJJLE";
 const PRICE_SHEET_ID_ALT = "1he2b06z-uSRLIY3KCiyds8JlyqRBSsTEgyQaiiqJILE";
 const PRICE_CSV_FALLBACKS = [
   "https://docs.google.com/spreadsheets/d/" + PRICE_SHEET_ID + "/gviz/tq?tqx=out:csv&gid=0",
-  PRICE_CSV_URL,
   "https://docs.google.com/spreadsheets/d/" + PRICE_SHEET_ID + "/gviz/tq?tqx=out:csv&sheet=" + encodeURIComponent("단가표_홈페이지연동용"),
   "https://docs.google.com/spreadsheets/d/" + PRICE_SHEET_ID_ALT + "/gviz/tq?tqx=out:csv&gid=0",
-  "https://docs.google.com/spreadsheets/d/" + PRICE_SHEET_ID_ALT + "/gviz/tq?tqx=out:csv&sheet=" + encodeURIComponent("단가표_홈페이지연동용")
+  "https://docs.google.com/spreadsheets/d/" + PRICE_SHEET_ID_ALT + "/gviz/tq?tqx=out:csv&sheet=" + encodeURIComponent("단가표_홈페이지연동용"),
+  PRICE_CSV_URL
 ];
 
 (function () {
