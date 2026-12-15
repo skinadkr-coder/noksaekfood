@@ -3,16 +3,15 @@
    1행: 품목, 용도, 맛, 원산지, 규격, 단가, 비고
 */
 const PRICE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQsu3YxHGR0PhDiYXFuaGPq52YrdzzILcYl1msW8lBb0mWA0hwklzgphqzvUqokTujRtmLLdDWifpfp/pub?gid=0&single=true&output=csv";
-const PRICE_SHEET_IDS = [
-  "1he2b06z-uSRLIY3KCiyds8JlyqRBSsTEgyQaiiqJJLE",
-  "1he2b06z-uSRLIY3KCiyds8JlyqRBSsTEgyQaiiqJILE"
+const PRICE_SHEET_ID = "1he2b06z-uSRLIY3KCiyds8JlyqRBSsTEgyQaiiqJJLE";
+const PRICE_SHEET_ID_ALT = "1he2b06z-uSRLIY3KCiyds8JlyqRBSsTEgyQaiiqJILE";
+const PRICE_CSV_FALLBACKS = [
+  "https://docs.google.com/spreadsheets/d/" + PRICE_SHEET_ID + "/gviz/tq?tqx=out:csv&gid=0",
+  PRICE_CSV_URL,
+  "https://docs.google.com/spreadsheets/d/" + PRICE_SHEET_ID + "/gviz/tq?tqx=out:csv&sheet=" + encodeURIComponent("단가표_홈페이지연동용"),
+  "https://docs.google.com/spreadsheets/d/" + PRICE_SHEET_ID_ALT + "/gviz/tq?tqx=out:csv&gid=0",
+  "https://docs.google.com/spreadsheets/d/" + PRICE_SHEET_ID_ALT + "/gviz/tq?tqx=out:csv&sheet=" + encodeURIComponent("단가표_홈페이지연동용")
 ];
-const PRICE_CSV_FALLBACKS = [PRICE_CSV_URL].concat(PRICE_SHEET_IDS.reduce(function (list, id) {
-  var base = "https://docs.google.com/spreadsheets/d/" + id;
-  list.push(base + "/gviz/tq?tqx=out:csv&gid=0");
-  list.push(base + "/gviz/tq?tqx=out:csv&sheet=" + encodeURIComponent("단가표_홈페이지연동용"));
-  return list;
-}, []));
 
 (function () {
   "use strict";
@@ -20,19 +19,19 @@ const PRICE_CSV_FALLBACKS = [PRICE_CSV_URL].concat(PRICE_SHEET_IDS.reduce(functi
   var USES = ["전체", "김치용", "한식용", "장용", "중식용", "베트남 장용"];
   var GUIDE_HEADERS = ["품목", "용도", "맛", "원산지", "규격", "단가", "비고"];
   var GUIDE_ROWS = [
-    ["김치용", "김치용", "기본맛", "상담 시 안내", "2.5kg / 5kg / 10kg", "-", "단가는 상담 후 안내"],
-    ["청양 김치용", "김치용", "청양", "상담 시 안내", "2.5kg / 5kg / 10kg", "-", "단가는 상담 후 안내"],
-    ["매운맛 김치용", "김치용", "매운맛", "상담 시 안내", "2.5kg / 5kg / 10kg", "-", "단가는 상담 후 안내"],
-    ["한식용", "한식용", "기본맛", "상담 시 안내", "2.5kg / 5kg / 10kg", "-", "단가는 상담 후 안내"],
-    ["청양 한식용", "한식용", "청양", "상담 시 안내", "2.5kg / 5kg / 10kg", "-", "단가는 상담 후 안내"],
-    ["매운맛 한식용", "한식용", "매운맛", "상담 시 안내", "2.5kg / 5kg / 10kg", "-", "단가는 상담 후 안내"],
-    ["장용", "장용", "기본맛", "상담 시 안내", "2.5kg / 5kg / 10kg", "-", "단가는 상담 후 안내"],
-    ["청양 장용", "장용", "청양", "상담 시 안내", "2.5kg / 5kg / 10kg", "-", "단가는 상담 후 안내"],
-    ["매운맛 장용", "장용", "매운맛", "상담 시 안내", "2.5kg / 5kg / 10kg", "-", "단가는 상담 후 안내"],
-    ["중식용", "중식용", "기본맛", "상담 시 안내", "2.5kg / 5kg / 10kg", "-", "단가는 상담 후 안내"],
-    ["청양 중식용", "중식용", "청양", "상담 시 안내", "2.5kg / 5kg / 10kg", "-", "단가는 상담 후 안내"],
-    ["매운맛 중식용", "중식용", "매운맛", "상담 시 안내", "2.5kg / 5kg / 10kg", "-", "단가는 상담 후 안내"],
-    ["베트남 장용(미분)", "베트남 장용", "매운맛", "상담 시 안내", "2.5kg / 5kg / 10kg", "-", "단가는 상담 후 안내"]
+    ["김치용", "김치용", "기본맛", "중국산", "2.5kg / 5kg / 10kg", "1kg당 10000", "일반 배추김치 겉절이용"],
+    ["청양 김치용", "김치용", "청양", "중국산", "2.5kg / 5kg / 10kg", "1kg당 10001", "칼칼한 매운맛 김치용"],
+    ["매운맛 김치용", "김치용", "매운맛", "중국산", "2.5kg / 5kg / 10kg", "1kg당 10002", "강한 매운맛 김치용"],
+    ["한식용", "한식용", "기본맛", "중국산", "2.5kg / 5kg / 10kg", "1kg당 10003", "찌개 볶음 무침 기본용"],
+    ["청양 한식용", "한식용", "청양", "중국산", "2.5kg / 5kg / 10kg", "1kg당 10004", "얼큰한 한식 조리용"],
+    ["매운맛 한식용", "한식용", "매운맛", "중국산", "2.5kg / 5kg / 10kg", "1kg당 10005", "매운 한식 요리용"],
+    ["장용", "장용", "기본맛", "중국산", "2.5kg / 5kg / 10kg", "1kg당 10006", "양념장 다대기 소스용"],
+    ["청양 장용", "장용", "청양", "중국산", "2.5kg / 5kg / 10kg", "1kg당 10007", "청양 다대기 양념장용"],
+    ["매운맛 장용", "장용", "매운맛", "중국산", "2.5kg / 5kg / 10kg", "1kg당 10008", "매운 소스 장류 배합용"],
+    ["국내산 김치용", "김치용", "기본맛", "국내산 100%", "2.5kg / 5kg / 10kg", "1kg당 10009", "배추김치, 겉절이, 깍두기, 무생채"],
+    ["국내산 청양 김치용", "김치용", "청양", "국내산 100%", "2.5kg / 5kg / 10kg", "1kg당 10010", "매운 배추김치, 아구찜 해물찜, 얼큰 전골류"],
+    ["중식용", "중식용", "매운맛", "엄선 수입산", "2.5kg / 5kg / 10kg", "1kg당 10011", "짬뽕 마라 중식 화력 조리용"],
+    ["베트남 장용", "베트남 장용", "매운맛", "엄선 수입산", "2.5kg / 5kg / 10kg", "1kg당 10012", "고추기름 특제 매운 소스용"]
   ];
 
   var board = document.getElementById("price-board");
@@ -126,7 +125,7 @@ const PRICE_CSV_FALLBACKS = [PRICE_CSV_URL].concat(PRICE_SHEET_IDS.reduce(functi
   }
 
   function findHeaderRow(tableRows) {
-    var need = { "품목": 1, "용도": 1, "단가": 1 };
+    var need = { "품목": 1, "용도": 1, "단가": 1, "원산지": 1 };
     var i;
     for (i = 0; i < tableRows.length && i < 12; i++) {
       var hits = 0;
@@ -139,9 +138,17 @@ const PRICE_CSV_FALLBACKS = [PRICE_CSV_URL].concat(PRICE_SHEET_IDS.reduce(functi
   }
 
   function columnIndex(headerRow) {
+    var aliases = {
+      "산지": "원산지",
+      "원산": "원산지",
+      "가격": "단가",
+      "납품가": "단가",
+      "단가표": "단가"
+    };
     var map = {};
     headerRow.forEach(function (cell, idx) {
       var key = normalizeHeader(cell);
+      key = aliases[key] || key;
       if (key && map[key] === undefined) map[key] = idx;
     });
     return map;
@@ -255,7 +262,7 @@ const PRICE_CSV_FALLBACKS = [PRICE_CSV_URL].concat(PRICE_SHEET_IDS.reduce(functi
           var val = row[idx] !== undefined ? row[idx] : "";
           if (idx === 1) {
             val = normalizeUse(val) || val;
-          } else if (idx === 5) {
+          } else if (idx === 3 || idx === 5) {
             val = String(val == null ? "" : val).trim();
           }
           var cls = idx === 5 ? ' class="num-col"' : "";
@@ -347,9 +354,63 @@ const PRICE_CSV_FALLBACKS = [PRICE_CSV_URL].concat(PRICE_SHEET_IDS.reduce(functi
       });
     }
 
+    function readJsonp(url) {
+      return new Promise(function (resolve, reject) {
+        var cb = "_noksaekPrice" + Date.now() + Math.floor(Math.random() * 1000);
+        var script = document.createElement("script");
+        var settled = false;
+        function finish(err, data) {
+          if (settled) return;
+          settled = true;
+          window.clearTimeout(timer);
+          try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+          if (script.parentNode) script.parentNode.removeChild(script);
+          if (err) reject(err);
+          else resolve(data);
+        }
+        var timer = window.setTimeout(function () {
+          finish(new Error("timeout"));
+        }, 10000);
+        window[cb] = function (payload) {
+          try {
+            var table = payload && payload.table;
+            if (!table) throw new Error("gviz");
+            var cols = (table.cols || []).map(function (col) {
+              return (col && (col.label || col.id)) || "";
+            });
+            var body = (table.rows || []).map(function (row) {
+              return ((row && row.c) || []).map(function (cell) {
+                if (!cell) return "";
+                if (cell.f != null && String(cell.f) !== "") return String(cell.f);
+                if (cell.v == null) return "";
+                return String(cell.v);
+              });
+            });
+            var mapped = mapSheetRows([cols].concat(body));
+            if (!mapped || mapped.length < 1) throw new Error("빈 단가표");
+            finish(null, mapped);
+          } catch (error) {
+            finish(error);
+          }
+        };
+        var cleaned = String(url).replace(/([?&])tqx=[^&]*/gi, "$1").replace(/[?&]$/, "");
+        var join = cleaned.indexOf("?") >= 0 ? "&" : "?";
+        script.src = cleaned + join + "tqx=" + encodeURIComponent("out:json;responseHandler:" + cb) + "&_ts=" + Date.now();
+        script.onerror = function () { finish(new Error("jsonp")); };
+        document.head.appendChild(script);
+      });
+    }
+
+    function tryUrl(url) {
+      return readCsv(url).catch(function () {
+        if (/gviz\/tq/i.test(url)) return readJsonp(url);
+        throw new Error("skip");
+      });
+    }
+
     PRICE_CSV_FALLBACKS.reduce(function (prev, url) {
       return prev.catch(function () {
-        return readCsv(url);
+        return tryUrl(url);
       });
     }, Promise.reject()).then(applyRows).catch(showGuideRows);
   }
