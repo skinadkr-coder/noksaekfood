@@ -5,6 +5,7 @@
 const PRICE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQsu3YxHGR0PhDiYXFuaGPq52YrdzzILcYl1msW8lBb0mWA0hwklzgphqzvUqokTujRtmLLdDWifpfp/pub?gid=0&single=true&output=csv";
 const PRICE_CSV_FALLBACKS = [
   "https://docs.google.com/spreadsheets/d/1he2b06z-uSRLIY3KCiyds8JlyqRBSsTEgyQaiiqJJLE/gviz/tq?tqx=out:csv&gid=0",
+  "https://docs.google.com/spreadsheets/d/1he2b06z-uSRLIY3KCiyds8JlyqRBSsTEgyQaiiqJJLE/export?format=csv&gid=0",
   PRICE_CSV_URL
 ];
 
@@ -171,7 +172,7 @@ const PRICE_CSV_FALLBACKS = [
 
   function withCacheBust(url) {
     var join = String(url).indexOf("?") >= 0 ? "&" : "?";
-    return url + join + "_cb=" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+    return url + join + "_t=" + Date.now();
   }
 
   function tableFromBody(text) {
@@ -317,9 +318,10 @@ const PRICE_CSV_FALLBACKS = [
       renderTable();
     }
 
-    function parseBody(csvText) {
+    function parseBody(csvText, url) {
       var mapped = mapSheetRows(tableFromBody(csvText));
       if (!mapped || mapped.length < 1) throw new Error("빈 단가표");
+      console.log("[noksaekfood price]", url, mapped.length);
       return mapped;
     }
 
@@ -334,7 +336,9 @@ const PRICE_CSV_FALLBACKS = [
         var finalUrl = String(res.url || "");
         if (/accounts\.google\.com/i.test(finalUrl)) throw new Error("redirect");
         return res.text();
-      }).then(parseBody);
+      }).then(function (csvText) {
+        return parseBody(csvText, url);
+      });
     }
 
     function readCsv(url) {
@@ -370,6 +374,7 @@ const PRICE_CSV_FALLBACKS = [
             });
             var mapped = mapSheetRows([cols].concat(body));
             if (!mapped || mapped.length < 1) throw new Error("빈 단가표");
+            console.log("[noksaekfood price]", url, mapped.length);
             finish(null, mapped);
           } catch (error) {
             finish(error);
@@ -384,9 +389,10 @@ const PRICE_CSV_FALLBACKS = [
     }
 
     function tryUrl(url) {
-      return readCsv(url).catch(function () {
+      return readCsv(url).catch(function (error) {
+        console.log("[noksaekfood price] skip", url, String(error && error.message ? error.message : error));
         if (/gviz\/tq/i.test(url)) return readJsonp(url);
-        throw new Error("skip");
+        throw error;
       });
     }
 
