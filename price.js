@@ -3,7 +3,7 @@
    예비: gviz / export / 웹 게시 CSV
    1행: 품목, 용도, 맛, 원산지, 규격, 단가, 비고
 */
-const PRICE_APP_URL = "https://script.google.com/macros/s/AKfycbwS6Btn0btJRPQVfHrRnSYgjNK8WHmXBaWBS47frXPfAxZWNYqrB6osYG7zC0XXXpsR1SQ/exec";
+const PRICE_APP_URL = "https://script.google.com/macros/s/AKfycbwS6Btn0btJRPQVFhRnSYgjNK8WHmXBaWBS47frXPfAxZWNYqrB6osYG7zC0xXXpsR1SQ/exec";
 const PRICE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQsu3YxHGR0PhDiYXFuaGPq52YrdzzILcYl1msW8lBb0mWA0hwklzgphqzvUqokTujRtmLLdDWifpfp/pub?gid=0&single=true&output=csv";
 const PRICE_CSV_FALLBACKS = [
   "https://docs.google.com/spreadsheets/d/1he2b06z-uSRLIY3KCiyds8JlyqRBSsTEgyQaiiqJJLE/gviz/tq?tqx=out:csv&gid=0",
