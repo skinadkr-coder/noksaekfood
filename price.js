@@ -3,11 +3,16 @@
    1행: 품목, 용도, 맛, 원산지, 규격, 단가, 비고
 */
 const PRICE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQsu3YxHGR0PhDiYXFuaGPq52YrdzzILcYl1msW8lBb0mWA0hwklzgphqzvUqokTujRtmLLdDWifpfp/pub?gid=0&single=true&output=csv";
-const PRICE_CSV_FALLBACKS = [
-  PRICE_CSV_URL,
-  "https://docs.google.com/spreadsheets/d/1he2b06z-uSRLIY3KCiyds8JlyqRBSsTEgyQaiiqJJLE/gviz/tq?tqx=out:csv&gid=0",
-  "https://docs.google.com/spreadsheets/d/1he2b06z-uSRLIY3KCiyds8JlyqRBSsTEgyQaiiqJJLE/gviz/tq?tqx=out:csv&sheet=" + encodeURIComponent("단가표_홈페이지연동용")
+const PRICE_SHEET_IDS = [
+  "1he2b06z-uSRLIY3KCiyds8JlyqRBSsTEgyQaiiqJJLE",
+  "1he2b06z-uSRLIY3KCiyds8JlyqRBSsTEgyQaiiqJILE"
 ];
+const PRICE_CSV_FALLBACKS = [PRICE_CSV_URL].concat(PRICE_SHEET_IDS.reduce(function (list, id) {
+  var base = "https://docs.google.com/spreadsheets/d/" + id;
+  list.push(base + "/gviz/tq?tqx=out:csv&gid=0");
+  list.push(base + "/gviz/tq?tqx=out:csv&sheet=" + encodeURIComponent("단가표_홈페이지연동용"));
+  return list;
+}, []));
 
 (function () {
   "use strict";
@@ -42,7 +47,7 @@ const PRICE_CSV_FALLBACKS = [
   var filters = Array.prototype.slice.call(board.querySelectorAll("[data-price-use]"));
 
   var headers = GUIDE_HEADERS.slice();
-  var rows = [];
+  var rows = GUIDE_ROWS.map(function (row) { return row.slice(); });
   var live = false;
   var useFilter = "전체";
   var query = "";
@@ -304,6 +309,7 @@ const PRICE_CSV_FALLBACKS = [
     }
 
     function applyRows(mapped) {
+      if (!mapped || mapped.length < 1) throw new Error("빈 단가표");
       headers = GUIDE_HEADERS.slice();
       rows = mapped;
       live = true;
@@ -313,12 +319,12 @@ const PRICE_CSV_FALLBACKS = [
       renderTable();
     }
 
-    function failLoad() {
+    function showGuideRows() {
       live = false;
       headers = GUIDE_HEADERS.slice();
-      rows = [];
+      rows = GUIDE_ROWS.map(function (r) { return r.slice(); });
       if (statusEl) {
-        statusEl.textContent = "단가를 불러오지 못했습니다. 010-6558-8977로 문의해 주세요.";
+        statusEl.textContent = "최신 단가를 준비하는 중입니다. 급하시면 010-6558-8977로 문의해 주세요.";
       }
       renderTable();
     }
@@ -336,20 +342,16 @@ const PRICE_CSV_FALLBACKS = [
         return res.text();
       }).then(function (csvText) {
         var mapped = mapSheetRows(tableFromBody(csvText));
-        if (!mapped.length) throw new Error("빈 단가표");
+        if (!mapped || mapped.length < 1) throw new Error("빈 단가표");
         return mapped;
       });
     }
 
-    function tryUrl(url) {
-      return readCsv(url);
-    }
-
     PRICE_CSV_FALLBACKS.reduce(function (prev, url) {
       return prev.catch(function () {
-        return tryUrl(url);
+        return readCsv(url);
       });
-    }, Promise.reject()).then(applyRows).catch(failLoad);
+    }, Promise.reject()).then(applyRows).catch(showGuideRows);
   }
 
   filters.forEach(function (btn) {
