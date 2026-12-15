@@ -1,7 +1,9 @@
 /* 시트 「고수표 녹색푸드 취급품목 및 단가표」 → 탭 「단가표_홈페이지연동용」
-   웹에 게시(CSV). gid=0
+   1순위: Apps Script 웹 앱 JSON (rows)
+   예비: gviz / export / 웹 게시 CSV
    1행: 품목, 용도, 맛, 원산지, 규격, 단가, 비고
 */
+const PRICE_APP_URL = "https://script.google.com/macros/s/AKfycbwS6Btn0btJRPQVfHrRnSYgjNK8WHmXBaWBS47frXPfAxZWNYqrB6osYG7zC0XXXpsR1SQ/exec";
 const PRICE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQsu3YxHGR0PhDiYXFuaGPq52YrdzzILcYl1msW8lBb0mWA0hwklzgphqzvUqokTujRtmLLdDWifpfp/pub?gid=0&single=true&output=csv";
 const PRICE_CSV_FALLBACKS = [
   "https://docs.google.com/spreadsheets/d/1he2b06z-uSRLIY3KCiyds8JlyqRBSsTEgyQaiiqJJLE/gviz/tq?tqx=out:csv&gid=0",
@@ -170,6 +172,20 @@ const PRICE_CSV_FALLBACKS = [
     return mapped;
   }
 
+  function mapAppRows(list) {
+    if (!list || !list.length) return [];
+    if (Array.isArray(list[0])) return mapSheetRows(list);
+    return list.map(function (obj) {
+      if (!obj || typeof obj !== "object") return null;
+      var item = obj["품목"] != null ? String(obj["품목"]).trim() : "";
+      if (!item || item === "품목") return null;
+      return GUIDE_HEADERS.map(function (name) {
+        var val = obj[name];
+        return val == null ? "" : String(val).trim();
+      });
+    }).filter(Boolean);
+  }
+
   function withCacheBust(url) {
     var join = String(url).indexOf("?") >= 0 ? "&" : "?";
     return url + join + "_t=" + Date.now();
@@ -282,17 +298,6 @@ const PRICE_CSV_FALLBACKS = [
   }
 
   function loadPrices() {
-    if (!sheetReady(PRICE_CSV_URL)) {
-      live = false;
-      headers = GUIDE_HEADERS.slice();
-      rows = GUIDE_ROWS.map(function (r) { return r.slice(); });
-      if (statusEl) {
-        statusEl.textContent = "최신 단가를 준비하는 중입니다. 급하시면 010-6558-8977로 문의해 주세요.";
-      }
-      renderTable();
-      return;
-    }
-
     if (statusEl) {
       statusEl.textContent = "최신 단가를 불러오는 중입니다.";
     }
@@ -396,11 +401,39 @@ const PRICE_CSV_FALLBACKS = [
       });
     }
 
-    PRICE_CSV_FALLBACKS.reduce(function (prev, url) {
-      return prev.catch(function () {
-        return tryUrl(url);
+    function readCsvFallbacks() {
+      return PRICE_CSV_FALLBACKS.reduce(function (prev, url) {
+        return prev.catch(function () {
+          return tryUrl(url);
+        });
+      }, Promise.reject());
+    }
+
+    function readAppJson() {
+      var url = PRICE_APP_URL + "?_t=" + Date.now();
+      return fetch(url, {
+        cache: "no-store",
+        credentials: "omit",
+        redirect: "follow",
+        headers: { "Cache-Control": "no-cache", Pragma: "no-cache", Accept: "application/json,text/plain,*/*" }
+      }).then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        var finalUrl = String(res.url || "");
+        if (/accounts\.google\.com/i.test(finalUrl)) throw new Error("redirect");
+        return res.json();
+      }).then(function (data) {
+        var list = data && (data.rows || data.data);
+        var mapped = mapAppRows(list);
+        if (!mapped || mapped.length < 1) throw new Error("빈 단가표");
+        console.log("[noksaekfood price]", url, mapped.length);
+        return mapped;
       });
-    }, Promise.reject()).then(applyRows).catch(showGuideRows);
+    }
+
+    readAppJson().catch(function (error) {
+      console.log("[noksaekfood price] app skip", String(error && error.message ? error.message : error));
+      return readCsvFallbacks();
+    }).then(applyRows).catch(showGuideRows);
   }
 
   filters.forEach(function (btn) {
