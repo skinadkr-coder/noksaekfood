@@ -5,9 +5,8 @@
 const PRICE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQsu3YxHGR0PhDiYXFuaGPq52YrdzzILcYl1msW8lBb0mWA0hwklzgphqzvUqokTujRtmLLdDWifpfp/pub?gid=0&single=true&output=csv";
 const PRICE_CSV_FALLBACKS = [
   PRICE_CSV_URL,
-  "https://docs.google.com/spreadsheets/d/1he2b06z-uSRLIY3KCiyds8JlyqRBSsTEgyQaiiqJILE/pub?gid=0&single=true&output=csv",
-  "https://docs.google.com/spreadsheets/d/1he2b06z-uSRLIY3KCiyds8JlyqRBSsTEgyQaiiqJILE/gviz/tq?tqx=out:csv&gid=0",
-  "https://docs.google.com/spreadsheets/d/1he2b06z-uSRLIY3KCiyds8JlyqRBSsTEgyQaiiqJILE/export?format=csv&gid=0"
+  "https://docs.google.com/spreadsheets/d/1he2b06z-uSRLIY3KCiyds8JlyqRBSsTEgyQaiiqJJLE/gviz/tq?tqx=out:csv&gid=0",
+  "https://docs.google.com/spreadsheets/d/1he2b06z-uSRLIY3KCiyds8JlyqRBSsTEgyQaiiqJJLE/gviz/tq?tqx=out:csv&sheet=" + encodeURIComponent("단가표_홈페이지연동용")
 ];
 
 (function () {
@@ -43,7 +42,7 @@ const PRICE_CSV_FALLBACKS = [
   var filters = Array.prototype.slice.call(board.querySelectorAll("[data-price-use]"));
 
   var headers = GUIDE_HEADERS.slice();
-  var rows = GUIDE_ROWS.map(function (row) { return row.slice(); });
+  var rows = [];
   var live = false;
   var useFilter = "전체";
   var query = "";
@@ -164,7 +163,33 @@ const PRICE_CSV_FALLBACKS = [
 
   function withCacheBust(url) {
     var join = String(url).indexOf("?") >= 0 ? "&" : "?";
-    return url + join + "nocache=" + Date.now();
+    return url + join + "_ts=" + Date.now();
+  }
+
+  function tableFromBody(text) {
+    var sample = String(text || "").replace(/^\uFEFF/, "").trim();
+    if (!sample || sample.charAt(0) === "<") throw new Error("html");
+    var marker = "google.visualization.Query.setResponse";
+    var markAt = sample.indexOf(marker);
+    if (markAt !== -1) {
+      var start = sample.indexOf("(", markAt);
+      var end = sample.lastIndexOf(")");
+      if (start < 0 || end <= start) throw new Error("gviz");
+      var payload = JSON.parse(sample.slice(start + 1, end));
+      var cols = ((payload.table && payload.table.cols) || []).map(function (col) {
+        return (col && (col.label || col.id)) || "";
+      });
+      var gvizRows = ((payload.table && payload.table.rows) || []).map(function (row) {
+        return ((row && row.c) || []).map(function (cell) {
+          if (!cell) return "";
+          if (cell.f != null && String(cell.f) !== "") return String(cell.f);
+          if (cell.v == null) return "";
+          return String(cell.v);
+        });
+      });
+      return [cols].concat(gvizRows);
+    }
+    return parseCsv(sample);
   }
 
   function formatOnePrice(part) {
@@ -226,7 +251,7 @@ const PRICE_CSV_FALLBACKS = [
           if (idx === 1) {
             val = normalizeUse(val) || val;
           } else if (idx === 5) {
-            val = formatPrice(val);
+            val = String(val == null ? "" : val).trim();
           }
           var cls = idx === 5 ? ' class="num-col"' : "";
           return "<td" + cls + ">" + escapeHtml(val) + "</td>";
@@ -291,35 +316,33 @@ const PRICE_CSV_FALLBACKS = [
     function failLoad() {
       live = false;
       headers = GUIDE_HEADERS.slice();
-      rows = GUIDE_ROWS.map(function (r) { return r.slice(); });
+      rows = [];
       if (statusEl) {
         statusEl.textContent = "단가를 불러오지 못했습니다. 010-6558-8977로 문의해 주세요.";
       }
       renderTable();
     }
 
-    function readCsv(url, bust) {
-      var target = bust ? withCacheBust(url) : url;
-      return fetch(target, {
+    function readCsv(url) {
+      return fetch(withCacheBust(url), {
         cache: "no-store",
         credentials: "omit",
+        redirect: "follow",
         headers: { "Cache-Control": "no-cache", Pragma: "no-cache" }
       }).then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
+        var finalUrl = String(res.url || "");
+        if (/accounts\.google\.com/i.test(finalUrl)) throw new Error("redirect");
         return res.text();
       }).then(function (csvText) {
-        var sample = String(csvText || "").replace(/^\uFEFF/, "").trim();
-        if (!sample || sample.charAt(0) === "<") throw new Error("html");
-        var mapped = mapSheetRows(parseCsv(sample));
+        var mapped = mapSheetRows(tableFromBody(csvText));
         if (!mapped.length) throw new Error("빈 단가표");
         return mapped;
       });
     }
 
     function tryUrl(url) {
-      return readCsv(url, true).catch(function () {
-        return readCsv(url, false);
-      });
+      return readCsv(url);
     }
 
     PRICE_CSV_FALLBACKS.reduce(function (prev, url) {
