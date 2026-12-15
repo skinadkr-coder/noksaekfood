@@ -336,13 +336,41 @@ function bootPricePage() {
     renderTable();
   }
 
+  function findRetryButtons() {
+    var found = [];
+    var byId = document.getElementById("price-retry");
+    if (byId) found.push(byId);
+    var buttons = document.getElementsByTagName("button");
+    var i;
+    for (i = 0; i < buttons.length; i++) {
+      var label = String(buttons[i].textContent || "").replace(/\s+/g, " ").trim();
+      if (label === "단가 다시 확인" || label === "확인 중...") {
+        if (found.indexOf(buttons[i]) < 0) found.push(buttons[i]);
+      }
+    }
+    return found;
+  }
+
+  function setRetryLook(on) {
+    findRetryButtons().forEach(function (btn) {
+      btn.classList.toggle("is-loading", !!on);
+      btn.style.opacity = on ? "0.65" : "";
+      btn.style.transform = on ? "translateY(1px)" : "";
+      btn.style.pointerEvents = "";
+      btn.disabled = false;
+      btn.removeAttribute("disabled");
+      btn.textContent = on ? "확인 중..." : "단가 다시 확인";
+    });
+  }
+
   function finishPriceLoad() {
     priceBusy = false;
+    setRetryLook(false);
   }
 
   function loadPrices() {
-    if (priceBusy) return;
     priceBusy = true;
+    setRetryLook(true);
     if (statusEl) {
       statusEl.textContent = "최신 단가를 불러오는 중입니다.";
     }
@@ -517,21 +545,25 @@ function bootPricePage() {
     });
   }
 
-  if (retryEl) {
-    retryEl.textContent = "단가 다시 확인";
-    retryEl.onclick = function (event) {
-      if (event && event.preventDefault) event.preventDefault();
-      if (priceBusy) return false;
-      try {
-        loadPrices();
-      } catch (error) {
-        console.log("[noksaekfood price] retry", String(error && error.message ? error.message : error));
-        finishPriceLoad();
-        showGuideRows();
-      }
-      return false;
-    };
+  function onRetryClick(event) {
+    if (event && event.preventDefault) event.preventDefault();
+    if (event && event.stopPropagation) event.stopPropagation();
+    try {
+      loadPrices();
+    } catch (error) {
+      console.log("[noksaekfood price] retry", String(error && error.message ? error.message : error));
+      finishPriceLoad();
+    }
+    return false;
   }
+
+  findRetryButtons().forEach(function (btn) {
+    btn.textContent = "단가 다시 확인";
+    btn.disabled = false;
+    btn.style.pointerEvents = "";
+    btn.addEventListener("click", onRetryClick, true);
+    btn.onclick = onRetryClick;
+  });
 
   setActiveFilter("전체");
   loadPrices();
