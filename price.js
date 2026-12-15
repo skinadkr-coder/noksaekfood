@@ -174,8 +174,25 @@ const PRICE_CSV_FALLBACKS = [
 
   function mapAppRows(list) {
     if (!list || !list.length) return [];
-    if (Array.isArray(list[0])) return mapSheetRows(list);
-    return list.map(function (obj) {
+    var objects = list;
+    if (Array.isArray(list[0])) {
+      var head = (list[0] || []).map(function (cell) {
+        return String(cell == null ? "" : cell).trim();
+      });
+      objects = [];
+      var i;
+      for (i = 1; i < list.length; i++) {
+        var src = list[i] || [];
+        var obj = {};
+        var c;
+        for (c = 0; c < head.length; c++) {
+          if (!head[c]) continue;
+          obj[head[c]] = src[c] == null ? "" : String(src[c]);
+        }
+        objects.push(obj);
+      }
+    }
+    return objects.map(function (obj) {
       if (!obj || typeof obj !== "object") return null;
       var item = obj["품목"] != null ? String(obj["품목"]).trim() : "";
       if (!item || item === "품목") return null;
@@ -420,8 +437,11 @@ const PRICE_CSV_FALLBACKS = [
         if (!res.ok) throw new Error("HTTP " + res.status);
         var finalUrl = String(res.url || "");
         if (/accounts\.google\.com/i.test(finalUrl)) throw new Error("redirect");
-        return res.json();
-      }).then(function (data) {
+        return res.text();
+      }).then(function (text) {
+        var sample = String(text || "").replace(/^\uFEFF/, "").trim();
+        if (!sample || /^(<!DOCTYPE|<html)/i.test(sample)) throw new Error("html");
+        var data = JSON.parse(sample);
         var list = data && (data.rows || data.data);
         var mapped = mapAppRows(list);
         if (!mapped || mapped.length < 1) throw new Error("빈 단가표");
