@@ -3,7 +3,7 @@
    예비: gviz / export / 웹 게시 CSV
    1행: 품목, 용도, 맛, 원산지, 규격, 단가, 비고
 */
-const PRICE_APP_URL = "https://script.google.com/macros/s/AKfycbyn5i-i9LqwDm_w6aWWij3otl2Jg3bCRVxeeBvGqrYruiT7Tcke3agRqGb_CUnqH87N/exec";
+const PRICE_APP_URL = "https://script.google.com/macros/s/AKfycbxHFJGnp4CAZteUSyFlTuPv757sf_BPFfgWjZoBfG0UzW3B0ps4kDkgphQS1YsK3V1Lqw/exec";
 const PRICE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQsu3YxHGR0PhDiYXFuaGPq52YrdzzILcYl1msW8lBb0mWA0hwklzgphqzvUqokTujRtmLLdDWifpfp/pub?gid=0&single=true&output=csv";
 const PRICE_CSV_FALLBACKS = [
   "https://docs.google.com/spreadsheets/d/1he2b06z-uSRLIY3KCiyds8JlyqRBSsTEgyQaiiqJJLE/gviz/tq?tqx=out:csv&gid=0",
@@ -490,6 +490,9 @@ function bootPricePage() {
         }, 8000);
         window[cb] = function (payload) {
           try {
+            if (typeof window.noksaekApplyNotices === "function") {
+              try { window.noksaekApplyNotices(payload); } catch (noticeError) { /* 단가표는 그대로 표시 */ }
+            }
             finish(null, rowsFromAppData(payload, url));
           } catch (error) {
             finish(error);
@@ -509,7 +512,11 @@ function bootPricePage() {
       }).then(function (text) {
         var sample = String(text || "").replace(/^\uFEFF/, "").trim();
         if (!sample || /^(<!DOCTYPE|<html)/i.test(sample)) throw new Error("html");
-        return rowsFromAppData(JSON.parse(sample), url);
+        var payload = JSON.parse(sample);
+        if (typeof window.noksaekApplyNotices === "function") {
+          try { window.noksaekApplyNotices(payload); } catch (noticeError) { /* 단가표는 그대로 표시 */ }
+        }
+        return rowsFromAppData(payload, url);
       });
     }
 

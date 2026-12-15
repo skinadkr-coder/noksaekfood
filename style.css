@@ -2111,6 +2111,47 @@ html.is-category .catalog-section { padding-top: 28px; }
   .catalog-table td.use-cell { padding-top: 10px; }
 }
 
+.sheet-notice {
+  background: var(--white);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 28px 0;
+}
+
+.sheet-notice-inline {
+  margin-top: 22px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.sheet-notice .kicker {
+  margin-bottom: 10px;
+}
+
+.sheet-notice-item h3 {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: 1.22rem;
+  line-height: 1.45;
+  color: var(--charcoal-deep);
+}
+
+.sheet-notice-item p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.8;
+  word-break: keep-all;
+}
+
+.sheet-notice-item + .sheet-notice-item {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
 .notice-modal {
   display: none;
   position: fixed;

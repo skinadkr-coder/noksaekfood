@@ -1,8 +1,8 @@
-/* 공지사항 탭의 ‘웹에 게시(CSV)’ 주소를 아래에 붙입니다.
+/* 공지사항 탭: Apps Script 웹 앱 JSONP (notices)
    1행: 표시여부, 공지ID, 제목, 내용
-   2행: 팝업에 넣을 값
-   표시여부는 ON, TRUE, Y 일 때만 열립니다.
+   표시여부는 ON 일 때만 홈·단가표 공지 영역에 표시합니다.
 */
+const NOTICE_APP_URL = "https://script.google.com/macros/s/AKfycbxHFJGnp4CAZteUSyFlTuPv757sf_BPFfgWjZoBfG0UzW3B0ps4kDkgphQS1YsK3V1Lqw/exec";
 const NOTICE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQF7utkvZ4H0FYWZHM1q2QQaUyod9v8z3TVxkboJ5-KSSdu0OZnNgQomxyVW1iESnQ2jElR3R3jO_xE/pub?gid=1213214096&single=true&output=csv";
 
 (function () {
@@ -22,43 +22,18 @@ const NOTICE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQF7utkv
   var current = FALLBACK;
   var wired = false;
 
-  if (!sheetReady(NOTICE_CSV_URL)) {
-    showNotice(FALLBACK);
-    return;
-  }
-
   shutNotice(root);
+  window.noksaekApplyNotices = applyNoticePayload;
 
-  fetch(NOTICE_CSV_URL, { cache: "no-store" })
-    .then(function (response) {
-      if (!response.ok) throw new Error("status");
-      return response.text();
-    })
-    .then(function (text) {
-      var sample = String(text || "").replace(/^\uFEFF/, "").trim();
-      if (!sample || sample.charAt(0) === "<") throw new Error("html");
-      var notice = parseNotice(sample);
-      if (!notice) throw new Error("parse");
-      if (!isOn(notice.visible)) {
-        shutNotice(root);
-        return;
-      }
-      if (!notice.title) {
-        shutNotice(root);
-        return;
-      }
-      if (hiddenForToday(notice.id) || closedThisVisit(notice.id)) {
-        shutNotice(root);
-        return;
-      }
-      showNotice(notice);
+  loadAppJsonp()
+    .then(applyNoticePayload)
+    .catch(function () {
+      return loadCsvNotice().then(function (notice) {
+        applyNoticeList(notice && isOn(notice.visible) && notice.title ? [notice] : []);
+      });
     })
     .catch(function () {
-      if (hiddenForToday(FALLBACK.id) || closedThisVisit(FALLBACK.id)) {
-        shutNotice(root);
-        return;
-      }
-      showNotice(FALLBACK);
+      applyNoticeList([]);
     });
 
   function sheetReady(url) {
@@ -67,8 +42,7 @@ const NOTICE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQF7utkv
   }
 
   function isOn(value) {
-    var token = String(value || "").replace(/\s/g, "").toUpperCase();
-    return token === "ON" || token === "TRUE" || token === "Y";
+    return String(value || "").trim().toUpperCase() === "ON";
   }
 
   function parseCsv(text) {
@@ -309,5 +283,147 @@ const NOTICE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQF7utkv
     } catch (error) {
       return false;
     }
+  }
+
+  function parseOnNotices(grid) {
+    if (!grid) return [];
+    if (!Array.isArray(grid)) return [];
+    if (!grid.length) return [];
+    if (!Array.isArray(grid[0])) {
+      return grid.map(function (row) {
+        return {
+          visible: String(row && (row["표시여부"] || row.visible) || "").trim(),
+          id: String(row && (row["공지ID"] || row.id) || "").trim(),
+          title: String(row && (row["제목"] || row.title) || "").trim(),
+          body: String(row && (row["내용"] || row.body) || "").trim()
+        };
+      }).filter(function (notice) {
+        return isOn(notice.visible) && notice.title;
+      });
+    }
+    var rows = grid.filter(function (row) {
+      return Array.isArray(row) && row.some(function (value) { return String(value).trim() !== ""; });
+    });
+    if (rows.length < 2) return [];
+    var headers = rows[0];
+    var visibleIndex = columnIndex(headers, "표시여부");
+    var idIndex = columnIndex(headers, "공지ID");
+    var titleIndex = columnIndex(headers, "제목");
+    var bodyIndex = columnIndex(headers, "내용");
+    if (visibleIndex < 0) visibleIndex = 0;
+    if (idIndex < 0) idIndex = 1;
+    if (titleIndex < 0) titleIndex = 2;
+    if (bodyIndex < 0) bodyIndex = 3;
+    var list = [];
+    for (var i = 1; i < rows.length; i++) {
+      var notice = {
+        visible: cell(rows[i], visibleIndex),
+        id: cell(rows[i], idIndex),
+        title: cell(rows[i], titleIndex),
+        body: cell(rows[i], bodyIndex)
+      };
+      if (isOn(notice.visible) && notice.title) list.push(notice);
+    }
+    return list;
+  }
+
+  function fillBoardCopy(paragraph, text) {
+    paragraph.textContent = "";
+    var normalized = String(text || "").replace(/\\n/g, "\n").replace(/\r\n/g, "\n").replace(/\r/g, "\n").trim();
+    var parts = normalized.split(/(\n|\|)/);
+    parts.forEach(function (part) {
+      if (part === "\n" || part === "|") paragraph.appendChild(document.createElement("br"));
+      else if (part) paragraph.appendChild(document.createTextNode(part));
+    });
+  }
+
+  function renderSheetBoards(list) {
+    var boards = document.querySelectorAll("[data-sheet-notice]");
+    for (var i = 0; i < boards.length; i++) {
+      var board = boards[i];
+      var mount = board.querySelector("[data-sheet-notice-list]") || board;
+      mount.textContent = "";
+      if (!list.length) {
+        board.hidden = true;
+        continue;
+      }
+      board.hidden = false;
+      list.forEach(function (notice) {
+        var item = document.createElement("article");
+        item.className = "sheet-notice-item";
+        var heading = document.createElement("h3");
+        heading.textContent = notice.title;
+        var copy = document.createElement("p");
+        fillBoardCopy(copy, notice.body);
+        item.appendChild(heading);
+        item.appendChild(copy);
+        mount.appendChild(item);
+      });
+    }
+  }
+
+  function applyNoticeList(list) {
+    renderSheetBoards(list);
+    var first = list[0];
+    if (!first || !first.title) {
+      shutNotice(root);
+      return;
+    }
+    if (hiddenForToday(first.id) || closedThisVisit(first.id)) {
+      shutNotice(root);
+      return;
+    }
+    showNotice(first);
+  }
+
+  function applyNoticePayload(payload) {
+    applyNoticeList(parseOnNotices(payload && payload.notices));
+  }
+
+  function loadAppJsonp() {
+    return new Promise(function (resolve, reject) {
+      if (!sheetReady(NOTICE_APP_URL)) {
+        reject(new Error("url"));
+        return;
+      }
+      var cb = "_noksaekNotice" + Date.now() + Math.floor(Math.random() * 1000);
+      var script = document.createElement("script");
+      var settled = false;
+      var url = NOTICE_APP_URL + "?callback=" + encodeURIComponent(cb) + "&_t=" + Date.now();
+      function finish(err, data) {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timer);
+        try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+        if (script.parentNode) script.parentNode.removeChild(script);
+        if (err) reject(err);
+        else resolve(data);
+      }
+      var timer = window.setTimeout(function () {
+        finish(new Error("timeout"));
+      }, 8000);
+      window[cb] = function (payload) {
+        finish(null, payload);
+      };
+      script.src = url;
+      script.onerror = function () { finish(new Error("jsonp")); };
+      (document.body || document.head).appendChild(script);
+    });
+  }
+
+  function loadCsvNotice() {
+    if (!sheetReady(NOTICE_CSV_URL)) return Promise.reject(new Error("url"));
+    return fetch(NOTICE_CSV_URL, { cache: "no-store" })
+      .then(function (response) {
+        if (!response.ok) throw new Error("status");
+        return response.text();
+      })
+      .then(function (text) {
+        var sample = String(text || "").replace(/^\uFEFF/, "").trim();
+        if (!sample || sample.charAt(0) === "<") throw new Error("html");
+        var notice = parseNotice(sample);
+        if (!notice) throw new Error("parse");
+        return notice;
+      });
   }
 })();
