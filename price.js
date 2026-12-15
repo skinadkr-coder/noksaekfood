@@ -433,34 +433,64 @@ function bootPricePage() {
       }, Promise.reject());
     }
 
+    function rowsFromAppData(data, url) {
+      var list = data && (data.rows || data.data);
+      if (!list && Array.isArray(data)) list = data;
+      var mapped = mapAppRows(list);
+      if (!mapped || mapped.length < 1) throw new Error("빈 단가표");
+      console.log("[noksaekfood price]", url, mapped.length);
+      return mapped;
+    }
+
     function readAppJson() {
       var url = PRICE_APP_URL + "?_t=" + Date.now();
-      return fetch(url, {
-        cache: "no-store",
-        credentials: "omit",
-        redirect: "follow",
-        headers: { "Cache-Control": "no-cache", Pragma: "no-cache", Accept: "application/json,text/plain,*/*" }
-      }).then(function (res) {
+      return fetch(url).then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
-        var finalUrl = String(res.url || "");
-        if (/accounts\.google\.com/i.test(finalUrl)) throw new Error("redirect");
         return res.text();
       }).then(function (text) {
         var sample = String(text || "").replace(/^\uFEFF/, "").trim();
         if (!sample || /^(<!DOCTYPE|<html)/i.test(sample)) throw new Error("html");
-        var data = JSON.parse(sample);
-        var list = data && (data.rows || data.data);
-        if (!list && Array.isArray(data)) list = data;
-        var mapped = mapAppRows(list);
-        if (!mapped || mapped.length < 1) throw new Error("빈 단가표");
-        console.log("[noksaekfood price]", url, mapped.length);
-        return mapped;
+        return rowsFromAppData(JSON.parse(sample), url);
+      });
+    }
+
+    function readAppJsonp() {
+      return new Promise(function (resolve, reject) {
+        var cb = "_noksaekApp" + Date.now() + Math.floor(Math.random() * 1000);
+        var script = document.createElement("script");
+        var settled = false;
+        var url = PRICE_APP_URL + "?callback=" + encodeURIComponent(cb) + "&_t=" + Date.now();
+        function finish(err, data) {
+          if (settled) return;
+          settled = true;
+          window.clearTimeout(timer);
+          try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+          if (script.parentNode) script.parentNode.removeChild(script);
+          if (err) reject(err);
+          else resolve(data);
+        }
+        var timer = window.setTimeout(function () {
+          finish(new Error("timeout"));
+        }, 12000);
+        window[cb] = function (payload) {
+          try {
+            finish(null, rowsFromAppData(payload, url));
+          } catch (error) {
+            finish(error);
+          }
+        };
+        script.src = url;
+        script.onerror = function () { finish(new Error("jsonp")); };
+        document.head.appendChild(script);
       });
     }
 
     try {
       readAppJson().catch(function (error) {
         console.log("[noksaekfood price] app skip", String(error && error.message ? error.message : error));
+        return readAppJsonp();
+      }).catch(function (error) {
+        console.log("[noksaekfood price] jsonp skip", String(error && error.message ? error.message : error));
         return readCsvFallbacks();
       }).then(applyLiveRows).catch(function (error) {
         console.log("[noksaekfood price] load", String(error && error.message ? error.message : error));
