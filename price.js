@@ -263,9 +263,13 @@ function bootPricePage() {
     var tbody = table.querySelector("tbody");
     var list = filteredRows();
 
+    function isPriceCol(idx) {
+      return String(headers[idx] || "").replace(/\s/g, "") === "단가" || idx === 5;
+    }
+
     if (thead) {
       thead.innerHTML = "<tr>" + headers.map(function (h, idx) {
-        var cls = idx === 5 ? ' class="num-col"' : "";
+        var cls = isPriceCol(idx) ? ' class="num-col"' : "";
         return "<th" + cls + ">" + escapeHtml(h || "") + "</th>";
       }).join("") + "</tr>";
     }
@@ -276,12 +280,12 @@ function bootPricePage() {
           var val = row[idx] !== undefined ? row[idx] : "";
           if (idx === 1) {
             val = normalizeUse(val) || val;
-          } else if (idx === 5) {
+          } else if (isPriceCol(idx)) {
             val = displaySheetText(val);
           } else if (idx === 3) {
             val = String(val == null ? "" : val).trim();
           }
-          var cls = idx === 5 ? ' class="num-col"' : "";
+          var cls = isPriceCol(idx) ? ' class="num-col is-price"' : "";
           return "<td" + cls + ">" + escapeHtml(val) + "</td>";
         }).join("") + "</tr>";
       }).join("");

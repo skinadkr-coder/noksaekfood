@@ -1923,10 +1923,9 @@ html.is-category .catalog-section { padding-top: 28px; }
   background: #ffffff;
 }
 
-.price-table td.is-price,
-.price-table th.is-price {
-  color: #b91c1c;
-  font-weight: 800;
+.price-table td.is-price {
+  color: #dc2626;
+  font-weight: 700;
 }
 
 .price-actions {
@@ -2109,6 +2108,10 @@ html.is-category .catalog-section { padding-top: 28px; }
     letter-spacing: 0.03em;
   }
   .catalog-table td.use-cell { padding-top: 10px; }
+  .catalog-table td.is-price {
+    color: #dc2626;
+    font-weight: 700;
+  }
 }
 
 .sheet-notice {
